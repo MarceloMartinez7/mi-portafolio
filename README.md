@@ -1,0 +1,109 @@
+# Portafolio de Marcelo Enrique Martinez Rocha
+
+Portafolio personal de un Ingeniero en Sistemas de Información, con un diseño oscuro y minimalista. Desarrollado con Python y Reflex. El contenido se incorpora a medida que esté disponible: presentación, tecnologías, experiencia, proyectos, formación y contacto.
+
+## Entorno
+
+- Python 3.12 (comprobado en esta computadora: 3.12.10).
+- Node.js para las herramientas del frontend; ya está instalado en esta computadora.
+- Reflex 0.11.0 y sus dependencias, definidos en `requirements.txt` y aislados en `.venv`. `requirements-lock.txt` conserva las versiones instaladas para reproducir el entorno.
+
+El entorno virtual pertenece a este proyecto. No hace falta instalar Reflex globalmente ni activar `.venv` para usar los comandos de esta guía.
+
+## Iniciar en Windows
+
+Abre PowerShell en la carpeta del proyecto y ejecuta:
+
+```powershell
+.\iniciar.ps1
+```
+
+El script prepara el entorno y las dependencias necesarias e inicia la vista local. En el primer inicio se descargan las herramientas y los paquetes del frontend, por lo que puede tardar más.
+
+Abre [http://localhost:3000](http://localhost:3000). Mantén abierta la terminal y pulsa `Ctrl+C` para detener el servidor. Los cambios del código se reflejan durante el desarrollo.
+
+Si el entorno ya está preparado, también puedes iniciar directamente:
+
+```powershell
+.\.venv\Scripts\reflex.exe run --frontend-only
+```
+
+El portafolio actual presenta contenido estático (`enable_state=False`) y se ejecuta con el frontend solamente. Si más adelante se añaden formularios o funciones que requieran un servidor, habrá que configurar el backend.
+
+## Personalizar el contenido
+
+Edita [assets/data/data.json](assets/data/data.json) y guárdalo con codificación UTF-8. Conserva las claves y sus tipos: texto entre comillas y listas entre corchetes.
+
+| Campo | Contenido |
+| --- | --- |
+| `name`, `skill`, `location` | Nombre público, especialidad y ubicación. |
+| `title`, `description`, `image` | Título y descripción de la página e imagen de vista previa. |
+| `avatar`, `about` | Foto de perfil y presentación. |
+| `media` | Correo público, CV, GitHub y LinkedIn. |
+| `technologies` | Tecnologías que quieres destacar. |
+| `experience`, `projects`, `training` | Experiencia, proyectos y formación. |
+| `extras` | Contenido adicional. |
+
+Deja un contacto sin completar con `""` y una sección sin elementos con `[]`; la interfaz oculta los contactos y las secciones vacías. Proyectos muestra un aviso de “Próximamente” hasta añadir la primera entrada. Así puedes incorporar los datos reales sin mostrar información de ejemplo.
+
+### Añadir experiencia y proyectos
+
+[assets/data/data_template.json](assets/data/data_template.json) contiene ejemplos de la estructura de cada sección. Copia únicamente el objeto que necesites a la lista correspondiente de `data.json` y sustituye sus datos por información real.
+
+En `experience`, `projects` y `training`, los campos `icon`, `title`, `subtitle` y `description` describen cada entrada. Los campos `date`, `certificate`, `technologies`, `image`, `url` y `github` son opcionales. Cada tecnología utiliza `icon` y `name`.
+
+Para los proyectos, `url` es el enlace a la demostración y `github` es el enlace al repositorio. Pueden dejarse vacíos hasta tener las demostraciones y los repositorios listos.
+
+Los iconos generales usan nombres de [Lucide](https://lucide.dev/icons/) y las tecnologías usan clases de [Devicon](https://devicon.dev/).
+
+### Foto, imágenes y CV
+
+Cuando tengas los archivos definitivos, colócalos en `assets/` y usa rutas desde la raíz del sitio. Por ejemplo, `assets/mi-foto.jpg` se referencia como `/mi-foto.jpg`, y `assets/data/mi-cv.pdf` como `/data/mi-cv.pdf`.
+
+Deja los campos correspondientes vacíos mientras no tengas tu foto, capturas o CV definitivos. Los archivos dentro de `assets/` se incluyen en el sitio exportado; incorpora solamente los que quieras hacer públicos. El CV y las imágenes de ejemplo originales se conservan en [docs/plantilla-original](docs/plantilla-original), fuera de los archivos que se exportan al sitio.
+
+## Personalizar la apariencia
+
+El tema oscuro y el color de acento se configuran en [rxconfig.py](rxconfig.py), dentro de `RadixThemesPlugin` y `rx.theme(...)`. Los tamaños, el ancho del contenido y los estilos compartidos están en [portafolio/styles/styles.py](portafolio/styles/styles.py).
+
+Las vistas se organizan en `portafolio/views/` y los componentes reutilizables en `portafolio/components/`. La carpeta `.web/` es generada por Reflex: los cambios se hacen en el código Python y en los datos, no en esa carpeta.
+
+## Comprobar y exportar
+
+Si cambias las dependencias de `requirements.txt`, actualiza el entorno y regenera el archivo de versiones antes de volver a usar el iniciador:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip freeze | Set-Content requirements-lock.txt -Encoding utf8
+```
+
+Los archivos de `reflex.lock/` conservan también las versiones de los paquetes del frontend.
+
+Para comprobar la compilación sin generar archivos:
+
+```powershell
+.\.venv\Scripts\reflex.exe compile --dry
+```
+
+Para crear un archivo estático del frontend:
+
+```powershell
+.\.venv\Scripts\reflex.exe export --frontend-only
+```
+
+La exportación genera `frontend.zip`. Antes de compartirla, comprueba el sitio, los enlaces y los datos públicos. Exportar no publica el portafolio: todavía no se ha elegido ni configurado un alojamiento para esta versión.
+
+## Cambios de esta adaptación
+
+- Actualización de Reflex a 0.11.0 y configuración del portafolio como sitio estático.
+- Preparación del entorno para Windows, iniciador en PowerShell y versiones de dependencias fijadas.
+- Incorporación del perfil y las tecnologías de Marcelo, con contactos y secciones pendientes ocultos.
+- Ajustes de presentación en pantallas pequeñas, enlaces, pie de página y carga de datos con UTF-8.
+
+Los archivos modificados y añadidos se documentan en [NOTICE](NOTICE).
+
+## Atribución y licencia
+
+Adaptado para Marcelo Enrique Martinez Rocha a partir de [portafolio-template de Brais Moure / MoureDev](https://github.com/mouredev/portafolio-template).
+
+El proyecto original se distribuye bajo la licencia Apache 2.0. Consulta [LICENSE](LICENSE) y conserva la licencia y los avisos correspondientes al redistribuir el código.
