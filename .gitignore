@@ -1,0 +1,12 @@
+# Modificado en 2026 para el portafolio de Marcelo Enrique Martinez Rocha.
+.states
+assets/external/
+*.db
+*.py[cod]
+.venv
+.web
+__pycache__/
+public/
+frontend.zip
+*.log
+.playwright-mcp/

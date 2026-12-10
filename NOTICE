@@ -1,0 +1,61 @@
+Portafolio de Marcelo Enrique Martinez Rocha
+Adaptación realizada en 2026.
+
+Origen
+------
+Este proyecto deriva de portafolio-template, de Brais Moure / MoureDev:
+https://github.com/mouredev/portafolio-template
+
+La plantilla original se distribuye bajo la licencia Apache, versión 2.0.
+El texto de la licencia se conserva en LICENSE. Esta adaptación mantiene
+la atribución al proyecto original y documenta a continuación sus cambios.
+
+Cambios de esta adaptación
+-------------------------
+Preparación para Windows y Reflex 0.11.0; entorno y dependencias aislados;
+contenido y tecnologías de Marcelo; presentación adaptable a pantallas
+pequeñas; contactos y secciones opcionales; correcciones de enlaces,
+pie de página y lectura UTF-8 de datos.
+
+Archivos modificados respecto de la plantilla original:
+- .gitignore
+- README.md
+- assets/data/data.json
+- assets/data/data_template.json
+- portafolio/components/card_detail.py
+- portafolio/components/heading.py
+- portafolio/components/icon_button.py
+- portafolio/components/info_detail.py
+- portafolio/components/media.py
+- portafolio/data.py
+- portafolio/portafolio.py
+- portafolio/styles/styles.py
+- portafolio/views/footer.py
+- portafolio/views/header.py
+- portafolio/views/tech_stack.py
+- requirements.txt
+- rxconfig.py
+
+Archivos añadidos para esta adaptación:
+- NOTICE
+- assets/favicon.svg
+- docs/plantilla-original/README.md
+- iniciar.ps1
+- requirements-lock.txt
+- reflex.lock/package.json
+- reflex.lock/bun.lock
+
+Los archivos Python modificados incluyen también un aviso de adaptación.
+Los cambios de JSON y de los demás archivos de configuración se identifican
+en este registro central, sin introducir comentarios en formatos que no
+los admiten.
+
+Recursos originales trasladados sin modificar a docs/plantilla-original/:
+- assets/avatar.jpg
+- assets/project_1.jpg
+- assets/project_2.jpg
+- assets/extra_1.jpg
+- assets/extra_2.jpg
+- assets/extra_3.jpg
+- assets/data/cv.pdf
+Estos recursos se conservan como referencia y no se incluyen en el sitio.
