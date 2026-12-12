@@ -1,1 +1,0 @@
-{"title":"Agenda de contactos","description":"Búsqueda, creación, edición y eliminación de contactos. Adaptación estática del proyecto desarrollado con Ruby on Rails y PostgreSQL; los cambios se guardan en este navegador.","technologies":[{"name":"Ruby on Rails","icon":"devicon-rails-plain"},{"name":"PostgreSQL","icon":"devicon-postgresql-plain"}],"source_kind":"adaptacion-web"}

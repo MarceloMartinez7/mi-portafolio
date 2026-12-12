@@ -5,7 +5,7 @@ import json
 
 ROOT = Path(__file__).resolve().parent.parent
 slugs = json.loads((ROOT / "demos" / "manifest.json").read_text(encoding="utf-8"))
-icons = {"bienestar": "heart", "gestion-hotelera": "bed-double", "finanzas-personales": "wallet", "gestion-agropecuaria": "sprout", "agenda-contactos": "contact", "analisis-musical": "chart-column", "contador-rondas": "gamepad-2"}
+icons = {"bienestar": "heart", "gestion-hotelera": "bed-double", "finanzas-personales": "wallet"}
 projects = []
 cards = []
 redirects = []

@@ -1,6 +1,6 @@
 # Demostraciones del portafolio
 
-Diez demostraciones independientes con títulos genéricos y datos sintéticos. Las fuentes están en las subcarpetas; las versiones publicables se conservan en `assets/demos/`. No requieren cuentas, claves, servidores de aplicación ni bases de datos.
+Seis demostraciones independientes con títulos genéricos y datos sintéticos. Las fuentes están en las subcarpetas; las versiones publicables se conservan en `assets/demos/`. No requieren cuentas, claves, servidores de aplicación ni bases de datos.
 
 | Demo | Alcance |
 | --- | --- |
@@ -10,12 +10,8 @@ Diez demostraciones independientes con títulos genéricos y datos sintéticos. 
 | Gestión de bienestar | Espacios personal, infantil, profesional y administración con registros y agenda local. |
 | Gestión hotelera | Recepción, habitaciones, registros de muestra, administración y reportes locales. |
 | Finanzas personales | Movimientos, presupuestos, gastos recurrentes y metas. |
-| Gestión agropecuaria | Adaptación web de la app móvil: lotes, insumos, mezclas y gráfico ilustrativo de peso. |
-| Agenda de contactos | Adaptación estática de las vistas Rails: búsqueda y CRUD local. |
-| Análisis musical | Visualización web del análisis desarrollado en R, con filtros y exportación CSV sintética. |
-| Contador de rondas | Simulación web de la lógica de un HUD; el script original necesita un motor de juego. |
 
-Los tres catálogos presentan la parte pública. Los paneles de bienestar y hotel simulan su funcionamiento en el navegador. Las muestras móvil, Rails, R y scripting se identifican como adaptaciones: no ejecutan sus entornos originales ni servicios de IA. No se copian datos de clientes, credenciales, logotipos, fotos ni documentos de los proyectos originales.
+Los tres catálogos presentan la parte pública. Los paneles de bienestar, hotel y finanzas simulan su funcionamiento en el navegador. No se copian datos de clientes, credenciales, logotipos, fotos ni documentos de los proyectos originales.
 
 ## Ver las demos
 
@@ -29,7 +25,7 @@ Abre http://127.0.0.1:4173/demos/. Para ver también el portafolio exportado, pr
 
 ## Actualizar una demo
 
-Cada app React conserva su `package-lock.json`. El script instala las dependencias fijadas si aún no existen y ejecuta su compilación. Las muestras sin paquete Node se copian directamente:
+Cada app React conserva su `package-lock.json`. El script instala las dependencias fijadas si aún no existen y ejecuta su compilación:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/build_demos.py --only catalogo-comercial
@@ -41,7 +37,7 @@ Cada app React conserva su `package-lock.json`. El script instala las dependenci
 
 `manifest.json` fija el orden. Cada `demo.json` define la ficha y los prefijos de almacenamiento que el botón **Restablecer demo** puede limpiar. Cada demostración mantiene su propio almacenamiento; ese botón no borra el de otras demos.
 
-Las capturas utilizadas por las fichas se guardan en `assets/images/demos/`. Al cambiar la apariencia, actualiza también su captura. `_shared/` contiene los controles de demo y los recursos de las cuatro adaptaciones pequeñas.
+Las capturas utilizadas por las fichas se guardan en `assets/images/demos/`. Al cambiar la apariencia, actualiza también su captura. `_shared/` contiene los controles de demo y los estilos de la galería.
 
 ## Publicación
 

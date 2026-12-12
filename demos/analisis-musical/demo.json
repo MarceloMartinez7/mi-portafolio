@@ -1,1 +1,0 @@
-{"title":"Análisis de una biblioteca musical","description":"Exploración de frecuencias, popularidad y lanzamientos con datos sintéticos. Muestra web interactiva del análisis desarrollado en R, con filtros y exportación CSV.","technologies":[{"name":"R","icon":"devicon-r-plain"}],"source_kind":"adaptacion-web"}

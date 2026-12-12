@@ -56,7 +56,7 @@ Para los proyectos, `url` es el enlace a la demostración y `github` es el enlac
 
 ### Demostraciones incluidas
 
-El portafolio incluye diez demos con nombres genéricos, capturas y datos ficticios. Sus enlaces usan `/demos/.../` y se publican junto con el portafolio. Las aplicaciones de catálogo, bienestar, hotel y finanzas conservan sus interfaces adaptadas; los proyectos móvil, Rails, R y scripting tienen muestras web identificadas como adaptaciones.
+El portafolio incluye seis demos con nombres genéricos, capturas y datos ficticios. Sus enlaces usan `/demos/.../` y se publican junto con el portafolio. Las aplicaciones de catálogo, bienestar, hotel y finanzas conservan sus interfaces adaptadas.
 
 La guía [demos/README.md](demos/README.md) detalla el alcance y cómo regenerarlas. Las fuentes están en `demos/`, los archivos publicables en `assets/demos/` y las capturas en `assets/images/demos/`. Los cambios de prueba se guardan localmente; **Restablecer demo** recupera los ejemplos de esa aplicación.
 
@@ -107,7 +107,7 @@ Para crear un archivo estático del frontend:
 
 La exportación genera `frontend.zip`. Antes de compartirla, comprueba el sitio, los enlaces y los datos públicos. Exportar por sí solo no publica el portafolio.
 
-Para comprobar las diez demos y preparar el sitio exportado:
+Para comprobar las seis demos y preparar el sitio exportado:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/check_demos.py
