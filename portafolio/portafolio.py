@@ -2,7 +2,7 @@
 
 import reflex as rx
 from portafolio import data
-from portafolio.styles.styles import BASE_STYLE, MAX_WIDTH, STYLESHEETS, EmSize, Size
+from portafolio.styles.styles import BASE_STYLE, MAX_WIDTH, STYLESHEETS, Size
 from portafolio.views.about import about
 from portafolio.views.extra import extra
 from portafolio.views.footer import footer
@@ -13,27 +13,37 @@ from portafolio.views.services import services
 from portafolio.views.case_study import case_study
 from portafolio.views.work_process import work_process
 from portafolio.components.heading import heading
+from portafolio.components.navigation import navigation
 
 DATA = data.data
 
 
+def section(component: rx.Component, name: str, reveal: bool = True) -> rx.Component:
+    return rx.el.section(
+        component,
+        id=name,
+        class_name="portfolio-section reveal-item" if reveal else "portfolio-section",
+    )
+
+
 def index() -> rx.Component:
-    sections = [header(DATA), about(DATA.about), rx.divider()]
+    sections = [header(DATA), section(about(DATA.about), "sobre-mi"), rx.divider()]
     if DATA.technologies:
-        sections.append(tech_stack(DATA.technologies))
+        sections.append(section(tech_stack(DATA.technologies), "tecnologias"))
     if DATA.services:
-        sections.append(services(DATA.services))
+        sections.append(section(services(DATA.services), "servicios"))
     if DATA.experience:
-        sections.append(info("Experiencia", DATA.experience))
+        sections.append(section(info("Experiencia", DATA.experience), "experiencia"))
     if DATA.projects:
-        sections.append(info(
+        sections.append(section(info(
             "Proyectos",
             DATA.projects,
             description="Proyectos desarrollados de forma individual. Explora las demos con datos de ejemplo.",
-        ))
+            projects=True,
+        ), "proyectos", reveal=False))
     else:
         sections.append(
-            rx.vstack(
+            section(rx.vstack(
                 heading("Proyectos"),
                 rx.box(
                     rx.badge("Próximamente", variant="soft", size="2"),
@@ -49,29 +59,36 @@ def index() -> rx.Component:
                 ),
                 spacing=Size.DEFAULT.value,
                 width="100%"
-            )
+            ), "proyectos")
         )
     if DATA.case_study:
-        sections.append(case_study(DATA.case_study))
+        sections.append(section(case_study(DATA.case_study), "caso-de-proyecto"))
     if DATA.work_process:
-        sections.append(work_process(DATA.work_process))
+        sections.append(section(work_process(DATA.work_process), "como-trabajo"))
     if DATA.training:
-        sections.append(info("Formación", DATA.training))
+        sections.append(section(info("Formación", DATA.training), "formacion"))
     if DATA.extras:
-        sections.append(extra(DATA.extras))
-    sections.extend([rx.divider(), footer(DATA.media, DATA.name)])
-    return rx.center(
-        rx.vstack(
-            *sections,
-            spacing=Size.MEDIUM.value,
-            padding_x=["1.25em", EmSize.MEDIUM.value],
-            padding_y=[EmSize.MEDIUM.value, EmSize.BIG.value],
-            max_width=MAX_WIDTH,
-            width="100%"
+        sections.append(section(extra(DATA.extras), "extras"))
+    sections.extend([rx.divider(), section(footer(DATA.media, DATA.name), "contacto")])
+    return rx.fragment(
+        rx.el.a(
+            "Saltar al contenido", href="#contenido", class_name="skip-link",
+            reload_document=True, discover="none",
         ),
-        min_height="100vh",
-        align_items="start",
-        justify="center"
+        navigation(bool(DATA.services)),
+        rx.el.main(
+            rx.vstack(
+                *sections,
+                spacing=Size.BIG.value,
+                max_width=MAX_WIDTH,
+                width="100%",
+                class_name="portfolio-content",
+            ),
+            id="contenido",
+            tab_index=-1,
+            class_name="portfolio-main",
+        ),
+        rx.script(src="/portfolio.js", defer=True),
     )
 
 

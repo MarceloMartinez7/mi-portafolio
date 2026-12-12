@@ -23,6 +23,7 @@ def services(items: list[Service]) -> rx.Component:
                     border="1px solid var(--gray-6)",
                     border_radius="16px",
                     min_width="0",
+                    class_name="service-card",
                 )
                 for item in items
             ],

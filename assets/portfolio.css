@@ -1,0 +1,198 @@
+/* Detalles compartidos del portafolio; las demos conservan sus propios estilos. */
+.portfolio-main {
+  width: 100%;
+  min-height: 100vh;
+  padding: 3.5rem 2rem 4rem;
+  box-sizing: border-box;
+}
+
+.portfolio-content {
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.portfolio-section {
+  width: 100%;
+  min-width: 0;
+}
+
+.portfolio-section,
+.portfolio-hero,
+#contenido {
+  scroll-margin-top: 7rem;
+}
+
+.portfolio-nav {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  width: fit-content;
+  max-width: calc(100% - 2.5rem);
+  margin: 0.75rem auto 0;
+  padding: 0.35rem;
+  border: 1px solid var(--gray-6);
+  border-radius: 999px;
+  background: var(--color-background);
+  background: color-mix(in srgb, var(--color-background) 90%, transparent);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 12%);
+  backdrop-filter: blur(18px);
+}
+
+.portfolio-nav .nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  color: var(--gray-11);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.portfolio-nav .nav-link[aria-current="location"] {
+  background: var(--accent-3);
+  color: var(--accent-11);
+}
+
+.portfolio-nav .nav-link:focus-visible,
+.skip-link:focus-visible {
+  outline: 2px solid var(--accent-9);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -6rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  background: var(--accent-9);
+  color: var(--accent-contrast);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.portfolio-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  width: 100%;
+  min-width: 0;
+  padding-block: 1.25rem 0.75rem;
+}
+
+.portfolio-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -3rem;
+  left: -1.5rem;
+  width: min(540px, 100%);
+  height: 300px;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 30% 35%, var(--accent-a3), transparent 70%);
+}
+
+.hero-avatar {
+  flex-shrink: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--accent-6), 0 0 42px var(--accent-a3);
+}
+
+.hero-avatar .rt-AvatarFallback {
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.hero-title h1 {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero-actions {
+  margin-top: 0.75rem;
+}
+
+.service-card {
+  background: var(--gray-2);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-nav .nav-link:not([aria-current="location"]):hover {
+    color: var(--gray-12);
+    background: var(--gray-3);
+  }
+
+  .service-card:hover {
+    border-color: var(--accent-8);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+  }
+}
+
+@keyframes section-enter {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .hero-enter {
+    animation: section-enter 500ms ease-out backwards;
+  }
+
+  .hero-title { animation-delay: 60ms; }
+  .hero-subtitle { animation-delay: 120ms; }
+  .hero-meta { animation-delay: 180ms; }
+  .hero-actions { animation-delay: 240ms; }
+
+  .motion-ready .reveal-item:not(.is-visible) {
+    opacity: 0;
+  }
+
+  .motion-ready .reveal-item.is-visible {
+    animation: section-enter 420ms ease-out backwards;
+  }
+
+  .service-card {
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service-card:hover { transform: translateY(-3px); }
+}
+
+@media (max-width: 700px) {
+  .portfolio-main { padding: 2.25rem 1.25rem 3rem; }
+  .portfolio-hero { flex-direction: column; gap: 1.25rem; }
+  .portfolio-nav .nav-link { padding-inline: 0.8rem; }
+}
+
+@media (max-width: 380px) {
+  .portfolio-nav { gap: 0; padding: 0.25rem; }
+  .portfolio-nav .nav-link { padding-inline: 0.65rem; font-size: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-enter, .reveal-item { animation: none; opacity: 1; translate: none; }
+  .portfolio-nav .nav-link, .service-card { transition: none; }
+}

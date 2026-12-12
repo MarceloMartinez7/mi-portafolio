@@ -3,7 +3,7 @@
 from enum import Enum
 import reflex as rx
 
-MAX_WIDTH = "900px"
+MAX_WIDTH = "1040px"
 IMAGE_HEIGHT = "200px"
 
 
@@ -22,7 +22,10 @@ class Size(Enum):
 
 
 STYLESHEETS = [
-    "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css"
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css",
+    "/portfolio.css",
+    "/components.css",
+    "/projects.css",
 ]
 
 BASE_STYLE = {

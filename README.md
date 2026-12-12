@@ -105,6 +105,8 @@ El tema oscuro y el color de acento se configuran en [rxconfig.py](rxconfig.py),
 
 Las vistas se organizan en `portafolio/views/` y los componentes reutilizables en `portafolio/components/`. La carpeta `.web/` es generada por Reflex: los cambios se hacen en el código Python y en los datos, no en esa carpeta.
 
+Los detalles visuales están en `assets/portfolio.css` (encabezado, navegación y entradas suaves), `assets/components.css` (botones de contacto y línea de pasos) y `assets/projects.css` (tarjetas y capturas de proyectos). `assets/portfolio.js` resalta la sección actual y revela cada bloque una sola vez al desplazarse. El contenido sigue disponible sin JavaScript y las animaciones respetan la preferencia del sistema de reducir movimiento.
+
 ## Comprobar y exportar
 
 Si cambias las dependencias de `requirements.txt`, actualiza el entorno y regenera el archivo de versiones antes de volver a usar el iniciador:

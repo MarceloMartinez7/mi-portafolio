@@ -3,7 +3,6 @@
 import reflex as rx
 from portafolio.components.icon_button import icon_button
 from portafolio.data import Media
-from portafolio.styles.styles import Size
 
 
 def media(data: Media) -> rx.Component:
@@ -42,9 +41,7 @@ def media(data: Media) -> rx.Component:
             contacts.append(icon_button(icon, url))
     if not contacts:
         return rx.fragment()
-    return rx.flex(
+    return rx.el.div(
         *contacts,
-        spacing=Size.SMALL.value,
-        wrap="wrap",
-        align="center"
+        class_name="portfolio-contacts",
     )
