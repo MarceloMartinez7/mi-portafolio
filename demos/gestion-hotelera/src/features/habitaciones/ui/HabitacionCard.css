@@ -1,0 +1,117 @@
+/* src/features/habitaciones/ui/HabitacionCard.css */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Tarjetas más anchas */
+  gap: 15px;
+  padding: 20px;
+}
+
+.room-card {
+  border-radius: 4px; /* Bordes menos redondeados, más cuadrados */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.room-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* --- COLORES SÓLIDOS (Estilo Referencia) --- */
+/* --- COLORES SÓLIDOS (Actualizado a la nueva lógica) --- */
+
+/* Libre -> Verde */
+.room-free {
+  background-color: #008f39;
+}
+
+/* Ocupada -> Naranja (Huésped normal en tiempo) */
+.room-occupied {
+  background-color: #fa7b05;
+}
+
+/* Tiempo Rebasado / Retrasada -> Rojo (Se pasó de su hora de salida) */
+.room-overdue {
+  background-color: #cb3234; /* Mantenemos tu rojo fuerte aquí */
+}
+
+/* Sucia / En Limpieza -> Azul Cielo (Limpieza intermedia o normal) */
+.room-dirty {
+  background-color: #0ea5e9; /* Un azul cielo con buen contraste para las letras blancas */
+}
+
+/* Mantenimiento -> Gris claro */
+.room-maintenance {
+  background-color: #7f8c8d;
+}
+
+/* Inactiva -> Gris oscuro azulado */
+.room-inactive {
+  background-color: #34495e;
+  opacity: 0.8; /* Se ve un poco "apagada" para denotar inactividad */
+}
+
+/* --- ESTRUCTURA INTERNA --- */
+.room-content {
+  padding: 15px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.room-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 5px;
+}
+
+.room-number {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  margin: 0;
+}
+
+.room-icon-large {
+  opacity: 0.6;
+  transform: scale(1.5);
+}
+
+.room-type {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  font-weight: 500;
+  opacity: 0.9;
+  margin-top: 5px;
+}
+
+.room-price {
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* --- BARRA INFERIOR DE ESTADO --- */
+.room-footer {
+  background-color: rgba(0, 0, 0, 0.2); /* Oscurece el color base */
+  padding: 8px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}

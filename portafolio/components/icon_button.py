@@ -25,13 +25,19 @@ def icon_button(icon: str, url: str, text="", solid=False) -> rx.Component:
         if icon in brand_icons
         else rx.icon(icon, size=18, aria_hidden=True)
     )
-    return rx.link(
+    # Las demos son sitios estáticos independientes del router de Reflex.
+    is_demo = url.startswith("/demos/")
+    link = rx.el.a if is_demo else rx.link
+    options = {"reload_document": True, "discover": "none"} if is_demo else {
+        "is_external": url.startswith(("https://", "http://"))
+    }
+    return link(
         icon_component,
         *([rx.text(text, overflow_wrap="anywhere")] if text else []),
         href=url,
-        is_external=url.startswith(("https://", "http://")),
-        aria_label=labels.get(icon, text or "Abrir enlace"),
-        title=labels.get(icon, text or "Abrir enlace"),
+        **options,
+        aria_label=text or labels.get(icon, "Abrir enlace"),
+        title=text or labels.get(icon, "Abrir enlace"),
         display="inline-flex",
         align_items="center",
         justify_content="center",
@@ -46,7 +52,7 @@ def icon_button(icon: str, url: str, text="", solid=False) -> rx.Component:
         font_size="0.875rem",
         font_weight="500",
         line_height="1",
-        underline="none",
+        text_decoration="none",
         _hover={
             "background": rx.color("accent", 10) if solid else rx.color("accent", 4),
         },

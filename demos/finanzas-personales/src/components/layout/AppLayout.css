@@ -1,0 +1,216 @@
+.app-shell {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, #fff8ef 0%, #f5f6f8 38%, #eef2f7 100%);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 0 28px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-header__logo,
+.app-rail__brand span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 16px;
+  background: #dd7900;
+  color: #fff;
+  font-weight: 950;
+  letter-spacing: -0.06em;
+  box-shadow: 0 14px 30px rgba(221, 121, 0, 0.24);
+}
+
+.app-header__brand strong,
+.app-rail__brand strong {
+  display: block;
+  color: #17202c;
+  font-size: 0.98rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.app-header__brand small,
+.app-rail__brand small {
+  display: block;
+  color: #7b8794;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.app-header__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(25, 135, 84, 0.18);
+  border-radius: 999px;
+  background: rgba(25, 135, 84, 0.08);
+  color: #146c43;
+  font-size: 0.82rem;
+  font-weight: 850;
+}
+
+.app-header__status span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #198754;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 24px 28px 42px;
+}
+
+.app-rail {
+  position: sticky;
+  top: 96px;
+  height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.app-rail__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.app-rail__nav {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.app-rail__nav a {
+  display: block;
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  color: #495565;
+  font-weight: 850;
+  text-decoration: none;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.app-rail__nav a:hover {
+  background: rgba(221, 121, 0, 0.1);
+  color: #b96200;
+  transform: translateX(2px);
+}
+
+.app-rail__note {
+  margin-top: auto;
+  padding: 1rem;
+  border-radius: 16px;
+  background: #17202c;
+  color: #fff;
+}
+
+.app-rail__note strong,
+.app-rail__note span {
+  display: block;
+}
+
+.app-rail__note strong {
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.app-rail__note span {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.app-content {
+  min-width: 0;
+}
+
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .app-layout {
+    display: block;
+    padding: 18px 16px 96px;
+  }
+
+  .app-rail {
+    display: none;
+  }
+
+  .app-header {
+    min-height: 64px;
+    padding: 0 16px;
+  }
+
+  .app-header__status {
+    display: none;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    z-index: 80;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.16);
+    backdrop-filter: blur(16px);
+  }
+
+  .bottom-nav a {
+    min-width: 0;
+    padding: 0.72rem 0.2rem;
+    border-radius: 12px;
+    color: #495565;
+    font-size: clamp(0.62rem, 2.7vw, 0.76rem);
+    font-weight: 900;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .bottom-nav a:hover {
+    background: rgba(221, 121, 0, 0.1);
+    color: #b96200;
+  }
+}

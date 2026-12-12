@@ -1,0 +1,376 @@
+.pd-page {
+  --pd-navy: #1e2950;
+  --pd-text: #334155;
+  --pd-muted: #6b7280;
+  --pd-line: #e8edf3;
+  --pd-soft: #f8fafc;
+  --pd-green: #22c55e;
+  --pd-green-bg: #eaf8ee;
+  --pd-red: #dc2626;
+  --pd-red-bg: #fee2e2;
+}
+
+.pd-loading {
+  min-height: 45vh;
+  display: grid;
+  place-items: center;
+}
+
+.pd-card {
+  border: 1px solid var(--pd-line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.04);
+}
+
+.pd-gallery-card {
+  padding: 18px;
+}
+
+.pd-stage {
+  position: relative;
+  min-height: 520px;
+  border: 1px solid var(--pd-line);
+  border-radius: 22px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 34px;
+  overflow: hidden;
+}
+
+.pd-stage-image {
+  max-width: 100%;
+  max-height: 430px;
+  object-fit: contain;
+  display: block;
+}
+
+.pd-stage-empty {
+  color: var(--pd-muted);
+  font-weight: 600;
+}
+
+.pd-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #fff;
+  color: #111827;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pd-arrow:hover {
+  transform: translateY(-50%) scale(1.03);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.pd-arrow--left {
+  left: 16px;
+}
+
+.pd-arrow--right {
+  right: 16px;
+}
+
+.pd-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 0 8px;
+}
+
+.pd-dot {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #cbd5e1;
+  cursor: pointer;
+}
+
+.pd-dot.is-active {
+  background: var(--pd-navy);
+}
+
+.pd-thumbs {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 14px 0 2px;
+}
+
+.pd-thumb {
+  width: 72px;
+  height: 72px;
+  border: 1px solid #d9e1ea;
+  border-radius: 16px;
+  background: #fff;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pd-thumb:hover {
+  transform: translateY(-1px);
+}
+
+.pd-thumb.is-active {
+  border: 2px solid var(--pd-navy);
+}
+
+.pd-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pd-meta-card,
+.pd-summary-card,
+.pd-specs-card {
+  padding: 18px 20px;
+}
+
+.pd-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pd-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pd-sku {
+  color: #a1a1aa;
+  font-size: 1rem;
+}
+
+.pd-stock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.pd-stock--ok {
+  color: #1f8f46;
+  background: var(--pd-green-bg);
+}
+
+.pd-stock--off {
+  color: var(--pd-red);
+  background: var(--pd-red-bg);
+}
+
+.pd-brandbox {
+  min-width: 110px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.pd-brand-logo {
+  max-width: 120px;
+  max-height: 44px;
+  object-fit: contain;
+  display: block;
+}
+
+.pd-brand-name {
+  color: var(--pd-navy);
+  font-weight: 700;
+}
+
+.pd-title {
+  margin: 0 0 10px;
+  color: var(--pd-navy);
+  font-size: clamp(1.55rem, 2.2vw, 2.2rem);
+  line-height: 1.08;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.pd-price {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--pd-navy);
+  margin-bottom: 10px;
+}
+
+.pd-subtitle {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--pd-text);
+}
+
+.pd-description {
+  margin: 0;
+  color: var(--pd-muted);
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+
+.pd-actions {
+  margin-top: 18px;
+}
+
+.pd-whatsapp-btn {
+  border: 0 !important;
+  background: var(--pd-green) !important;
+  border-radius: 14px !important;
+  padding: 12px 18px !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 20px rgba(34, 197, 94, 0.22);
+}
+
+.pd-whatsapp-btn:hover,
+.pd-whatsapp-btn:focus,
+.pd-whatsapp-btn:active {
+  background: #16a34a !important;
+}
+
+.pd-section-title {
+  margin: 0 0 14px;
+  color: var(--pd-navy);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.pd-specs-table {
+  width: 100%;
+}
+
+.pd-spec-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 42%) 1fr;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--pd-line);
+}
+
+.pd-spec-row:first-child {
+  border-top: 0;
+}
+
+.pd-spec-label {
+  color: #374151;
+  font-weight: 800;
+}
+
+.pd-spec-value {
+  color: #4b5563;
+}
+
+.pd-empty-specs {
+  color: var(--pd-muted);
+}
+
+@media (max-width: 991.98px) {
+  .pd-stage {
+    min-height: 420px;
+  }
+
+  .pd-spec-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .pd-brandbox {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pd-gallery-card,
+  .pd-meta-card,
+  .pd-summary-card,
+  .pd-specs-card {
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  .pd-stage {
+    min-height: 320px;
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .pd-stage-image {
+    max-height: 260px;
+  }
+
+  .pd-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pd-thumbs {
+    gap: 10px;
+  }
+
+  .pd-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+  }
+
+  .pd-meta-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+.pd-video-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+}
+
+.pd-video-wrap iframe {
+  display: block;
+  width: 100%;
+  min-height: 315px;
+}
+
+.pd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pd-related-wrap {
+  margin-top: 48px;
+  padding-bottom: 12px;
+}

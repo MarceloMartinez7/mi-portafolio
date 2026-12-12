@@ -1,0 +1,39 @@
+/* src/components/TechSpecsTable/TechSpecsTable.css */
+.specs-card{
+  border:1px solid #dcdcdc;
+  border-radius:10px;
+  overflow:hidden;
+  background:#fff;
+}
+
+.specs-title{
+  font-weight:700;
+  text-align:center;
+  padding:10px 14px;
+  border-bottom:1px solid #e8e8e8;
+  background:#f9f9f9;
+}
+
+.specs-table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+
+.specs-table th,
+.specs-table td{
+  border-top:1px solid #eee;
+  padding:10px 12px;
+  vertical-align:top;
+  word-wrap:break-word;
+}
+
+.specs-table th{
+  text-align:left;
+  width:48%;
+  font-weight:600;
+  background:#fff;
+}
+.specs-table td{
+  width:52%;
+}

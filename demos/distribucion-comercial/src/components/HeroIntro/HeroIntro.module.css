@@ -1,0 +1,151 @@
+/* ===== HeroIntro.module.css — versión limpia (ajustada) ===== */
+
+.heroWrap{
+  --navy:#222a5c;
+  --orange:#ff8f2a;
+  --text:#1d1d1f;
+  --muted:#6b6b6f;
+  --line:#e7e7ea;
+  --card:#ffffff;         /* cambia a #eef0f3 si prefieres gris claro */
+
+  background: var(--navy);
+  padding: 12px 0 18px;
+  position: relative;
+}
+
+/* Desactiva cualquier fondo anterior */
+.heroBg{ display:none; }
+
+/* Tarjeta simple y elegante */
+.heroCard{
+  position: relative;
+  margin: 0 12px;             /* mantiene laterales */
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+  padding: 14px 14px 16px;
+}
+
+/* —— IMPORTANTE: elimina la “base”/franja heredada —— */
+.heroCard::after{ content: none !important; }
+
+/* Acento superior sutil (fino) */
+.heroCard::before{
+  content:"";
+  position:absolute; left:16px; right:16px; top:0;
+  height:3px; border-radius: 0 0 3px 3px;
+  background: var(--orange);
+  opacity:.9;
+}
+
+/* Eyebrow */
+.badge{
+  display:flex; align-items:center; gap:10px;
+  color: var(--muted); font-weight:700; font-size:13px;
+  letter-spacing:.2px; margin-bottom:8px;
+}
+.badgeLine{
+  width:24px; height:3px; background: var(--orange); border-radius:3px;
+}
+
+/* Título (mismos textos, mejor legibilidad) */
+.title{
+  margin: 0;
+  color: var(--text);
+  font-weight: 900;
+  letter-spacing: -.2px;
+  font-size: clamp(20px, 5.4vw, 30px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+@media (min-width:768px){
+  .heroCard{
+    max-width:1080px; margin:0 auto;
+    padding: 18px 22px 22px; border-radius:20px;
+  }
+  .heroCard::before{ left:22px; right:22px; }
+  .badge{ font-size:14px; gap:12px; }
+  .badgeLine{ width:28px; }
+  .title{ font-size: clamp(26px, 3.2vw, 36px); }
+}
+
+/* === Banner alineado al layout y SEPARADO de la tarjeta === */
+.bannerBox{
+  width: min(1100px, 92%);
+  margin: 12px auto 16px;   /* espacio debajo del banner */
+}
+
+/* Despega la tarjeta del banner (sin solaparse) */
+.heroCard{
+  margin-top: clamp(12px, 2vw, 18px);  /* separa la tarjeta del banner */
+}
+
+/* El HERO ocupa el ancho total de la ventana */
+.heroWrap{
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding-block: clamp(8px, 1.5vw, 16px); /* margen vertical */
+}
+
+/* Limita el contenido a tu “container” y céntralo */
+.heroInner{
+  /* usa tu variable si existe; si no, fija un máximo razonable */
+  --container: var(--container, 1440px);
+  --gutter: clamp(12px, 3vw, 28px);
+
+  max-width: min(var(--container), calc(100vw - 2 * var(--gutter)));
+  margin-inline: auto;
+  position: relative;
+  padding-inline: var(--gutter);
+}
+
+/* El banner ocupa todo el ancho disponible del container */
+.bannerBox{
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px; /* quita si quieres bordes rectos */
+}
+
+/* Elementos opcionales (ajusta a tu diseño) */
+.heroBg{
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 12px;
+  background: var(--navy, #1F2741);
+  border-radius: 0 0 12px 12px;
+}
+
+.heroCard{
+  position: absolute;
+  left: clamp(16px, 4vw, 64px);
+  bottom: clamp(16px, 3vw, 48px);
+  background: #fff;
+  color: #0f172a;
+  padding: 16px 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+
+.badge{ display:flex; align-items:center; gap:8px; font-weight:700; color:#6b6b6f; }
+.badgeLine{ width:24px; height:2px; background:#EB9023; display:inline-block; }
+.title{ margin:8px 0 0; font-size:clamp(24px, 4vw, 44px); line-height:1.1; }
+
+@media (max-width: 768px){
+  .heroCard{
+    position: static;      /* en móvil, debajo del banner */
+    margin-top: 10px;
+  }
+}
+
+.heroCard::before{ content: none !important; }
+
+
+
+
+/* anula el hero intro */

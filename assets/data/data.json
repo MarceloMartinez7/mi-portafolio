@@ -12,23 +12,266 @@
         "github": "",
         "linkedin": ""
     },
-    "about": "Soy Marcelo Enrique Martinez Rocha, ingeniero en Sistemas de Información. En este espacio compartiré mis proyectos y sus demostraciones.",
+    "about": "Soy Marcelo Enrique Martinez Rocha, ingeniero en Sistemas de Información. Aquí puedes explorar mis proyectos mediante demostraciones con datos de ejemplo.",
     "technologies": [
-        { "icon": "devicon-javascript-plain", "name": "JavaScript" },
-        { "icon": "devicon-java-plain", "name": "Java" },
-        { "icon": "devicon-mysql-original", "name": "MySQL" },
-        { "icon": "devicon-microsoftsqlserver-plain", "name": "SQL Server" },
-        { "icon": "devicon-postgresql-plain", "name": "PostgreSQL" },
-        { "icon": "devicon-css3-plain", "name": "CSS" },
-        { "icon": "devicon-html5-plain", "name": "HTML" },
-        { "icon": "devicon-react-original", "name": "React" },
-        { "icon": "devicon-react-original", "name": "React Native" },
-        { "icon": "devicon-nodejs-plain", "name": "Node.js" },
-        { "icon": "devicon-git-plain", "name": "Git" },
-        { "icon": "devicon-github-original", "name": "GitHub" }
+        {
+            "icon": "devicon-javascript-plain",
+            "name": "JavaScript"
+        },
+        {
+            "icon": "devicon-java-plain",
+            "name": "Java"
+        },
+        {
+            "icon": "devicon-mysql-original",
+            "name": "MySQL"
+        },
+        {
+            "icon": "devicon-microsoftsqlserver-plain",
+            "name": "SQL Server"
+        },
+        {
+            "icon": "devicon-postgresql-plain",
+            "name": "PostgreSQL"
+        },
+        {
+            "icon": "devicon-css3-plain",
+            "name": "CSS"
+        },
+        {
+            "icon": "devicon-html5-plain",
+            "name": "HTML"
+        },
+        {
+            "icon": "devicon-react-original",
+            "name": "React"
+        },
+        {
+            "icon": "devicon-react-original",
+            "name": "React Native"
+        },
+        {
+            "icon": "devicon-nodejs-plain",
+            "name": "Node.js"
+        },
+        {
+            "icon": "devicon-git-plain",
+            "name": "Git"
+        },
+        {
+            "icon": "devicon-github-original",
+            "name": "GitHub"
+        }
     ],
     "experience": [],
-    "projects": [],
+    "projects": [
+        {
+            "icon": "layout-grid",
+            "title": "Catálogo comercial",
+            "subtitle": "Demo interactiva",
+            "description": "Ferretería, herramientas y suministros para proyectos cotidianos. Búsqueda, filtros, detalles y ofertas con datos locales.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "CSS",
+                    "icon": "devicon-css3-plain"
+                }
+            ],
+            "image": "/images/demos/catalogo-comercial.png",
+            "url": "/demos/catalogo-comercial/",
+            "github": ""
+        },
+        {
+            "icon": "layout-grid",
+            "title": "Catálogo industrial",
+            "subtitle": "Demo interactiva",
+            "description": "Equipos, insumos y soluciones para el sector productivo. Búsqueda, filtros, detalles y ofertas con datos locales.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "CSS",
+                    "icon": "devicon-css3-plain"
+                }
+            ],
+            "image": "/images/demos/catalogo-industrial.png",
+            "url": "/demos/catalogo-industrial/",
+            "github": ""
+        },
+        {
+            "icon": "layout-grid",
+            "title": "Distribución comercial",
+            "subtitle": "Demo interactiva",
+            "description": "Catálogo con navegación por categorías y subcategorías, búsqueda por SKU, vista de lista o cuadrícula y fichas técnicas.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "CSS",
+                    "icon": "devicon-css3-plain"
+                }
+            ],
+            "image": "/images/demos/distribucion-comercial.png",
+            "url": "/demos/distribucion-comercial/",
+            "github": ""
+        },
+        {
+            "icon": "heart",
+            "title": "Gestión de bienestar",
+            "subtitle": "Demo interactiva",
+            "description": "Seguimiento emocional con espacios personal, infantil y profesional: registros, diario, calendario, agenda y asignaciones con datos ficticios.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "Bootstrap",
+                    "icon": "devicon-bootstrap-plain"
+                }
+            ],
+            "image": "/images/demos/bienestar.png",
+            "url": "/demos/bienestar/",
+            "github": ""
+        },
+        {
+            "icon": "bed-double",
+            "title": "Gestión hotelera",
+            "subtitle": "Demo interactiva",
+            "description": "Recepción, registro de huéspedes, disponibilidad de habitaciones, administración y reportes con datos ficticios locales.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "Material UI",
+                    "icon": "devicon-materialui-plain"
+                }
+            ],
+            "image": "/images/demos/gestion-hotelera.png",
+            "url": "/demos/gestion-hotelera/",
+            "github": ""
+        },
+        {
+            "icon": "wallet",
+            "title": "Finanzas personales",
+            "subtitle": "Demo interactiva",
+            "description": "Control de ingresos, gastos, presupuestos y metas de ahorro con datos de demostración guardados en el navegador.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "Bootstrap",
+                    "icon": "devicon-bootstrap-plain"
+                }
+            ],
+            "image": "/images/demos/finanzas-personales.png",
+            "url": "/demos/finanzas-personales/",
+            "github": ""
+        },
+        {
+            "icon": "sprout",
+            "title": "Gestión agropecuaria",
+            "subtitle": "Muestra web del proyecto",
+            "description": "Muestra web de la aplicación móvil: registro de lotes, biblioteca de insumos, mezclas y seguimiento de peso con datos sintéticos. Adaptación para navegador del proyecto en React Native y Expo.",
+            "technologies": [
+                {
+                    "name": "React Native",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "TypeScript",
+                    "icon": "devicon-typescript-plain"
+                }
+            ],
+            "image": "/images/demos/gestion-agropecuaria.png",
+            "url": "/demos/gestion-agropecuaria/",
+            "github": ""
+        },
+        {
+            "icon": "contact",
+            "title": "Agenda de contactos",
+            "subtitle": "Muestra web del proyecto",
+            "description": "Búsqueda, creación, edición y eliminación de contactos. Adaptación estática del proyecto desarrollado con Ruby on Rails y PostgreSQL; los cambios se guardan en este navegador.",
+            "technologies": [
+                {
+                    "name": "Ruby on Rails",
+                    "icon": "devicon-rails-plain"
+                },
+                {
+                    "name": "PostgreSQL",
+                    "icon": "devicon-postgresql-plain"
+                }
+            ],
+            "image": "/images/demos/agenda-contactos.png",
+            "url": "/demos/agenda-contactos/",
+            "github": ""
+        },
+        {
+            "icon": "chart-column",
+            "title": "Análisis de una biblioteca musical",
+            "subtitle": "Muestra web del proyecto",
+            "description": "Exploración de frecuencias, popularidad y lanzamientos con datos sintéticos. Muestra web interactiva del análisis desarrollado en R, con filtros y exportación CSV.",
+            "technologies": [
+                {
+                    "name": "R",
+                    "icon": "devicon-r-plain"
+                }
+            ],
+            "image": "/images/demos/analisis-musical.png",
+            "url": "/demos/analisis-musical/",
+            "github": ""
+        },
+        {
+            "icon": "gamepad-2",
+            "title": "Contador de rondas",
+            "subtitle": "Muestra web del proyecto",
+            "description": "Simulación web de un HUD desarrollado con scripting de juego: conteo de objetivos activos y pendientes, progreso de ronda y cambio de estado visual.",
+            "technologies": [
+                {
+                    "name": "Scripting de juego",
+                    "icon": "devicon-javascript-plain"
+                }
+            ],
+            "image": "/images/demos/contador-rondas.png",
+            "url": "/demos/contador-rondas/",
+            "github": ""
+        }
+    ],
     "training": [],
     "extras": []
 }

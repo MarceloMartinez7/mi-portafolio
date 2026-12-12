@@ -1,0 +1,600 @@
+:root {
+  --demoDistribution-ink: #0f172a;
+  --demoDistribution-muted: #334155;
+  --demoDistribution-bg: #f5f6f7;
+  --demoDistribution-cream: #f4f2ed;
+  --demoDistribution-navy: #1e2950;
+  --demoDistribution-orange: #f29b2e;
+  --card: #ffffff;
+  --radius: 18px;
+}
+
+/* Reset básico */
+html, body { margin: 0; padding: 0; }
+* { box-sizing: border-box; }
+
+.about { color: var(--demoDistribution-ink); background: var(--demoDistribution-bg); }
+
+/* --------- CONTAINERS --------- */
+.container { width: min(1100px, 92%); margin: 0 auto; }
+.section { padding: 52px 0; }
+
+/* =======================
+   HERO — Conoce / Sobre Nosotros
+   ======================= */
+.hero {
+  background: var(--demoDistribution-cream);
+  position: relative;
+  overflow: hidden;
+  padding: 48px 0 24px;
+  margin-top: 0;
+  min-height: auto;
+}
+.hero::after{
+  content:"";
+  position:absolute; inset:-40% -20% auto auto;
+  width:80vw; height:140%;
+  transform:rotate(20deg);
+  background:linear-gradient(180deg,#e7e7e7 0%,transparent 60%);
+  opacity:.35; pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  color: var(--demoDistribution-muted);
+  font-style: italic;
+  letter-spacing:.2px;
+  margin-left: 24px;
+}
+.hero-eyebrow::before{
+  content:""; width:28px; height:3px; border-radius:3px;
+  background: var(--demoDistribution-orange); display:inline-block;
+}
+.hero-title{
+  color: var(--demoDistribution-ink);
+  font-weight: 800;
+  margin: 8px 0 0 24px;
+  line-height: 0.94;
+  letter-spacing: -0.5px;
+  font-size: clamp(40px, 6.2vw, 68px);
+}
+
+/* --------- TRUST BAND (badges + copy) --------- */
+.trustband{
+  background: var(--demoDistribution-navy);
+  color:#fff;
+  padding: 0 0 28px;
+  position: relative;
+  z-index: 2;
+}
+.trust-row{
+  display:grid;
+  grid-template-columns: auto 1fr;
+  align-items:end;
+  gap: 40px;
+  padding-top: 18px;
+}
+.trust-badges{ display:flex; gap:22px; align-items:flex-end; transform: translateY(-38px); }
+.trust-card{
+  position:relative; background:#fff; color:var(--demoDistribution-ink);
+  border-radius:16px 28px 16px 16px;
+  padding:18px 18px 16px; width:214px; min-height:162px;
+  display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start;
+  box-shadow:0 18px 28px rgba(0,0,0,.14); border:1px solid #eef0f4; overflow:hidden;
+}
+.trust-card::after{
+  content:""; position:absolute; top:-52px; right:-52px;
+  width:150px; height:150px; background:#f4f2ed; border-radius:50%;
+  box-shadow: inset 0 0 0 8px #f0efe9; opacity:.85;
+}
+.trust-icon{
+  position:relative; z-index:1;
+  width:64px; height:64px; display:grid; place-items:center;
+  background:#fff; border-radius:50%;
+  box-shadow:0 6px 16px rgba(0,0,0,.08), inset 0 0 0 8px #f4f2ed;
+  color:var(--demoDistribution-orange); font-size:32px; margin-bottom:18px;
+}
+.trust-label{ position:relative; z-index:1; font-weight:700; font-size:18px; color:var(--demoDistribution-ink); }
+.trust-copy{ font-size:18px; line-height:1.55; opacity:.95; margin:0; max-width:560px; }
+
+/* --------- HISTORY --------- */
+.history .history-grid{
+  display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; align-items:center;
+}
+.section-title{ display:flex; align-items:center; gap:10px; font-size: clamp(22px, 3.2vw, 28px); margin:0 0 10px; }
+.section-icon{ color: var(--demoDistribution-orange); }
+.history-text p{ color: var(--demoDistribution-muted); margin:10px 0; }
+.history-art{ position:relative; min-height:320px; }
+.art{ position:absolute; border-radius:16px; background:#cfcfcf; }
+.art-back{ right:0; top:0; width:58%; height:60%; background: var(--demoDistribution-orange); }
+.art-mid{ left:8%; top:14%; width:64%; height:62%; background:#bcbcbc; }
+.experience-badge{
+  position:absolute; right:0; bottom:8%;
+  background: var(--demoDistribution-navy); color:#fff; border-radius: 18px 18px 18px 8px;
+  padding:14px 18px; display:flex; align-items:baseline; gap:10px; box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+.xp-number{ font-size:28px; font-weight:800; }
+.xp-text{ font-size:14px; opacity:.9; }
+
+/* --------- MISION/VISION --------- */
+.mv{ background:#fff; }
+.mv-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:22px; }
+.mv-card{
+  background:#f8fafc; border:1px solid #e6e8ef; border-radius: var(--radius);
+  padding:18px 18px 16px; box-shadow:0 6px 16px rgba(0,0,0,.05);
+}
+.mv-card h3{ margin:6px 0 8px; }
+.mv-card p{ color: var(--demoDistribution-muted); margin:0; }
+.mv-icon{
+  width:44px; height:44px; display:grid; place-items:center;
+  background:#fff; border-radius:12px; color: var(--demoDistribution-orange); font-size:20px;
+  box-shadow: inset 0 0 0 1px #eee;
+}
+
+/* ========= BRANDS (igual Figma) ========= */
+.brands{
+  position:relative;
+  background: linear-gradient(180deg, rgba(242,155,46,.16), rgba(242,155,46,.16)), var(--demoDistribution-orange);
+  padding:58px 0 56px; overflow:hidden;
+}
+.brands-inner{ position:relative; z-index:2; text-align:center; }
+
+/* En Figma: eyebrow blanco y título AZUL sobre naranja */
+.brands-eyebrow{
+  display:block; margin-bottom:6px;
+  color: rgba(255,255,255,.95); font-weight:500;
+}
+.brands-title{
+  margin:0 0 16px;
+  font-size: clamp(24px, 3.8vw, 40px);
+  font-weight: 800;
+  letter-spacing: -.2px; line-height: 1.05;
+  color: var(--demoDistribution-navy); /* azul, no blanco */
+}
+
+/* “Banda” gris clara detrás de las tarjetas (contenida, no un mega panel) */
+.brands-grid{
+  background: #eef1f4;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 10px;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);   /* fuerza 5 columnas en desktop */
+  gap: 16px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.03);     /* sutil, como Figma */
+}
+
+/* Tarjetas blancas limpias, sombras suaves y radios discretos */
+.brand-card{
+  background:#fff;
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 88px;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid #e7eaf0;
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+.brand-card img{
+  display:block;
+  max-height: 40px;   /* logos pequeños como en la maqueta */
+  max-width: 96%;
+  object-fit: contain;
+  filter: saturate(.96) contrast(.98);
+}
+
+/* --------- RESPONSIVE --------- */
+@media (min-width: 1180px){
+  /* Asegura espacio para 5 columnas sin romper */
+  .container { width: 1180px; }
+  .brands-grid{ grid-template-columns: repeat(5, 1fr) !important; }
+}
+
+@media (max-width: 1024px){
+  .history .history-grid{ grid-template-columns: 1fr; }
+  .trust-row{ grid-template-columns: 1fr; gap:10px; }
+  .trust-badges{ transform: translateY(-30px); }
+  .trust-copy{ padding:0 4%; max-width:none; }
+
+  /* En tablets: 4 columnas */
+  .brands-grid{ grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 820px){
+  .mv-grid{ grid-template-columns: 1fr; }
+  .values-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px; }
+  .value-pill{ padding:14px 15px; }
+  .v-ico{ width:40px; height:40px; font-size:19px; }
+  .value-pill h4{ font-size:16px; }
+  .value-pill p{ font-size:14px; }
+
+  /* En móviles anchos: 3 columnas en marcas */
+  .brands-grid{ grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 760px){
+  /* HERO compacto y separación con la franja azul */
+  .hero{ padding: 6px 0 16px; margin-top: 0; min-height: 0; height: auto; display: block; }
+  .hero::after{ display:none; }
+  .hero-eyebrow{ margin-left: 14px; font-size: 12px; gap: 8px; }
+  .hero-eyebrow::before{ width:20px; height:2px; }
+  .hero-title{
+    font-size: clamp(20px, 5vw, 24px);
+    line-height: 1.04; margin: 2px 0 0 14px; letter-spacing: -0.25px; color: var(--demoDistribution-ink);
+  }
+
+  .trustband{ padding-top: 8px; padding-bottom: 18px; }
+  .trust-row{ grid-template-columns: 1fr; gap:8px; }
+  .trust-badges{ transform:none; padding-inline:4%; gap:12px; margin-top:8px; }
+  .trust-card{
+    width: calc(33.333% - 10px); min-width: 150px; min-height:122px;
+    padding:12px 12px 10px; border-radius:14px 22px 14px 14px;
+    box-shadow:0 10px 18px rgba(0,0,0,.10);
+  }
+  .trust-card::after{ width:96px; height:96px; top:-32px; right:-32px; }
+  .trust-icon{ width:48px; height:48px; font-size:24px; margin-bottom:8px;
+               box-shadow:0 5px 12px rgba(0,0,0,.08), inset 0 0 0 6px #f4f2ed; }
+  .trust-label{ font-size:14.5px; }
+  .trust-copy{ font-size:14.5px; line-height:1.45; margin-top:6px; padding:0 4%; }
+}
+
+@media (max-width: 520px){
+  /* En móviles: 2 columnas en marcas */
+  .brands-grid{ grid-template-columns: repeat(2, 1fr); }
+  .brand-card{ min-height:80px; }
+  .brand-card img{ max-height:36px; }
+
+  .trust-card{ width:100%; min-width:0; } /* badges: 1 por fila */
+}
+
+@media (max-width: 420px){
+  .values-grid{ grid-template-columns: 1fr; }
+  .value-pill{ padding:12px 14px; border-radius:12px; }
+  .v-ico{ width:36px; height:36px; font-size:18px; }
+  .value-pill h4{ font-size:15px; }
+  .value-pill p{ font-size:13.5px; }
+}
+
+/* ===== Banner en About (como hero limpio) ===== */
+.about-banner{
+  width: min(1100px, 92%);
+  margin: 12px auto 0;          /* alinea con el resto del layout */
+}
+.about-banner .banner-slot{ margin: 0; }
+.about-banner .banner-slot-img{
+  border-radius: var(--radius);  /* usa tu radio de tarjetas */
+}
+
+/* separaciones más compactas entre banner y hero */
+.hero{
+  margin-top: 8px;               /* antes podía quedar muy lejos del banner */
+  padding-top: 24px;
+}
+
+/* ===== Banner arriba con mismo ancho que el layout ===== */
+.about-banner{
+  width: min(1100px, 92%);
+  margin: 12px auto 0;
+}
+.about-banner .banner-slot{ margin: 0; }
+.about-banner .banner-slot-img{ border-radius: var(--radius); }
+
+/* ===== Héroe tipo "tarjeta" (como Contact) ===== */
+.about .hero{
+  background: transparent;       /* sin panel crema enorme aquí */
+  padding: 0;                    /* compacta */
+  margin: 0;
+  min-height: 0;
+  height: auto;
+  position: relative;
+  overflow: visible;
+}
+.about .hero::after{ display:none; }  /* quita el degradado diagonal */
+
+.about .about-hero-card{
+  background: #fff;
+  border-radius: 22px;
+  padding: 22px 28px;
+  box-shadow: 0 18px 36px rgba(0,0,0,.16);
+  width: min(640px, calc(100% - 30px));
+  margin: 12px 15px 18px;        /* alineado al container */
+}
+
+/* Texto dentro de la tarjeta */
+.about .about-hero-card .hero-eyebrow{
+  display: block;
+  margin: 0 0 6px 0;
+  color: var(--demoDistribution-orange);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-weight: 800;
+}
+.about .about-hero-card .hero-eyebrow::before{
+  content: none;                  /* quitamos la rayita anterior del hero original */
+}
+.about .about-hero-card .hero-title{
+  margin: 0;
+  color: #0f1a3a;
+  font-weight: 800;
+  font-size: clamp(28px, 4.2vw, 44px); /* como Contact */
+  line-height: 1.15;
+}
+
+/* Un poco menos de aire antes del siguiente bloque */
+.about .trustband{ padding-top: 8px; }
+
+/* Responsive */
+@media (max-width: 768px){
+  .about .about-hero-card{
+    width: calc(100% - 30px);
+    margin: 10px 15px 16px;
+    border-radius: 16px;
+    padding: 16px 20px;
+  }
+  .about .about-hero-card .hero-title{
+    font-size: clamp(24px, 5.2vw, 32px);
+  }
+}
+
+/* === Ajustes finales About: como Contact === */
+
+/* Banner centrado con radios consistentes */
+.about-banner{
+  width: min(1100px, 92%);
+  margin: 12px auto 0;
+}
+.about-banner .banner-slot{ margin: 0; }
+.about-banner .banner-slot-img{ border-radius: 22px; }
+
+/* Hero en modo tarjeta compacta y sin fondo crema */
+.about .hero{
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  height: auto;
+  position: relative;
+  overflow: visible;
+}
+.about .hero::after{ display:none; }
+
+/* Tarjeta: solapada ligeramente sobre el banner */
+.about .about-hero-card{
+  background: #fff;
+  border-radius: 22px;
+  padding: 22px 28px;
+  box-shadow: 0 18px 36px rgba(0,0,0,.16);
+  width: min(640px, calc(100% - 30px));
+  /* top negativo para “pegarla” al banner como en Contact */
+  margin: clamp(-28px, -4vw, -16px) 15px 18px;
+}
+
+/* Texto dentro de la tarjeta (match Contact) */
+.about .about-hero-card .hero-eyebrow{
+  display: block;
+  margin: 0 0 6px 0;
+  color: var(--demoDistribution-orange);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-weight: 800;
+}
+.about .about-hero-card .hero-eyebrow::before{ content: none; }
+
+.about .about-hero-card .hero-title{
+  margin: 0;
+  color: #0f1a3a;
+  font-weight: 800;
+  font-size: clamp(28px, 3.8vw, 40px); /* ↓ un toque respecto a antes */
+  line-height: 1.15;
+}
+
+/* Menos aire antes de la franja azul */
+.about .trustband{ padding-top: 8px; }
+
+/* Responsive */
+@media (max-width: 768px){
+  .about .about-hero-card{
+    width: calc(100% - 30px);
+    margin: clamp(-18px, -6vw, -10px) 15px 16px;
+    border-radius: 16px;
+    padding: 16px 20px;
+  }
+  .about .about-hero-card .hero-title{
+    font-size: clamp(24px, 5vw, 30px);
+  }
+}
+
+/* ===== Ajustes finos: tarjeta + franja azul ===== */
+
+/* La tarjeta queda por encima y solapada suavemente con el banner */
+.about .about-hero-card{
+  position: relative;
+  z-index: 3;
+  margin: clamp(-20px, -3vw, -12px) auto 20px;  /* solapado + centrado */
+  width: min(680px, calc(100% - 30px));         /* un pelín más ancha */
+}
+
+/* La franja azul comienza un poco más abajo para que no “toque” la tarjeta */
+.about .trustband{
+  padding-top: 28px;   /* antes 0 */
+}
+
+/* Los 3 badges ya no suben tanto (evita que se metan bajo la tarjeta) */
+.about .trust-badges{
+  transform: translateY(-12px); /* antes -38px */
+}
+
+/* Tablet y móvil: sin solapados agresivos */
+@media (max-width: 1024px){
+  .about .trust-badges{ transform: none; }
+  .about .trustband{ padding-top: 16px; }
+}
+
+/* Títulos algo más contenidos todavía (match Contact) */
+.about .about-hero-card .hero-title{
+  font-size: clamp(26px, 3.4vw, 36px);
+}
+
+/* === Igualar Hero Card de About a la de Contact === */
+
+/* Misma anchura, radios, sombra y padding que Contact */
+.about .about-hero-card{
+  position: relative;
+  z-index: 3;
+  width: min(640px, calc(100% - 30px));
+  border-radius: 22px;
+  padding: 22px 28px;
+  box-shadow: 0 18px 36px rgba(0,0,0,.16);
+
+  /* Alineada a la izquierda dentro del container (igual Contact) */
+  margin-left: 15px;
+  margin-right: auto;
+
+  /* Solapado fino bajo el banner (igual sensación que Contact) */
+  margin-top: clamp(-24px, -4vw, -16px);
+  margin-bottom: 18px;
+}
+
+/* Texto igual que Contact */
+.about .about-hero-card .hero-eyebrow{
+  display: block;
+  margin: 0 0 6px 0;
+  color: var(--demoDistribution-orange);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-weight: 800;
+}
+.about .about-hero-card .hero-title{
+  margin: 0;
+  color: #0f1a3a;
+  font-weight: 800;
+  font-size: clamp(28px, 4.2vw, 44px); /* mismo tamaño que Contact */
+  line-height: 1.15;
+}
+/* si tenías la rayita del hero original, la quitamos */
+.about .about-hero-card .hero-eyebrow::before{ content:none; }
+
+/* La franja azul no debe “chocar” con la tarjeta, mismo aire que Contact */
+.about .trustband{ padding-top: 8px; }
+
+/* Tablets/móvil: mismas proporciones */
+@media (max-width: 768px){
+  .about .about-hero-card{
+    width: calc(100% - 30px);
+    margin-left: 15px;
+    margin-right: auto;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-top: clamp(-18px, -6vw, -10px);
+    margin-bottom: 16px;
+  }
+  .about .about-hero-card .hero-title{
+    font-size: clamp(24px, 5.2vw, 32px);
+  }
+}
+
+/* 1) Superficie blanca para toda la página About (como Contact) */
+.about{
+  background: #fff !important;
+}
+
+/* 2) El contenedor del banner también en blanco (evita “letterboxing” gris) */
+.about .banner-slot-box{
+  background: #fff;
+}
+
+/* 3) Si alguna imagen de banner usa contain, que el “fondo” sea blanco */
+.about .slot-fit-contain{
+  background-color: #fff;
+}
+
+/* 4) (Opcional) Quita cualquier rastro del fondo crema del hero si quedaba */
+.about .hero{ background: transparent; }
+.about .hero::after{ display:none; }
+
+/* ===== ABOUT — Hero igual a Productos (full-bleed + tarjeta superpuesta) ===== */
+
+/* Ajustes comunes para posición y ancho de la tarjeta */
+:root{
+  --hero-card-left: clamp(16px, 4vw, 64px);
+  --hero-card-bottom: clamp(16px, 4vw, 56px);
+  --hero-card-maxw: 720px;
+}
+
+/* Franja full-bleed en BLANCO */
+.about-hero{
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: clamp(10px, 2vw, 16px) 0;
+  background: #fff; /* antes: var(--demoDistribution-navy) */
+}
+
+/* Contenedor interno con gutters y ancla para la tarjeta */
+.about-hero__container{
+  position: relative;
+  padding-inline: clamp(18px, 3vw, 32px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Banner con radios y sombra (como en Productos) */
+.about-hero .banner-slot-box{
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0,0,0,.16);
+}
+.about-hero .banner-slot-box img,
+.about-hero .banner-slot-box video{
+  display: block;
+  width: 100%;
+  height: clamp(320px, 45vw, 560px);
+  object-fit: cover;
+}
+
+/* Tarjeta superpuesta en la misma esquina/offset que Productos/Home */
+.about-hero .card--overlay{
+  position: absolute;
+  left: var(--hero-card-left);
+  bottom: var(--hero-card-bottom);
+  width: min(var(--hero-card-maxw), 88vw);
+  background: #fff;
+  color: var(--demoDistribution-ink, #0f172a); /* texto oscuro sobre fondo blanco */
+  border-radius: 22px;
+  padding: 22px 28px;
+  box-shadow: 0 18px 36px rgba(0,0,0,.16);
+  z-index: 5;
+}
+
+/* Móvil: la tarjeta baja debajo del banner */
+@media (max-width: 768px){
+  .about-hero .card--overlay{
+    position: static;
+    margin: 10px auto 12px;
+    width: calc(100% - 24px);
+    border-radius: 16px;
+    padding: 16px 20px;
+  }
+}
+
+/* Evitar scroll horizontal por el 100vw */
+html, body { overflow-x: hidden; }
+
+/* Seguridad: oculta el hero viejo si alguna vez queda en el DOM */
+.about .hero{ display: none !important; }
+
+/* En el hero de About, ignora el ancho fijo de .container */
+.about-hero .container,
+.about-hero__container{
+  width: 100% !important;     /* suelta el corsé de 1100px */
+  max-width: none !important;
+  padding-inline: clamp(18px, 3vw, 32px);  /* gutters */
+}
+
+/* por si algún orden de carga pisa el selector anterior */
+.about-hero > .container.about-hero__container{
+  width: 100% !important;
+  max-width: none !important;
+}

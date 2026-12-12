@@ -1,0 +1,49 @@
+/* ----- Ajuste clave: el wrapper ocupa el recuadro ----- */
+.zoom-wrap{
+  position: relative;
+  display: block;     /* antes inline-block */
+  width: 100%;        /* ocupa todo el .main-image */
+  height: 100%;       /* idem */
+  overflow: visible;  /* para el lente */
+}
+
+/* La imagen se ajusta al tamaño del wrapper/recuadro */
+.zoom-wrap > img{
+  display: block;
+  width: 100%;        /* en vez de max-width */
+  height: 100%;       /* importantísimo */
+  object-fit: contain;
+  border-radius: 10px;
+  user-select: none;
+}
+
+/* Lente */
+.zoom-lens{
+  position:absolute;
+  pointer-events:none;
+  border:2px solid rgba(0,0,0,.25);
+  border-radius: 10px;
+  background: radial-gradient(rgba(255,255,255,.18), rgba(255,255,255,.05));
+  box-shadow: 0 4px 16px rgba(0,0,0,.15) inset, 0 2px 10px rgba(0,0,0,.08);
+}
+
+/* Panel de zoom (limitado) */
+.zoom-pane{
+  position: fixed;
+  z-index: 999;
+  border-radius: 12px;
+  background-repeat:no-repeat;
+  background-color:#fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+  border:1px solid rgba(0,0,0,.08);
+  overflow:hidden;
+
+  /* límites para que nunca sea exagerado */
+  max-width: min(40vw, 520px);
+  max-height: min(70vh, 520px);
+}
+
+/* En pantallas táctiles: desactivar hover zoom */
+@media (pointer: coarse){
+  .zoom-lens, .zoom-pane{ display:none !important; }
+}

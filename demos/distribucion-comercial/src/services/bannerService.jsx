@@ -1,0 +1,1 @@
+export const getActiveBannersByPlacement=async(placement)=>[{id:'demo-banner',title:'Selección para el sector productivo',alt:'Catálogo de demostración',imageUrl:`${import.meta.env.BASE_URL}demo-assets/banner.svg`,linkUrl:'',placements:[placement],active:true,order:0}];

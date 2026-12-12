@@ -1,0 +1,555 @@
+.catMegaWrap {
+  position: relative;
+  z-index: 3300;
+  font-family: var(--cod-font-sans, inherit);
+}
+
+/* =========================
+   BOTÓN PRINCIPAL
+   ========================= */
+
+.catMegaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.catMegaBtn:hover,
+.catMegaBtn.is-open {
+  background: #f5a623;
+  border-color: #f5a623;
+  color: #1f2a59;
+  transform: translateY(-1px);
+}
+
+.catMegaBtn__icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+/* =========================
+   BACKDROP
+   ========================= */
+
+.catMegaBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3300;
+  background: transparent;
+}
+
+/* =========================
+   PANEL
+   ========================= */
+
+.catMegaPanel {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  z-index: 3310;
+  width: min(380px, calc(100vw - 24px));
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(31, 42, 89, 0.12);
+  background: #ffffff;
+  color: #1f2a59;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  outline: none;
+}
+
+.catMegaPanel::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 28px;
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-left: 1px solid rgba(31, 42, 89, 0.12);
+  border-top: 1px solid rgba(31, 42, 89, 0.12);
+  transform: rotate(45deg);
+}
+
+/* =========================
+   HEADER DEL PANEL
+   ========================= */
+
+.catMegaTop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 12px;
+  background: linear-gradient(135deg, #1f2a59 0%, #27376f 100%);
+  color: #ffffff;
+}
+
+.catMegaBreadcrumb {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.92rem;
+  font-weight: 900;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.catMegaTopActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.catBackBtn,
+.catCloseBtn {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.catBackBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.catBackBtn svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.4;
+}
+
+.catBackBtn:hover {
+  background: #f5a623;
+  color: #1f2a59;
+}
+
+.catCloseBtn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.catCloseBtn svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.5;
+}
+
+.catCloseBtn:hover {
+  background: #f5a623;
+  color: #1f2a59;
+}
+
+/* =========================
+   VIEWPORT / SLIDER
+   ========================= */
+
+.catMegaViewport {
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.catMegaCarousel {
+  display: flex;
+  width: 100%;
+  transition: transform 0.26s ease;
+  will-change: transform;
+}
+
+.catMegaPane {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  padding: 14px;
+  max-height: 430px;
+  overflow-y: auto;
+}
+
+.catMegaPane::-webkit-scrollbar {
+  width: 8px;
+}
+
+.catMegaPane::-webkit-scrollbar-track {
+  background: #f3f5f9;
+  border-radius: 999px;
+}
+
+.catMegaPane::-webkit-scrollbar-thumb {
+  background: rgba(31, 42, 89, 0.25);
+  border-radius: 999px;
+}
+
+.catMegaPane::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 42, 89, 0.38);
+}
+
+/* =========================
+   ENCABEZADO DE NIVEL
+   ========================= */
+
+.catPaneHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.catPaneTitle {
+  min-width: 0;
+  color: #1f2a59;
+  font-size: 0.92rem;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.catPaneGoBtn {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid rgba(245, 166, 35, 0.35);
+  border-radius: 999px;
+  background: rgba(245, 166, 35, 0.12);
+  color: #1f2a59;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.catPaneGoBtn:hover {
+  background: #f5a623;
+  border-color: #f5a623;
+  color: #1f2a59;
+}
+
+/* =========================
+   LISTA DE CATEGORÍAS
+   ========================= */
+
+.catList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catList li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catItem {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(31, 42, 89, 0.1);
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1f2a59;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.catItem:hover,
+.catItem.active {
+  transform: translateY(-1px);
+  border-color: rgba(245, 166, 35, 0.55);
+  background: rgba(245, 166, 35, 0.12);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
+}
+
+.catItemText {
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-size: 0.88rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.catItemIcon {
+  flex: 0 0 auto;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #1f2a59;
+  color: #ffffff;
+  line-height: 1;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.catItemIcon svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.4;
+}
+
+.catItem:hover .catItemIcon,
+.catItem.active .catItemIcon {
+  background: #f5a623;
+  color: #1f2a59;
+  transform: translateX(1px);
+}
+
+/* =========================
+   ESTADOS
+   ========================= */
+
+.catEmpty {
+  padding: 18px 14px;
+  border-radius: 16px;
+  background: #f7f8fb;
+  color: #6b7280;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.catMegaLoading {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+}
+
+.catMegaLoading span {
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #eef2f7, #f8fafc, #eef2f7);
+  background-size: 200% 100%;
+  animation: catMegaPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes catMegaPulse {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* =========================
+   BOTÓN INFERIOR
+   ========================= */
+
+.catMegaBottom {
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(31, 42, 89, 0.08);
+  background: #f7f8fb;
+}
+
+.catGoCurrentBtn {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #1f2a59;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.catGoCurrentBtn:hover {
+  background: #f5a623;
+  color: #1f2a59;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 575.98px) {
+  .catMegaBtn {
+    min-height: 40px;
+    padding: 9px 13px;
+    font-size: 0.92rem;
+  }
+
+  .catMegaBtn__icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .catMegaPanel {
+    position: fixed;
+    top: 126px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: calc(100vh - 150px);
+    border-radius: 20px;
+  }
+
+  .catMegaPanel::before {
+    display: none;
+  }
+
+  .catMegaTop {
+    padding: 14px 14px 11px;
+  }
+
+  .catMegaBreadcrumb {
+    font-size: 0.86rem;
+  }
+
+  .catMegaPane {
+    max-height: calc(100vh - 270px);
+    padding: 12px;
+  }
+
+  .catItem {
+    min-height: 42px;
+    padding: 9px 11px;
+  }
+
+  .catItemText {
+    font-size: 0.84rem;
+  }
+
+  .catItemIcon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .catItemIcon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .catPaneGoBtn {
+    font-size: 0.74rem;
+  }
+}
+
+
+/* =========================
+   AJUSTE FINAL: SIN BARRAS Y TEXTO NORMAL
+   ========================= */
+
+/* Oculta barras sin romper el scroll táctil */
+.catMegaPanel,
+.catMegaViewport,
+.catMegaCarousel,
+.catMegaPane {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.catMegaPanel::-webkit-scrollbar,
+.catMegaViewport::-webkit-scrollbar,
+.catMegaCarousel::-webkit-scrollbar,
+.catMegaPane::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Mantiene scroll en móvil, pero sin la barra horrible */
+.catMegaPane {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Quitar negritas exageradas */
+.catMegaBreadcrumb {
+  font-weight: 600;
+}
+
+.catPaneTitle {
+  font-weight: 600;
+}
+
+.catItem {
+  font-weight: 500;
+}
+
+.catItemText {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.catPaneGoBtn {
+  font-weight: 600;
+}
+
+.catGoCurrentBtn {
+  font-weight: 600;
+}
+
+.catMegaBtn {
+  font-weight: 700;
+}

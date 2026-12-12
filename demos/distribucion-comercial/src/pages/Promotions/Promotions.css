@@ -1,0 +1,188 @@
+/* ================== PROMOTIONS (PÚBLICO) ================== */
+.promos-page{
+  --navy:#222a5c; --orange:#ff8f2a; --muted:#6b6b6f; --line:#e7e7ea; --card:#fff;
+  max-width:1200px; margin:0 auto; padding:16px;
+}
+@media (min-width:1360px){ .promos-page{ max-width:1400px; } }
+@media (min-width:1680px){ .promos-page{ max-width:1600px; } }
+
+.promos-hero{
+  display:flex; justify-content:space-between; align-items:flex-end; gap:12px;
+  margin-bottom:8px;
+}
+.promos-hero h1{ margin:0; color:var(--navy); }
+.promos-hero .muted{ color:var(--muted); margin-top:4px; }
+.hero-left{ min-width:0; }
+.legal-note{
+  color:var(--muted); font-size:14px; line-height:1.25; text-align:right; white-space:nowrap; max-width:520px;
+}
+@media (max-width:720px){
+  .promos-hero{ flex-direction:column; align-items:flex-start; }
+  .legal-note{ text-align:left; white-space:normal; }
+}
+
+/* Toolbar (si la usas) */
+.promos-toolbar{
+  display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+  border:1px solid var(--line); border-radius:12px; padding:10px; margin:12px 0 16px;
+}
+.promos-toolbar .seg{ display:flex; gap:8px; align-items:center; }
+
+.btn{
+  appearance:none; border:1px solid var(--line); background:#fff; color:#111;
+  padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600;
+}
+.btn.primary{ background:var(--navy); color:#fff; border-color:var(--navy); }
+.btn.ghost{ background:transparent; }
+.btn:disabled{ opacity:.6; cursor:not-allowed; }
+
+.notice.error{
+  background:#fee2e2; border:1px solid #fecaca; color:#7f1d1d;
+  border-radius:10px; padding:10px 12px; margin:8px 0 16px;
+}
+
+/* ================== GRID ================== */
+.promos-grid{ display:grid; gap:12px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (min-width:1360px){ .promos-grid{ grid-template-columns:repeat(4,1fr); } }
+@media (min-width:1680px){ .promos-grid{ grid-template-columns:repeat(5,1fr); } }
+@media (max-width:1024px){ .promos-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:620px){ .promos-grid{ grid-template-columns:1fr; } }
+
+.empty{ text-align:center; color:var(--muted); padding:28px 0; }
+
+/* ================== TARJETA ================== */
+.promo-card{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  overflow:hidden; display:flex; flex-direction:column;
+}
+
+/* Miniatura CUADRADA y COMPLETA (sin recorte) */
+.thumb{
+  position:relative; width:100%; aspect-ratio:1 / 1;
+  background:#f5f6f8; display:flex; align-items:center; justify-content:center;
+  border-bottom:1px solid var(--line); cursor:pointer;
+}
+.thumb img{
+  width:100%; height:100%; object-fit:contain; display:block; padding:6px;
+}
+
+/* Nombre debajo (2 líneas máx) */
+.caption{
+  padding:10px 12px; background:#fff; font-weight:700; font-size:14px; line-height:1.25;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden; white-space:initial; word-break:break-word;
+}
+
+.promos-actions{ display:flex; justify-content:center; margin:16px 0 28px; }
+
+/* ================== MODAL / LIGHTBOX ================== */
+/* Bloquear scroll del body cuando está abierto */
+html.modal-open, html.modal-open body{ overflow:hidden !important; height:100%; }
+
+/* Overlay a pantalla completa (siempre encima de todo) */
+.promo-modal{
+  position:fixed; inset:0; z-index:100000;
+  background:rgba(10,12,24,.86);
+  display:grid; place-items:center;
+  padding:
+    max(16px, calc(env(safe-area-inset-top) + 8px))
+    max(16px, calc(env(safe-area-inset-right) + 8px))
+    max(24px, calc(env(safe-area-inset-bottom) + 12px))
+    max(16px, calc(env(safe-area-inset-left) + 8px));
+}
+
+/* Imagen centrada y contenida sin deformarse */
+.promo-modal .modal-img{
+  max-width:calc(100vw - 64px);
+  max-height:calc(100vh - 120px);   /* fallback */
+  max-height:calc(100svh - 120px);  /* viewport estable en mobile */
+  width:auto; height:auto; object-fit:contain;
+  border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,.5);
+  background:#fff;
+}
+
+/* Botón cerrar (fijo en esquina, siempre visible) */
+.promo-modal .close{
+  position:fixed;
+  top: max(14px, calc(env(safe-area-inset-top) + 10px));
+  right: max(14px, calc(env(safe-area-inset-right) + 10px));
+  width:44px; height:44px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(0,0,0,.35); color:#fff; font-size:22px; line-height:1;
+  display:grid; place-items:center; cursor:pointer; backdrop-filter:blur(2px);
+}
+.promo-modal .close:hover{ background:rgba(0,0,0,.5); }
+
+/* Flechas de navegación (scoped para no romper el header .nav) */
+.promo-modal .nav{
+  position:fixed; top:50%; transform:translateY(-50%);
+  width:44px; height:44px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(0,0,0,.35); color:#fff; font-size:28px; line-height:1;
+  display:grid; place-items:center; cursor:pointer; backdrop-filter:blur(2px);
+}
+.promo-modal .nav.prev{ left:max(10px, env(safe-area-inset-left)); }
+.promo-modal .nav.next{ right:max(10px, env(safe-area-inset-right)); }
+.promo-modal .nav:hover{ background:rgba(0,0,0,.5); }
+
+/* Limpiezas de versiones previas */
+.dim{ display:none !important; }
+/* IMPORTANTÍSIMO: NO vuelvas a agregar esta regla, recortaba las miniaturas
+   .thumb img{ object-fit: cover; padding:0; } */
+
+
+/* ——— Modal con frame que recorta ——— */
+.promo-modal{ overflow: hidden; }  /* evita scroll raro en algunos móviles */
+
+.promo-modal .modal-frame{
+  max-width: calc(100vw - 64px);
+  max-height: calc(100svh - 120px);
+  display: grid; place-items: center;
+  overflow: hidden;                     /* recorte real */
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  background: #fff;
+}
+
+/* La imagen se “agranda” apenas y queda recortada por el frame */
+.promo-modal .modal-img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.012);              /* ajusta 1.008–1.02 si hace falta */
+  transform-origin: center;
+}
+
+/* ——— Anti-barras en THUMBS ——— */
+.thumb{ overflow: hidden; }                  /* imprescindible para recortar */
+.thumb img{
+  object-fit: contain;
+  transform: scale(1.012);                   /* ~1.2% de overscan */
+  transform-origin: center;
+  padding: 0;                                /* evita halos */
+}
+@media (max-width: 620px){
+  .thumb img{ transform: scale(1.015); }     /* un pelín más en móviles */
+}
+
+/* ——— Modal con frame que recorta ——— */
+.promo-modal{ overflow: hidden; }  /* evita scroll raro en algunos móviles */
+
+.promo-modal .modal-frame{
+  max-width: calc(100vw - 64px);
+  max-height: calc(100svh - 120px);
+  display: grid; place-items: center;
+  overflow: hidden;                     /* recorte real */
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  background: #fff;
+}
+
+/* La imagen se “agranda” apenas y queda recortada por el frame */
+.promo-modal .modal-img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.012);              /* ajusta 1.008–1.02 si hace falta */
+  transform-origin: center;
+}

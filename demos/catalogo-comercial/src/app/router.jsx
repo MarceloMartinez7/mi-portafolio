@@ -1,0 +1,4 @@
+import {createBrowserRouter,Navigate} from 'react-router-dom';
+import MainLayout from '../components/layout/MainLayout.jsx';
+import Home from '../pages/HomePage.jsx';import Products from '../pages/ProductsPage.jsx';import Detail from '../pages/ProductDetailPage.jsx';import Promotions from '../pages/PromotionsPage.jsx';import Catalogs from '../pages/CatalogsPage.jsx';import Contact from '../pages/ContactPage.jsx';
+export const router=createBrowserRouter([{path:'/',element:<MainLayout/>,children:[{index:true,element:<Home/>},{path:'productos',element:<Products/>},{path:'productos/:slug',element:<Detail/>},{path:'ofertas',element:<Promotions/>},{path:'catalogos',element:<Catalogs/>},{path:'contacto',element:<Contact/>},{path:'*',element:<Navigate to="/" replace/>}]}],{basename:import.meta.env.BASE_URL.replace(/\/$/,'')});

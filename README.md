@@ -54,6 +54,20 @@ En `experience`, `projects` y `training`, los campos `icon`, `title`, `subtitle`
 
 Para los proyectos, `url` es el enlace a la demostración y `github` es el enlace al repositorio. Pueden dejarse vacíos hasta tener las demostraciones y los repositorios listos.
 
+### Demostraciones incluidas
+
+El portafolio incluye diez demos con nombres genéricos, capturas y datos ficticios. Sus enlaces usan `/demos/.../` y se publican junto con el portafolio. Las aplicaciones de catálogo, bienestar, hotel y finanzas conservan sus interfaces adaptadas; los proyectos móvil, Rails, R y scripting tienen muestras web identificadas como adaptaciones.
+
+La guía [demos/README.md](demos/README.md) detalla el alcance y cómo regenerarlas. Las fuentes están en `demos/`, los archivos publicables en `assets/demos/` y las capturas en `assets/images/demos/`. Los cambios de prueba se guardan localmente; **Restablecer demo** recupera los ejemplos de esa aplicación.
+
+Para revisar únicamente las demos:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/serve_demos.py
+```
+
+Abre [la galería local](http://127.0.0.1:4173/demos/). No necesitas acceso a servicios de los proyectos entregados.
+
 Los iconos generales usan nombres de [Lucide](https://lucide.dev/icons/) y las tecnologías usan clases de [Devicon](https://devicon.dev/).
 
 ### Foto, imágenes y CV
@@ -93,6 +107,16 @@ Para crear un archivo estático del frontend:
 
 La exportación genera `frontend.zip`. Antes de compartirla, comprueba el sitio, los enlaces y los datos públicos. Exportar por sí solo no publica el portafolio.
 
+Para comprobar las diez demos y preparar el sitio exportado:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_demos.py
+.\.venv\Scripts\python.exe scripts/prepare_publish.py
+.\.venv\Scripts\python.exe scripts/serve_demos.py --site --port 4180
+```
+
+Abre [el portafolio exportado](http://127.0.0.1:4180/). `prepare_publish.py` requiere una exportación completa, comprueba que incluya todas las demos y capturas y reemplaza la carpeta generada `public/`.
+
 ## Desplegar en Netlify
 
 Conecta el repositorio de GitHub desde **Import an existing project** y selecciona la rama `main`. [netlify.toml](netlify.toml) define la configuración de compilación y publicación:
@@ -106,6 +130,8 @@ Conecta el repositorio de GitHub desde **Import an existing project** y seleccio
 | Node.js | Última versión de la rama `22` |
 
 El proceso instala las dependencias, exporta el frontend y prepara `public/index.html`. Si falla alguna fase o falta esa página, la compilación se detiene. Netlify debe publicar la carpeta `public`, que contiene la web compilada.
+
+También comprueba los archivos de las demos y conserva sus reglas de rutas en `_redirects`. Las demos compiladas ya están incluidas en `assets/`; el despliegue no requiere Supabase, Firebase ni instalar sus dependencias Node por separado.
 
 Si ya habías conectado el repositorio con otra configuración, inicia un nuevo despliegue desde **Deploys → Trigger deploy → Deploy project**. Comprueba en el registro que el comando sea `bash build.sh` y el directorio de publicación termine en `/public`.
 

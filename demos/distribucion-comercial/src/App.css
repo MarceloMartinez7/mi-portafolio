@@ -1,0 +1,115 @@
+/* ===== Reset y base ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { width: 100%; overflow-x: hidden; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f8f9fa;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* MAIN sin espacios arriba */
+.main-content {
+  flex: 1;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  /* Evita colapso de márgenes del primer hijo */
+  overflow: hidden;
+}
+
+/* Si usas header sticky y necesitas compensar, activa esta clase en el root */
+:root { --header-height: 0px; }
+.has-sticky-header .main-content { padding-top: var(--header-height); }
+
+/* Helpers globales que ya tenías */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* --- Anti-gap entre header y main --- */
+header, .header, .site-header { margin-bottom: 0 !important; border-bottom: 0 !important; }
+.header-spacer, .nav-spacer, .toolbar-spacer { display: none !important; height: 0 !important; }
+.main-content > *:first-child { margin-top: 0 !important; }
+
+/* Responsive mínimos que ya tenías */
+@media (max-width: 768px) {
+  .container { padding: 0 15px; }
+  .main-content { padding-top: 0 !important; }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 10px; }
+}
+
+/* ===== Scroll Reveal base ===== */
+:root{
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-time: .66s;
+}
+
+.anim-ready .reveal{
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    transform var(--reveal-time) var(--reveal-ease),
+    opacity   var(--reveal-time) var(--reveal-ease),
+    box-shadow var(--reveal-time) var(--reveal-ease);
+  will-change: transform, opacity;
+}
+
+.anim-ready .reveal.reveal-pop{ transform: translateY(8px) scale(.985); }
+.anim-ready .reveal.is-visible{ opacity:1; transform:none; }
+
+/* Hover sutil cuando ya apareció */
+.brand-card.is-visible:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+}
+
+/* Accesibilidad: respeta reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .anim-ready .reveal,
+  .anim-ready .reveal.is-visible{
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+:root{
+  --a-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --a-time: .66s;
+}
+
+.motion .will-animate {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    transform var(--a-time) var(--a-ease),
+    opacity   var(--a-time) var(--a-ease);
+  will-change: transform, opacity;
+}
+.motion .will-animate.pop { transform: translateY(8px) scale(.985); }
+.motion .is-visible { opacity: 1; transform: none; }
+
+/* Delays rápidos (puedes usarlos por nth-child en cada vista) */
+.delay-1 { transition-delay: .06s; }
+.delay-2 { transition-delay: .12s; }
+.delay-3 { transition-delay: .18s; }
+.delay-4 { transition-delay: .24s; }
+.delay-5 { transition-delay: .30s; }
+.delay-6 { transition-delay: .36s; }
+
+@media (prefers-reduced-motion: reduce){
+  .motion .will-animate,
+  .motion .is-visible{
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

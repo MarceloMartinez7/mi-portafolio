@@ -1,0 +1,139 @@
+:root{
+  --navy:#222a5c;
+  --orange:#ff8f2a;
+  --text:#1d1d1f;
+}
+
+.contact-page{
+  background:#fff;
+  color:var(--text);
+  margin-top:0 !important;
+  overflow-x: clip;
+}
+
+.contact-page .contact-container{
+  padding-top: 20px;
+}
+
+/* Encabezado simple (sin hero gigante) */
+.contact-head{
+  background:#fff;
+  border-radius: 18px;
+  padding: 16px 20px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.10);
+  margin: 12px 0 18px;
+}
+
+.contact-title{
+  margin:0;
+  color: var(--navy);
+  font-weight: 900;
+  font-size: clamp(26px, 3.6vw, 40px);
+  line-height: 1.1;
+}
+
+.contact-subtitle{
+  display:block;
+  margin-top: 4px;
+  letter-spacing: .16em;
+  font-weight: 900;
+  color: var(--orange);
+}
+
+/* Textos */
+.contact-page .eyebrow{
+  color:var(--orange);
+  font-weight:800;
+  margin:0 0 12px;
+}
+.contact-page .lead{
+  margin:0 0 16px;
+  line-height:1.65;
+  color:var(--text);
+}
+
+/* Lista contacto */
+.contact-page .contact-list{
+  list-style:none;
+  padding:0;
+  margin:0 0 16px;
+  display:grid;
+  gap:14px;
+  grid-template-columns:1fr 1fr;
+}
+.contact-page .item{
+  display:grid;
+  grid-template-columns:44px 1fr;
+  gap:12px;
+  align-items:flex-start;
+}
+.contact-page .icon{
+  width:44px;
+  height:44px;
+  border-radius:999px;
+  background:#eef1f7;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  color:var(--navy);
+}
+.contact-page .label{
+  font-weight:800;
+  color:var(--text);
+  margin-bottom:2px;
+}
+.contact-page .value,
+.contact-page .value a{
+  color:var(--navy);
+  text-decoration:none;
+  font-weight:800;
+}
+.contact-page .value a:hover{
+  text-decoration:underline;
+}
+
+/* Ubicaciones */
+.contact-page .locations-text{
+  margin-top:28px;
+}
+.contact-page .locations-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:48px;
+}
+.contact-page .country{
+  color:var(--navy);
+  font-weight:800;
+  font-size:clamp(22px, 3vw, 32px);
+  margin:2px 0 10px;
+}
+.contact-page .check-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  gap:10px;
+}
+.contact-page .check-list li{
+  position:relative;
+  padding-left:26px;
+  line-height:1.5;
+  color:#3a3f57;
+}
+.contact-page .check-list li::before{
+  content:"✓";
+  position:absolute;
+  left:0;
+  top:0;
+  color:var(--orange);
+  font-weight:900;
+}
+
+/* Responsive */
+@media (max-width: 992px){
+  .contact-page .contact-container{ padding-top:18px; }
+}
+@media (max-width: 768px){
+  .contact-page .contact-list{ grid-template-columns:1fr; }
+  .contact-page .locations-grid{ grid-template-columns:1fr; gap:24px; }
+}

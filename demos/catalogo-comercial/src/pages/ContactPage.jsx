@@ -1,0 +1,5 @@
+import { useState } from 'react';
+export default function Contact() {
+ const [sent,setSent]=useState(false);
+ return <section id="demo-contacto" className="container py-5" style={{maxWidth:760}}><span className="text-uppercase text-secondary">Atención al cliente</span><h1 className="my-3">Consulta de productos</h1><p>Probá el formulario con información ficticia. La consulta se confirma en esta pantalla.</p><form onSubmit={event=>{event.preventDefault();setSent(true);}} className="d-grid gap-3"><label>Nombre<input className="form-control mt-1" name="name" placeholder="Nombre de ejemplo" required /></label><label>Correo electrónico<input className="form-control mt-1" name="email" type="email" placeholder="persona@example.test" required /></label><label>Tu consulta<textarea className="form-control mt-1" name="message" rows="4" placeholder="Me interesa conocer más sobre un producto…" required /></label><button className="btn btn-dark" type="submit">Simular consulta</button>{sent&&<p className="alert alert-success" role="status">Consulta de ejemplo registrada en esta pantalla. Podés seguir explorando la demo.</p>}</form></section>;
+}

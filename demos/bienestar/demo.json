@@ -1,0 +1,22 @@
+{
+  "title": "Gestión de bienestar",
+  "description": "Seguimiento emocional con espacios personal, infantil y profesional: registros, diario, calendario, agenda y asignaciones con datos ficticios.",
+  "technologies": [
+    {
+      "name": "React",
+      "icon": "devicon-react-original"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "devicon-javascript-plain"
+    },
+    {
+      "name": "Bootstrap",
+      "icon": "devicon-bootstrap-plain"
+    }
+  ],
+  "source_kind": "frontend-adaptado",
+  "storage_prefixes": [
+    "bienestar:"
+  ]
+}

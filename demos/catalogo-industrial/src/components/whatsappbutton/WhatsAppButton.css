@@ -1,0 +1,74 @@
+/* consulta de ejemploButton.css — versión con tamaños mayores en desktop */
+:root{
+  /* Tamaños por defecto (ESCRITORIO) */
+  --wa-size: 76px;     /* antes 60px */
+  --wa-icon: 34px;     /* antes 30px */
+  --wa-offset: 24px;   /* margen a bordes */
+}
+
+.whatsapp-button {
+  position: fixed;
+  bottom: var(--wa-offset);
+  right: var(--wa-offset);
+  z-index: 1000;
+}
+
+.whatsapp-button a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--wa-size);
+  height: var(--wa-size);
+  background-color: #25d366;
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+  animation: pulse 2s infinite;
+}
+
+.whatsapp-button a:hover {
+  background-color: #128c7e;
+  transform: scale(1.06);
+}
+
+/* Accesibilidad al navegar con teclado */
+.whatsapp-button a:focus-visible{
+  outline: 3px solid #128c7e;
+  outline-offset: 3px;
+}
+
+.whatsapp-button svg {
+  width: var(--wa-icon);
+  height: var(--wa-icon);
+  fill: #fff;
+}
+
+/* Animación de pulso */
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+  70%  { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* Muy grandes (monitores anchos) */
+@media (min-width: 1440px){
+  .whatsapp-button{
+    --wa-size: 84px;
+    --wa-icon: 38px;
+    --wa-offset: 28px;
+  }
+}
+
+/* Móvil: mantener compacto */
+@media (max-width: 768px) {
+  .whatsapp-button{
+    --wa-size: 50px;
+    --wa-icon: 24px;
+    --wa-offset: 15px;
+  }
+}
+
+/* Si el usuario prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce){
+  .whatsapp-button a{ animation: none; }
+}

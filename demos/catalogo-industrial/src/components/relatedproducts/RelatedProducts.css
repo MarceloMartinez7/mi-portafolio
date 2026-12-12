@@ -1,0 +1,90 @@
+.rp-section {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.rp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rp-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  font-weight: 900;
+  color: #1f2d5a;
+  letter-spacing: 0.01em;
+}
+
+.rp-state,
+.rp-empty {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #4b5563;
+  font-weight: 600;
+}
+
+.rp-mobile-hint {
+  display: none;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.rp-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rp-item {
+  min-width: 0;
+}
+
+.rp-item .cod-product-card {
+  height: 100%;
+}
+
+@media (max-width: 991.98px) {
+  .rp-mobile-hint {
+    display: block;
+  }
+
+  .rp-list {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rp-list::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .rp-list::-webkit-scrollbar-thumb {
+    background: rgba(31, 45, 90, 0.22);
+    border-radius: 999px;
+  }
+
+  .rp-item {
+    flex: 0 0 84%;
+    max-width: 84%;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .rp-item {
+    flex: 0 0 88%;
+    max-width: 88%;
+  }
+}

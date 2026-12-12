@@ -39,7 +39,8 @@ def info_detail(info: Info) -> rx.Component:
                         info.url != "",
                         icon_button(
                             "link",
-                            info.url
+                            info.url,
+                            text="Probar demo" if info.url.startswith("/demos/") else ""
                         )
                     ),
                     rx.cond(

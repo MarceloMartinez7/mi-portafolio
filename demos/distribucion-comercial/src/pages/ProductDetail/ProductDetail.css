@@ -1,0 +1,2160 @@
+:root{
+  --navy:#222a5c;
+  --grey-1:#f6f6f7;
+  --grey-2:#e7e7ea;
+  --text:#1d1d1f;
+  --muted:#6b6b6f;
+  --orange:#ff8f2a;
+
+  --a-time:.35s;
+  --a-ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ===== Contenedor + barra decorativa ===== */
+.product-detail-container{
+  position:relative;
+  padding:28px 0 56px;
+  overflow-x:hidden;
+  padding-bottom:max(72px, env(safe-area-inset-bottom));
+  z-index:0;
+}
+.product-detail-container::after{
+  content:"";
+  position:absolute; left:12px; right:12px; bottom:12px; height:10px;
+  background:var(--navy); border-radius:12px;
+  pointer-events:none;        /* no bloquea clics */
+  z-index:-1;
+}
+
+/* ===== Breadcrumb ===== */
+.breadcrumb{
+  margin:0 0 28px; font-size:.9rem; color:var(--muted);
+  display:flex; gap:8px; flex-wrap:wrap; position:relative; z-index:2;
+}
+.breadcrumb::after{
+  content:"";
+  position:absolute; left:12px; right:12px; top:calc(100% + 8px); height:10px;
+  background:var(--navy); border-radius:12px; pointer-events:none;
+}
+.breadcrumb a{ color:var(--navy); text-decoration:none; }
+.breadcrumb span{ color:var(--text); }
+
+/* ===== Layout principal ===== */
+.product-detail-content{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:28px;
+}
+
+/* =========================================
+   Galería izquierda
+   ========================================= */
+.product-images{ width:100%; max-width:520px; margin:0 auto; }
+
+.left-column-title{
+  font-size:clamp(1.125rem, 2.2vw, 1.75rem);
+  font-weight:700; color:var(--navy); margin:0 0 10px 4px;
+}
+
+.main-image-container{
+  background:#fff; border:1px solid var(--grey-2); border-radius:18px;
+  padding:14px; display:flex; justify-content:center;
+}
+
+.main-image{
+  position:relative;
+  display:flex; align-items:center; justify-content:center;
+  width:100%; max-width:480px;
+  aspect-ratio:4/3; max-height:360px;
+  background:var(--grey-1); border-radius:14px;
+  overflow:hidden;            /* no sangra el lente */
+  cursor:zoom-in; margin:0 auto;
+}
+.main-image img{ width:100%; height:100%; object-fit:contain; }
+
+.image-nav-btn{
+  position:absolute; top:50%; transform:translateY(-50%);
+  width:40px; height:40px; border-radius:50%; border:none;
+  background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.15);
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px; line-height:1; opacity:.9; cursor:pointer;
+}
+.prev-btn{ left:8px; } .next-btn{ right:8px; }
+
+.image-indicators{
+  position:absolute; bottom:10px; left:0; right:0;
+  display:flex; justify-content:center; gap:6px;
+}
+.image-indicators .indicator{
+  width:8px; height:8px; border-radius:50%;
+  background:rgba(0,0,0,.25); border:none; cursor:pointer;
+}
+.image-indicators .indicator.active{ background:#fff; }
+
+/* Miniaturas (grid en desktop, carrusel en móvil) */
+.image-thumbnails{
+  margin-top:14px; max-width:480px; margin-inline:auto;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:64px; gap:10px; overflow:hidden;
+}
+.thumbnail{
+  background:#f1f1f1; border:1px solid var(--grey-2); border-radius:10px;
+  height:64px; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:transform .2s, border-color .2s, box-shadow .2s;
+}
+.thumbnail img{ max-height:54px; max-width:100%; object-fit:contain; }
+.thumbnail:hover{ transform:translateY(-2px); }
+.thumbnail.active{ outline:2px solid var(--navy); border-color:var(--navy); }
+
+/* =========================================
+   Columna derecha (info)
+   ========================================= */
+.product-info{ display:grid; gap:16px; }
+.info-card{
+  background:#fff; border:1px solid var(--grey-2); border-radius:12px; padding:16px 18px;
+}
+
+.product-info h1.product-title{
+  font-size:1.25rem; font-weight:800; margin:2px 0 0; color:var(--text); text-transform:uppercase;
+}
+
+/* Desktop: título a la izquierda, ocúltalo aquí */
+@media (min-width:992px){
+  .left-column-title{ display:block; }
+  .product-info .product-title{
+    position:absolute !important; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+}
+/* Móvil: título dentro de la tarjeta */
+@media (max-width:991.98px){
+  .left-column-title{ display:none; }
+  .product-info .product-title{
+    position:static !important; width:auto; height:auto; margin:0 0 6px 0;
+    overflow:visible; clip:auto; white-space:normal; border:0;
+  }
+}
+
+/* Marca / logos */
+.brand-row{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.brand-chip{ display:inline-flex; align-items:center; gap:10px; font-weight:700; color:var(--text); }
+.brand-chip::before{ content:""; width:34px; height:4px; background:var(--orange); border-radius:4px; display:inline-block; }
+.brand-logos{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:8px; }
+.brand-logo{ height:36px; width:auto; object-fit:contain; }
+@media (min-width:992px){ .brand-logo{ height:42px; } }
+
+/* Meta */
+.product-meta{ display:flex; gap:14px; align-items:center; color:var(--muted); font-size:.92rem; flex-wrap:wrap; }
+.availability-status{ padding:4px 10px; border-radius:999px; background:var(--grey-1); font-weight:600; }
+.availability-status.available{ color:#1b7e29; }
+.availability-status.unavailable{ color:#9b1b1b; }
+
+/* ===== Descripción (sin clamps) ===== */
+.product-description.info-card{
+  display:flow-root;          /* el card envuelve su contenido */
+  overflow:visible !important;
+  height:auto !important;
+  max-height:none !important;
+}
+.full-desc{
+  margin:0; color:var(--muted); line-height:1.55; font-size:.95rem;
+  display:block !important; white-space:normal !important;
+  overflow:visible !important; text-overflow:clip !important;
+  -webkit-line-clamp:unset !important; -webkit-box-orient:unset !important;
+  mask-image:none !important; -webkit-mask-image:none !important;
+}
+
+/* ===== Especificaciones ===== */
+.specs.info-card{ padding-bottom:14px; }
+.specs h3{ margin-bottom:10px; font-size:.95rem; font-weight:800; color:var(--text); text-transform:uppercase; }
+
+.specs-table{ width:100%; border-collapse:collapse; table-layout:fixed; }
+.specs-table th, .specs-table td{
+  border-top:1px solid #eef2f7; padding:10px 12px; vertical-align:top; word-wrap:break-word;
+}
+.specs-table th{ text-align:left; width:48%; font-weight:600; background:#fff; }
+.specs-table td{ width:52%; }
+
+/* ===== PDFs (ajustado) ===== */
+.product-detail-container .pdf-list{ list-style:none; padding:0; margin:8px 0 0; }
+.product-detail-container .pdf-item + .pdf-item{ margin-top:8px; }
+.product-detail-container .pdf-link{
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none;
+  font-size:14px;            /* tamaño del texto del link */
+  line-height:1.2;
+}
+.product-detail-container .pdf-icon{
+  font-size:18px;            /* tamaño real del icono */
+  line-height:1;             /* evita crecer por altura de línea */
+  flex:0 0 auto;             /* no se estira */
+  color:var(--navy);
+}
+.product-detail-container .pdf-name{ text-decoration:underline; }
+
+@media (max-width:768px){
+  .product-detail-container .pdf-link{ font-size:15px; }
+  .product-detail-container .pdf-icon{ font-size:20px; }
+}
+
+/* ===== Modal de imagen ===== */
+.image-modal{ position:fixed; inset:0; background:rgba(0,0,0,.6); display:grid; place-items:center; z-index:50; }
+.modal-content{ position:relative; background:#fff; border-radius:14px; padding:14px; max-width:min(980px,92vw); width:100%; }
+.modal-close-btn{ border:none; background:transparent; font-size:28px; cursor:pointer; position:absolute; top:14px; right:18px; }
+.modal-image-container{ position:relative; background:var(--grey-1); border-radius:10px; overflow:hidden; height:min(78vh,720px); display:grid; place-items:center; }
+.modal-image-container img{ max-width:100%; max-height:100%; object-fit:contain; }
+.modal-nav-btn{ position:absolute; top:50%; transform:translateY(-50%); border:none; width:42px; height:42px; border-radius:50%; background:rgba(0,0,0,.25); color:#fff; font-size:28px; cursor:pointer; }
+.modal-prev-btn{ left:12px; } .modal-next-btn{ right:12px; }
+.modal-image-indicators{ position:absolute; bottom:10px; left:0; right:0; display:flex; justify-content:center; gap:6px; }
+.modal-indicator{ width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.5); border:none; cursor:pointer; }
+.modal-indicator.active{ background:#fff; }
+.image-counter{ margin-top:8px; text-align:center; color:var(--muted); }
+
+/* ===== Relacionados ===== */
+.product-related{ margin:40px auto 0; padding:0 16px; max-width:1100px; }
+.product-related h2{ font-size:1.4rem; margin:0 0 16px; }
+
+.related-scroller{ position:relative; margin:0 auto; max-width:1100px; }
+.related-track{
+  display:grid; grid-auto-flow:column; grid-auto-columns:minmax(240px,280px);
+  gap:16px; overflow-x:auto; padding:4px 8px 12px;
+  scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+}
+.related-card{ scroll-snap-align:start; }
+
+.rel-nav{
+  position:absolute; top:45%; transform:translateY(-50%);
+  border:none; width:36px; height:36px; border-radius:50%;
+  background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.15);
+  cursor:pointer; font-size:22px; line-height:36px; text-align:center; color:#1d1d1f;
+}
+.rel-prev{ left:-10px; } .rel-next{ right:-10px; }
+.rel-nav:hover{ box-shadow:0 3px 12px rgba(0,0,0,.2); }
+
+.related-loading, .related-error, .related-empty{
+  background:#f6f6f7; border:1px solid #e7e7ea; border-radius:10px; padding:16px; color:#1d1d1f;
+}
+
+/* ===== Animaciones ===== */
+.product-detail-container .media,
+.product-detail-container .product-title,
+.product-detail-container .price-row,
+.product-detail-container .buy-actions,
+.product-detail-container .specs,
+.product-detail-container .related-products .product-card{
+  opacity:0; transform:translateY(14px);
+  transition:transform var(--a-time) var(--a-ease), opacity var(--a-time) var(--a-ease);
+}
+.product-detail-container .related-products{
+  opacity:0; transform:translateY(8px) scale(.985);
+  transition:transform var(--a-time) var(--a-ease), opacity var(--a-time) var(--a-ease);
+}
+.product-detail-container .is-visible{ opacity:1 !important; transform:none !important; }
+.product-detail-container .related-products .product-card:nth-child(1){ transition-delay:.06s; }
+.product-detail-container .related-products .product-card:nth-child(2){ transition-delay:.12s; }
+.product-detail-container .related-products .product-card:nth-child(3){ transition-delay:.18s; }
+.product-detail-container .related-products .product-card:nth-child(4){ transition-delay:.24s; }
+
+/* ===== Breakpoints ===== */
+@media (max-width:1200px){
+  .main-image{ max-width:460px; max-height:340px; }
+  .image-thumbnails{ max-width:460px; grid-auto-rows:62px; }
+  .thumbnail{ height:62px; } .thumbnail img{ max-height:52px; }
+}
+@media (max-width:992px){
+  .product-detail-content{ grid-template-columns:1fr; }
+  .product-images{ max-width:420px; }
+  .main-image{ max-width:420px; max-height:320px; }
+  .image-thumbnails{ max-width:420px; grid-auto-rows:60px; }
+  .thumbnail{ height:60px; } .thumbnail img{ max-height:50px; }
+}
+@media (max-width:768px){
+  .rel-nav{ display:none; }
+  .related-track{ grid-auto-columns:76%; padding:4px 4px 12px; }
+}
+@media (max-width:640px){
+  .product-images{ max-width:100%; }
+  .main-image{ max-width:100%; aspect-ratio:4/3; max-height:260px; }
+  .image-thumbnails{
+    display:flex; gap:10px; padding:8px 4px;
+    overflow-x:auto; -webkit-overflow-scrolling:touch;
+  }
+  .thumbnail{ flex:0 0 72px; height:72px; border-radius:8px; overflow:hidden; border:1px solid var(--grey-2); }
+  .thumbnail img{ width:100%; height:100%; object-fit:contain; }
+}
+
+/* ===== Acordeón (móvil) ===== */
+.info-card.accordion{ padding:0; overflow:hidden; }
+.info-card.accordion > summary{
+  list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between;
+  padding:14px 16px; font-weight:700;
+}
+.info-card.accordion > summary::-webkit-details-marker{ display:none; }
+.info-card.accordion .chev{ transition:transform .25s ease; }
+.info-card.accordion[open] .chev{ transform:rotate(180deg); }
+.info-card.accordion > *:not(summary){ padding:0 16px 14px 16px; }
+.info-card.accordion .pdf-list{ margin-top:8px; }
+
+/* ===== Botón "Colección" ===== */
+.cat-trigger-row{ margin:8px 0 12px; display:flex; justify-content:flex-start; }
+.cat-toggle{
+  appearance:none; display:inline-flex; align-items:center; gap:8px;
+  padding:10px 14px; border:1px solid var(--grey-2); border-radius:12px;
+  background:#fff; color:var(--navy); font-weight:800; letter-spacing:.2px; cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,.04);
+  transition:background .15s ease, border-color .15s ease, transform .08s ease, box-shadow .15s ease;
+}
+.cat-toggle .ico{ opacity:.9; }
+.cat-toggle:hover{ background:var(--grey-1); border-color:#d9d9df; box-shadow:0 6px 18px rgba(0,0,0,.06); }
+.cat-toggle:active{ transform:translateY(1px); }
+@media (min-width:1024px){ .cat-trigger-row{ margin:8px 0 14px; } }
+
+.product-detail-container .pdf-download-section .pdf-link { color: var(--navy); }
+.product-detail-container .pdf-download-section .pdf-link:hover { opacity: .85; }
+.product-detail-container .pdf-download-section .pdf-icon { color: var(--navy); }
+
+/* --- Fix duro: forzar tamaño del icono PDF y neutralizar reglas globales --- */
+.product-detail-container .pdf-download-section .pdf-list .pdf-link > svg,
+.product-detail-container .pdf-download-section .pdf-list .pdf-link .pdf-icon,
+.product-detail-container .pdf-list .pdf-link > svg,
+.product-detail-container .pdf-list .pdf-link .pdf-icon {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  font-size: 18px !important;   /* por si el icono usa 1em */
+  line-height: 1 !important;
+  display: inline-block !important;
+  flex: 0 0 18px !important;
+  vertical-align: middle !important;
+  color: var(--navy) !important;
+}
+
+/* tamaño de texto y separación del enlace */
+.product-detail-container .pdf-download-section .pdf-link {
+  font-size: 14px !important;
+  gap: 8px !important;
+}
+@media (max-width: 768px){
+  .product-detail-container .pdf-download-section .pdf-link { font-size: 15px !important; }
+  .product-detail-container .pdf-download-section .pdf-list .pdf-link > svg,
+  .product-detail-container .pdf-download-section .pdf-list .pdf-link .pdf-icon {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+    font-size: 20px !important;
+  }
+}
+
+/* Título mostrado dentro/encima de la Descripción */
+.product-title--inline{
+  margin: 0 0 8px;
+  font-weight: 800;
+  line-height: 1.2;
+  /* Tamaño adaptable: un poco menor que el H1 izquierdo */
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  color: var(--navy, #222a5c);
+}
+
+/* ================================
+   1) Logo de marca arriba a la DERECHA
+   ================================ */
+@media (min-width: 992px) {
+  .product-info .info-card{
+    position: relative;
+    padding-top: 56px;       /* deja espacio para el logo pegado arriba */
+  }
+  /* Para cuando hay imagen/logo de marca */
+  .product-info .info-card .brand-logos{
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    left: auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 0;
+  }
+  .product-info .info-card .brand-logo{
+    max-height: 32px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* Para cuando NO hay imagen de marca y se muestra un chip de texto */
+  .product-info .info-card .brand-row{
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    left: auto;
+    margin: 0;
+  }
+  .product-info .info-card .brand-chip{
+    margin: 0;
+  }
+}
+
+/* ================================
+   2) Miniaturas abajo de la imagen (no a la derecha)
+   ================================ */
+.product-images .image-thumbnails{
+  position: static !important;         /* por si antes era absolute */
+  display: flex !important;            /* asegura layout en fila */
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid var(--grey-2, #e7e7ea);
+  border-radius: 12px;
+  background: var(--card, #fff);
+  width: max-content;                  /* pon 100% si quieres que ocupe todo el ancho */
+  /* Si usabas grid y las miniaturas estaban en la segunda columna:
+     las forzamos a ocupar toda la fila debajo de la imagen */
+  grid-column: 1 / -1 !important;
+}
+
+/* Miniatura individual */
+.product-images .image-thumbnails .thumbnail{
+  width: 70px;
+  height: 70px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.product-images .image-thumbnails .thumbnail.active{
+  border-color: var(--navy, #222a5c);
+}
+.product-images .image-thumbnails .thumbnail img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ====== Forzar que las miniaturas queden DEBAJO de la imagen ====== */
+@media (min-width: 768px){
+  .product-images .main-image-container{
+    display: flex !important;
+    flex-direction: column !important;   /* 🔹 clave: apila */
+    align-items: center !important;
+  }
+}
+
+/* Tira de miniaturas en fila, debajo (override a tu grid) */
+.product-images .image-thumbnails{
+  position: static !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 12px !important;
+  padding: 8px !important;
+  border: 1px solid var(--grey-2, #e7e7ea) !important;
+  border-radius: 12px !important;
+  background: var(--card, #fff) !important;
+  width: 100% !important;        /* ocupa el ancho del bloque izquierdo */
+  max-width: 480px !important;   /* mismo límite que la imagen */
+  grid-column: 1 / -1 !important;
+}
+
+/* Miniatura */
+.product-images .image-thumbnails .thumbnail{
+  width: 70px !important;
+  height: 70px !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  border: 2px solid transparent !important;
+  cursor: pointer !important;
+  flex: 0 0 auto !important;
+}
+.product-images .image-thumbnails .thumbnail.active{
+  border-color: var(--navy, #222a5c) !important;
+}
+.product-images .image-thumbnails .thumbnail img{
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+/* ====== Mover el LOGO de la marca a la esquina sup. derecha del 1er info-card ====== */
+@media (min-width: 992px){
+  .product-info > .info-card:first-child{
+    position: relative !important;
+    padding-top: 56px !important; /* espacio para el logo */
+  }
+
+  .product-info > .info-card:first-child .brand-logos,
+  .product-info > .info-card:first-child .brand-row{
+    position: absolute !important;
+    top: 12px !important;
+    right: 16px !important;
+    left: auto !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    justify-content: flex-end !important;
+  }
+
+  .product-info > .info-card:first-child .brand-logo{
+    max-height: 32px !important;
+    width: auto !important;
+    object-fit: contain !important;
+  }
+}
+
+/* ====== 0) Siempre apilar: imagen ARRIBA, miniaturas ABAJO ====== */
+.product-images .main-image-container{
+  display: flex !important;
+  flex-direction: column !important;   /* <— clave */
+  align-items: center !important;
+}
+
+/* ====== 1) Tira de miniaturas debajo (override a grid) ====== */
+.product-images .image-thumbnails{
+  position: static !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 12px !important;
+  padding: 8px !important;
+  border: 1px solid var(--grey-2, #e7e7ea) !important;
+  border-radius: 12px !important;
+  background: var(--card, #fff) !important;
+  width: 100% !important;        /* ocupa el ancho del bloque */
+  max-width: 480px !important;   /* igual que la imagen en desktop */
+  grid-column: 1 / -1 !important;
+}
+
+/* Miniatura */
+.product-images .image-thumbnails .thumbnail{
+  width: 70px !important;
+  height: 70px !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  border: 2px solid transparent !important;
+  cursor: pointer !important;
+  flex: 0 0 auto !important;
+}
+.product-images .image-thumbnails .thumbnail.active{
+  border-color: var(--navy, #222a5c) !important;
+}
+.product-images .image-thumbnails .thumbnail img{
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+/* ====== 2) Afinado específico para móviles ====== */
+@media (max-width: 640px){
+  .product-images .image-thumbnails{
+    max-width: 100% !important;
+    padding: 8px 4px !important;
+    overflow-x: auto !important;           /* scroll horizontal suave */
+    -webkit-overflow-scrolling: touch;
+  }
+  .product-images .image-thumbnails .thumbnail{
+    flex: 0 0 72px !important;
+    width: 72px !important;
+    height: 72px !important;
+  }
+}
+
+/* ===== Indicadores de la galería (evitar que se deformen en móvil) ===== */
+.image-indicators{
+  display:flex;
+  justify-content:center;
+  align-items:center;          /* evita estiramiento vertical */
+  gap:6px;
+  line-height:0;               /* neutraliza altura de línea del botón */
+}
+
+.image-indicators .indicator{
+  appearance:none;
+  -webkit-appearance:none;     /* iOS/Android */
+  padding:0 !important;
+  margin:0 !important;
+  border:none !important;
+  display:inline-block !important;
+  width:10px !important;
+  height:10px !important;
+  aspect-ratio:1 / 1 !important;   /* 👈 forzar cuadrado */
+  border-radius:50% !important;
+  background:rgba(0,0,0,.28) !important;
+  flex:0 0 auto !important;        /* no se estira en flex */
+  box-shadow:none !important;
+}
+
+.image-indicators .indicator.active{
+  background:#fff !important;
+}
+
+/* Un poco más grandes en pantallas muy pequeñas */
+@media (max-width:480px){
+  .image-indicators .indicator{
+    width:12px !important;
+    height:12px !important;
+  }
+}
+
+/* Modal: mismo fix para sus indicadores */
+.modal-image-indicators{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  line-height:0;
+}
+.modal-image-indicators .modal-indicator{
+  appearance:none;
+  -webkit-appearance:none;
+  padding:0 !important;
+  border:none !important;
+  width:10px !important;
+  height:10px !important;
+  aspect-ratio:1 / 1 !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.55) !important;
+  flex:0 0 auto !important;
+}
+.modal-image-indicators .modal-indicator.active{
+  background:#fff !important;
+}
+
+.image-indicators .indicator{
+  appearance:none; -webkit-appearance:none;
+  padding:0; margin:0; border:0;
+  width:18px; height:18px; background:transparent; position:relative;
+}
+.image-indicators .indicator::before{
+  content:""; position:absolute; left:50%; top:50%;
+  width:8px; height:8px; transform:translate(-50%, -50%);
+  border-radius:50%; background:rgba(0,0,0,.28);
+}
+.image-indicators .indicator.active::before{ background:#fff; }
+
+/* === Dots compactos (pequeños a la vista, grandes para tocar) === */
+.image-indicators,
+.modal-image-indicators{
+  display:flex; justify-content:center; align-items:center; gap:6px; line-height:0;
+}
+
+/* Botón = área de toque; el punto real lo dibuja ::before */
+.image-indicators .indicator,
+.modal-image-indicators .modal-indicator{
+  appearance:none; -webkit-appearance:none;
+  padding:0 !important; margin:0 !important; border:0 !important;
+  background:transparent !important;
+  position:relative;
+  width:20px !important;           /* área de toque */
+  height:20px !important;
+  flex:0 0 20px !important;
+}
+
+/* Punto visual pequeño */
+.image-indicators .indicator::before,
+.modal-image-indicators .modal-indicator::before{
+  content:"";
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%, -50%);
+  width:7px;                         /* 👈 tamaño del punto */
+  height:7px;
+  border-radius:50%;
+  background:rgba(0,0,0,.32);
+}
+
+/* Activo */
+.image-indicators .indicator.active::before{ background:#fff; }
+.modal-image-indicators .modal-indicator::before{ background:rgba(255,255,255,.55); }
+.modal-image-indicators .modal-indicator.active::before{ background:#fff; }
+
+/* Aún más compactos en pantallas muy pequeñas */
+@media (max-width:480px){
+  .image-indicators .indicator,
+  .modal-image-indicators .modal-indicator{
+    width:18px !important;
+    height:18px !important;
+    flex:0 0 18px !important;
+  }
+  .image-indicators .indicator::before,
+  .modal-image-indicators .modal-indicator::before{
+    width:6px; height:6px;          /* 👈 más pequeños todavía */
+  }
+}
+
+/* === FIX: que el punto ACTIVO no pinte el botón entero === */
+.image-indicators .indicator,
+.image-indicators .indicator:focus,
+.image-indicators .indicator.active{
+  background: transparent !important;   /* anula la regla vieja */
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Punto visual pequeño: */
+.image-indicators .indicator::before{
+  content:"";
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%, -50%);
+  width:6px; height:6px;            /* tamaño del punto */
+  border-radius:50%;
+  background:rgba(0,0,0,.32);
+}
+.image-indicators .indicator.active::before{
+  background:#fff;                   /* solo el puntito se vuelve blanco */
+}
+
+/* Igual para el modal */
+.modal-image-indicators .modal-indicator,
+.modal-image-indicators .modal-indicator.active{
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.modal-image-indicators .modal-indicator::before{
+  content:"";
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%, -50%);
+  width:6px; height:6px;
+  border-radius:50%;
+  background:rgba(255,255,255,.55);
+}
+.modal-image-indicators .modal-indicator.active::before{
+  background:#fff;
+}
+
+/* ===== Aprovechar espacio en desktop ===== */
+@media (min-width: 1200px){
+  /* columna izq más ancha, gap más corto */
+  .product-detail-content{
+    grid-template-columns: 1.25fr 0.75fr !important;  /* más espacio a la galería */
+    gap: 18px !important;                              /* más cerca de la info */
+  }
+
+  /* pega la galería a la DERECHA de su columna (junto a la info) */
+  .product-images{
+    max-width: 680px !important;   /* sube límite; ajusta 640–720 si quieres */
+    margin: 0 0 0 auto !important; /* ← clave: ya no centrado, a la derecha */
+  }
+
+  /* deja que la imagen ocupe TODO el ancho disponible del card */
+  .main-image{
+    max-width: 100% !important;    /* quita el tope de 480px */
+    max-height: 420px !important;  /* opcional: un poco más alta */
+  }
+
+  .main-image-container{
+    padding: 12px !important;      /* un pelín más compacto */
+  }
+
+  /* que las miniaturas sigan el mismo ancho que la imagen */
+  .image-thumbnails{
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Si en pantallas “medias” también quieres acercarlo, aplica un poco del efecto */
+@media (min-width: 992px) and (max-width: 1199.98px){
+  .product-detail-content{ gap: 20px !important; }
+  .product-images{
+    max-width: 600px !important;
+    margin: 0 0 0 auto !important;
+  }
+  .main-image{ max-width: 100% !important; }
+  .image-thumbnails{ width: 100% !important; max-width: 100% !important; }
+}
+
+/* Asegura que el botón "Colección" y el drawer sigan solo en móvil/tablet */
+@media (min-width: 1200px){
+  .cat-trigger-row{ display: none !important; }
+}
+
+/* En tablet/móvil NO mostramos el sidebar fijo */
+@media (max-width: 1199.98px){
+  .category-sidebar{ display:none; }
+}
+
+/* ===== FIX layout con sidebar: solo 2 columnas (sidebar | contenido) ===== */
+@media (min-width: 1200px){
+  .product-detail-layout{
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr) !important; /* ✅ dos columnas */
+    gap: 24px !important;
+    align-items: start;
+  }
+
+  /* Asegura que el grid interno (galería | info) mantenga su proporción original */
+  .product-detail-content{
+    grid-template-columns: 1.1fr .9fr !important;  /* ✅ como estaba antes */
+    gap: 28px !important;
+  }
+
+  /* Opcional: que la galería se pegue a la info SIN mover la info */
+  .product-images{
+    justify-self: end;            /* ✅ mueve sólo la galería dentro de su celda */
+    margin: 0 !important;
+    max-width: 640px;             /* puedes subir/bajar (600–680) */
+  }
+  .main-image{ max-width: 100%; } /* usa el ancho de su celda */
+  .image-thumbnails{ width: 100%; max-width: 100%; }
+}
+/* En desktop el botón de “Colección” no aparece */
+@media (min-width:1200px){
+  .cat-trigger-row{ display:none !important; }
+}
+
+/* === ProductDetail — Sidebar igual al de Products.css ================== */
+.product-detail-container{
+  /* mismos tokens del Products.css */
+  --navy:#1F2741;
+  --orange:#EB9023;
+  --text:#1d1d1f;
+  --grey-2:#e7e7ea;
+  --shadow:0 6px 18px rgba(0,0,0,.08);
+}
+
+/* Contenedor del sidebar (SIN scroll interno) */
+.product-detail-container .category-sidebar{
+  border-radius:14px;
+  padding:12px 10px 16px;
+  position:static;
+  overflow:visible;
+  max-height:none;
+}
+
+/* Cada bloque de categoría */
+.product-detail-container .category-sidebar .cat-acc-block{ margin:8px 6px; }
+
+/* Píldora naranja de categoría (copiada) */
+.product-detail-container .category-sidebar .acc-pill{
+  appearance:none;
+  width:100%;
+  display:flex; justify-content:space-between; align-items:center;
+  background:var(--orange); color:#fff;
+  border:0; border-radius:12px; padding:10px 12px;
+  box-shadow:var(--shadow); cursor:pointer; text-align:left;
+  transition:transform .06s ease, filter .15s ease;
+}
+.product-detail-container .category-sidebar .acc-pill:hover{
+  filter:brightness(.98); transform:translateY(-1px);
+}
+.product-detail-container .category-sidebar .acc-title{
+  font-weight:700; letter-spacing:.2px; font-size:.86rem; line-height:1.05;
+}
+.product-detail-container .category-sidebar .acc-arrow{
+  display:flex; align-items:center; justify-content:center;
+}
+.product-detail-container .category-sidebar .acc-arrow svg{
+  width:18px; height:18px; color:#fff;
+}
+.product-detail-container .category-sidebar .acc-pill[aria-expanded="true"] .acc-arrow svg{
+  transform:rotate(90deg); transition:transform .2s;
+}
+
+/* Subcategorías (copiadas) */
+.product-detail-container .category-sidebar .acc-subwrap{ margin:10px 2px 0; }
+.product-detail-container .category-sidebar .sub-pill{
+  appearance:none;
+  width:100%;
+  display:flex; justify-content:space-between; align-items:center;
+  background:#fff; border:1px solid #eee; border-radius:10px;
+  padding:8px 10px; margin:8px 0;
+  box-shadow:var(--shadow); cursor:pointer; text-align:left;
+}
+.product-detail-container .category-sidebar .sub-title{
+  font-weight:700; font-size:.82rem; color:#2f2f2f; letter-spacing:.2px;
+}
+.product-detail-container .category-sidebar .sub-arrow{
+  display:flex; align-items:center; justify-content:center;
+}
+.product-detail-container .category-sidebar .sub-arrow svg{
+  width:18px; height:18px; color:#333;
+}
+
+/* Panel preview (copiado) */
+.product-detail-container .category-sidebar .acc-panel{
+  margin:6px 0 10px; background:var(--panel-bg);
+  border-radius:12px; padding:10px 12px; box-shadow:var(--shadow);
+}
+.product-detail-container .category-sidebar .acc-list{ list-style:none; margin:0; padding:0; }
+.product-detail-container .category-sidebar .acc-list li + li{ border-top:1px solid #e9e9e9; }
+.product-detail-container .category-sidebar .acc-item{
+  display:block; padding:8px 0; color:#384047; font-size:.92rem;
+}
+.product-detail-container .category-sidebar .acc-empty{
+  color:#9a9a9a; font-size:.9rem; padding:6px 2px;
+}
+
+/* Variante simple (copiada) */
+.product-detail-container .category-sidebar .acc-list--simple{
+  list-style:none; margin:0; padding:4px; display:flex; flex-direction:column; gap:8px;
+}
+.product-detail-container .category-sidebar .acc-link-simple{
+  width:100%; display:flex; align-items:center; justify-content:space-between;
+  background:#fff; border:1px solid #e6e6e6; border-radius:12px; padding:10px 12px;
+  box-shadow:var(--shadow); cursor:pointer; text-align:left;
+  transition: transform .08s, border-color .2s, box-shadow .2s;
+}
+.product-detail-container .category-sidebar .acc-link-simple:hover{
+  transform:translateY(-1px); border-color:#dcdcdc;
+  box-shadow:0 6px 18px rgba(0,0,0,.10);
+}
+.product-detail-container .category-sidebar .acc-link-text{
+  font-weight:700; font-size:.92rem; color:#2c3e50;
+  overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+}
+.product-detail-container .category-sidebar .acc-link-chevron{ flex:0 0 auto; color:#9aa0a6; }
+
+/* =========================================================
+   ProductDetail — MOBILE (≤1199.98px) clone del original
+   No afecta escritorio.
+========================================================= */
+@media (max-width: 1199.98px){
+
+  /* Header "CATEGORÍAS" gris, como la captura */
+  :where(.product-detail-container) .cat-trigger-row{
+    margin: 10px 0 12px;
+  }
+  :where(.product-detail-container) .cat-trigger-btn{
+    width:100%;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 14px;
+    background:#F2F2EF !important;
+    border:1px solid #E7E7EA !important;
+    border-radius:12px;
+    color:#1F2741 !important;
+    text-transform:uppercase;
+    font-weight:700; letter-spacing:.2px;
+    box-shadow:0 1px 0 rgba(0,0,0,.03);
+  }
+  :where(.product-detail-container) .cat-trigger__chev{
+    display:inline-grid; place-items:center;
+    width:22px; height:22px; border-radius:6px;
+    color:#2c2c2c;
+    transition:transform .18s ease;
+  }
+  :where(.product-detail-container) .cat-trigger-btn[aria-expanded="true"] .cat-trigger__chev{
+    transform: rotate(180deg); /* caret abajo cuando abre */
+  }
+
+  /* Contenedor de la lista (sin caja extra) */
+  :where(.product-detail-container) .cat-inline{
+    background:transparent !important;
+    border:0 !important;
+    padding:8px 0 4px !important;
+    box-shadow:none !important;
+  }
+  :where(.product-detail-container) .cat-inline .cat-acc-block + .cat-acc-block{
+    margin-top:12px;                     /* aire entre filas */
+  }
+
+  /* ===== Píldora de CATEGORÍA =====
+     Gradiente naranja + texto CENTRADO + burbuja blanca derecha
+  */
+  :where(.product-detail-container) .acc-pill{
+    position:relative;
+    min-height:56px;
+    width:100%;
+    padding:0 16px;
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    border-radius:14px;
+    border:1px solid rgba(0,0,0,.06) !important;
+    background:linear-gradient(180deg,#F4A64F 0%, #E68922 100%) !important;
+    color:#fff !important;
+    text-transform:uppercase;
+    font-weight:700; letter-spacing:.25px;
+    line-height:1.1;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.35),
+      inset 0 -1px 0 rgba(0,0,0,.06),
+      0 1px 0 rgba(0,0,0,.04);
+  }
+  :where(.product-detail-container) .acc-title{
+    width:100%;
+    text-align:center;
+    padding-right:44px;  /* espacio para la burbuja */
+    color:#fff; font-size:.95rem;
+  }
+  :where(.product-detail-container) .acc-arrow{
+    position:absolute; right:10px; top:50%; transform:translateY(-50%);
+    width:32px; height:32px; border-radius:999px;
+    display:grid; place-items:center;
+  }
+  :where(.product-detail-container) .acc-arrow svg{ width:16px; height:16px; }
+
+  /* ===== Subpíldoras ===== (blancas con mini burbuja gris) */
+  :where(.product-detail-container) .acc-subwrap{
+    margin-top:10px !important;
+    display:flex !important; flex-direction:column !important; gap:10px !important;
+  }
+  :where(.product-detail-container) .sub-pill{
+    position:relative;
+    min-height:50px;
+    width:100%;
+    padding:0 14px;
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    border-radius:12px;
+    background:#fff !important;
+    border:1px solid #E7E7EA !important;
+    color:#1F2741 !important;
+    text-transform:uppercase;
+    font-weight:700; letter-spacing:.15px;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+  }
+  :where(.product-detail-container) .sub-title{
+    width:100%; text-align:center; padding-right:40px;
+    font-size:.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  :where(.product-detail-container) .sub-arrow{
+    position:absolute; right:10px; top:50%; transform:translateY(-50%);
+    width:28px; height:28px; border-radius:999px;
+    display:grid; place-items:center;
+  }
+  :where(.product-detail-container) .sub-arrow svg{ width:14px; height:14px; }
+}
+
+/* ===========================
+   MOBILE: flecha SIN burbuja
+   =========================== */
+
+/* Categoría (píldora naranja) */
+.product-detail-container .cat-inline .acc-arrow{
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-left: 10px;            /* pequeño respiro antes de la flecha */
+}
+
+/* Subcategoría (píldora blanca) */
+.product-detail-container .cat-inline .sub-arrow{
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Estilo de los chevrons */
+.product-detail-container .cat-inline .acc-arrow svg{
+  width: 16px !important;
+  height: 16px !important;
+  color: #ffffff !important;      /* flecha blanca sobre la pastilla naranja */
+}
+
+.product-detail-container .cat-inline .sub-arrow svg{
+  width: 14px !important;
+  height: 14px !important;
+  color: #8a8f98 !important;      /* gris como en el diseño */
+}
+
+/* Asegura que la píldora no se desacomode al quitar la burbuja */
+.product-detail-container .cat-inline .acc-pill{
+  padding-right: 16px !important;
+}
+.product-detail-container .cat-inline .sub-pill{
+  padding-right: 14px !important;
+}
+
+/* ========== MOVIL: igual al diseño de desktop ========== */
+@media (max-width: 1199.98px){
+
+  /* 1) Píldora naranja (categoría) – mismo gradient, SIN burbuja en la flecha */
+  .product-detail-container .cat-inline .acc-pill{
+    background: linear-gradient(180deg, #EB9023 0%, #E38921 100%) !important;
+    border: 1px solid rgba(0,0,0,.06);
+    padding: 14px 16px;
+    border-radius: 14px;
+    color:#fff;
+    font-weight:600;
+    text-transform:uppercase;
+    box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 1px 0 rgba(0,0,0,.02);
+  }
+
+  /* QUITAR burbuja de la flecha (categoría y subcategoría) */
+  .product-detail-container .cat-inline .acc-arrow,
+  .product-detail-container .cat-inline .sub-arrow{
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+  /* Colores de los íconos */
+  .product-detail-container .cat-inline .acc-arrow svg{ color:#fff !important; width:16px; height:16px; }
+  .product-detail-container .cat-inline .sub-arrow svg{ color:#8a8f98 !important; width:14px; height:14px; }
+
+  /* 2) Sub-píldoras blancas */
+  .product-detail-container .cat-inline .sub-pill{
+    background:#fff !important;
+    border:1px solid #E7E7EA !important;
+    border-radius:12px !important;
+    padding:12px 14px !important;
+    color:#1F2741 !important;
+    font-weight:600 !important;
+    text-transform:uppercase !important;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+  }
+
+  /* 3) Panel “Ver todo” como píldora blanca con chevron a la derecha */
+  .product-detail-container .cat-inline .acc-panel{
+    background: var(--panel-bg, #F2F2EF);
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: var(--shadow, 0 6px 18px rgba(0,0,0,.08));
+    margin-top: 10px;
+  }
+  .product-detail-container .cat-inline .acc-list--simple{
+    list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;
+  }
+  .product-detail-container .cat-inline .acc-link-simple{
+    display:flex; align-items:center; justify-content:space-between;
+    background:#fff; border:1px solid #E6E6E6; border-radius:12px;
+    padding:10px 12px; box-shadow:var(--shadow, 0 6px 18px rgba(0,0,0,.08));
+    cursor:pointer; text-align:left;
+    transition: transform .08s, border-color .2s, box-shadow .2s;
+  }
+  .product-detail-container .cat-inline .acc-link-simple:hover{
+    transform: translateY(-1px); border-color:#dcdcdc;
+    box-shadow:0 6px 18px rgba(0,0,0,.10);
+  }
+  .product-detail-container .cat-inline .acc-link-text{
+    font-weight:600; font-size:.92rem; color:#2c3e50;
+    overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+  }
+  .product-detail-container .cat-inline .acc-link-chevron{
+    flex:0 0 auto; color:#9aa0a6;
+  }
+
+  /* 4) Un poco de aire vertical entre bloques */
+  .product-detail-container .cat-inline .cat-acc-block + .cat-acc-block{ margin-top:10px; }
+  .product-detail-container .cat-inline .acc-subwrap{ margin-top:8px; }
+}
+
+/* Failsafe: si queda alguna “burbuja” por reglas viejas, neutralízala en todo el sitio */
+.product-detail-container .acc-arrow,
+.product-detail-container .sub-arrow{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  width:auto !important; height:auto !important;
+}
+
+
+/* Opcional: si prefieres clases en vez de estilos inline */
+.video-grid{ display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+.video-embed{ position:relative; width:100%; padding-top:56.25%; border-radius:8px; overflow:hidden; background:#000; }
+.video-embed > iframe, .video-embed > video{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+.video-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.video-item {}
+.video-link { display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #e5e7eb; border-radius: 8px; text-decoration: none; color: #0f172a; background: #fff; }
+.video-link:hover { border-color: #94a3b8; background:#f8fafc; }
+.video-icon { font-size: 18px; color: #ef4444; }
+
+
+/* ===== WhatsApp CTA (base se queda igual) ===== */
+.btn-whatsapp{
+  --wa:#25D366;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:var(--wa);
+  color:#fff;
+  border:0;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:600;
+  text-decoration:none;
+  margin-top:12px;
+  line-height:1;
+  transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+  box-shadow:0 2px 8px rgba(37,211,102,.15);
+}
+.btn-whatsapp:hover{ filter:brightness(0.95); transform:translateY(-1px); }
+.btn-whatsapp:active{ transform:translateY(0); }
+.btn-whatsapp:focus-visible{ outline:3px solid rgba(37,211,102,.45); outline-offset:2px; }
+.btn-whatsapp .wa-icon{ font-size:18px; }
+
+/* ===== MÓVIL: compacto (no ancho completo) ===== */
+@media (max-width: 768px){
+  /* Más específico para ganar prioridad y evitar que se estire */
+  .product-detail-container .info-card .btn-whatsapp{
+    width:auto;                /* ← quita el 100% */
+    max-width:100%;
+    align-self:flex-start;     /* ← no se estira en contenedores flex */
+    padding:12px 16px;
+    border-radius:9999px;      /* pastillita bonita */
+    font-size:.95rem;
+    box-shadow:0 6px 16px rgba(37,211,102,.18);
+  }
+}
+
+/* ===== ESCRITORIO: sin cambios ===== */
+@media (min-width: 769px){
+  .product-detail-container .info-card .btn-whatsapp{
+    width:auto;
+  }
+}
+
+@media (max-width: 768px){
+  .product-detail-container .info-card .btn-whatsapp{
+    margin-left:auto;
+    margin-right:auto;  /* centrado horizontal */
+  }
+}
+
+/* ===== WhatsApp CTA (base) – puedes dejarlo igual si ya lo tienes ===== */
+.btn-whatsapp{
+  --wa:#25D366;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:var(--wa);
+  color:#fff;
+  border:0;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:600;
+  text-decoration:none;
+  margin-top:12px;
+  line-height:1;
+  transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+  box-shadow:0 2px 8px rgba(37,211,102,.15);
+}
+.btn-whatsapp:hover{ filter:brightness(0.95); transform:translateY(-1px); }
+.btn-whatsapp:active{ transform:translateY(0); }
+.btn-whatsapp .wa-icon{ font-size:18px; }
+
+/* ===== MÓVIL: que se vea “alineado” como acción de card (ancho completo de la card) ===== */
+@media (max-width: 768px){
+  .product-detail-container .info-card{
+    display:flex;            /* asegura flujo vertical limpio */
+    flex-direction:column;
+    gap:10px;
+  }
+  .product-detail-container .info-card .btn-whatsapp{
+    display:flex;
+    width:100%;              /* ocupa el ancho de la card, no se queda “flotando” a la izquierda */
+    align-self:stretch;
+    justify-content:center;
+    padding:12px 16px;
+    border-radius:12px;
+    margin:8px 0 0 0;        /* sin desplazamientos laterales raros */
+    box-shadow:0 6px 16px rgba(37,211,102,.18);
+  }
+}
+
+/* ===== ESCRITORIO: estilo compacto como lo tenías ===== */
+@media (min-width: 769px){
+  .product-detail-container .info-card .btn-whatsapp{
+    width:auto;
+    align-self:flex-start;
+  }
+}
+
+@media (max-width: 768px){
+  .product-detail-container .info-card .btn-whatsapp{
+    width:auto;              /* compacto */
+    align-self:center;       /* centrado dentro de la card */
+    padding:12px 16px;
+    border-radius:9999px;
+    margin-top:10px;
+  }
+}
+
+
+
+/* ========== FIX 1: padding fantasma en las info-card (solo desktop) ========== */
+@media (min-width: 992px){
+  /* reset para TODAS las cards */
+  .product-info .info-card{
+    padding-top: 16px !important;
+  }
+  /* solo la PRIMERA necesita aire cuando hay logos */
+  .product-info > .info-card:first-child{
+    padding-top: 56px !important;
+  }
+  /* si el primer card NO tiene logos, quita el aire extra */
+  .product-info > .info-card:first-child:not(:has(.brand-logos, .brand-row)){
+    padding-top: 16px !important;
+  }
+  /* por si algún heading trae margin-top */
+  .product-info .info-card h1,
+  .product-info .info-card h2,
+  .product-info .info-card h3,
+  .product-info .info-card > *:first-child{
+    margin-top: 0 !important;
+  }
+}
+
+/* ========== FIX 2: fondo 100% blanco en imagen grande y selector ========== */
+.main-image-container{ background: #fff !important; }
+.main-image{ background: #fff !important; }        /* antes tenía var(--grey-1) */
+.image-thumbnails{ background: #fff !important; }  /* tira de miniaturas */
+.thumbnail{ background: #fff !important; }         /* cada miniatura */
+
+/* (opcional) si quieres que el selector no tenga sombra ni gris del borde: */
+.image-thumbnails{ border-color: #eee !important; }  /* o border: 0; si prefieres */
+
+.product-info > .info-card:first-child.with-brand{ padding-top:56px !important; }
+
+/* === Thumbnails: sin fondo de tira, sólo tiles blancos === */
+
+/* Mata fondo/borde de cualquier wrapper de la tira */
+.product-images :is(.image-thumbnails, .thumbnails, .thumbs, .thumbs-wrap, .thumbs-container){
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Tira ajustada al contenido (evita “hueco” a la derecha) */
+@media (min-width: 641px){
+  .product-images .image-thumbnails{
+    inline-size: max-content !important; /* shrink-to-fit */
+    width: auto !important;
+    margin-top: 12px !important;
+    gap: 10px !important;
+  }
+}
+
+/* En móvil, fila con scroll suave y sin fondo */
+@media (max-width: 640px){
+  .product-images .image-thumbnails{
+    width: auto !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 0 !important;
+    gap: 10px !important;
+  }
+}
+
+/* Cada miniatura: blanca, con borde fino */
+.product-images .image-thumbnails .thumbnail{
+  background: #fff !important;
+  border: 1px solid #e7e7eb !important;
+  border-radius: 12px !important;
+  width: 70px !important;
+  height: 70px !important;
+  flex: 0 0 70px !important;
+  overflow: hidden !important;
+}
+.product-images .image-thumbnails .thumbnail img{
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+.product-images .image-thumbnails .thumbnail.active{
+  border-color: var(--navy, #222a5c) !important;
+}
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   SKIN: igualar .cat-inline (móvil) al estilo .cat-acc__
+   No cambia tu markup; sólo “maquilla” las clases actuales.
+   ========================================================= */
+
+/* Tokens del diseño que pasaste */
+.product-detail-container{
+  --demoDistribution-orange:#EB9023;
+  --demoDistribution-orange-dark:#c87413;
+  --panel-bg:#f2f2ef;
+  --pill-bg:#ffffff;
+  --text-dark:#333;
+  --muted:#a6a6a6;
+  --shadow:0 6px 18px rgba(0,0,0,.08);
+}
+
+/* Sólo móvil/tablet */
+@media (max-width: 1199.98px){
+
+  /* Contenedor y bloques */
+  .product-detail-container .cat-inline{
+    width:100%; max-width:420px; margin-inline:auto;
+    background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important;
+  }
+  .product-detail-container .cat-inline .cat-acc-block,
+  .product-detail-container .cat-inline .cat-acc__block{
+    margin-bottom:12px !important;
+  }
+
+  /* ===== Píldora naranja de categoría (acc-pill) ===== */
+  .product-detail-container .cat-inline .acc-pill{
+    width:100%;
+    display:flex; justify-content:space-between; align-items:center;
+    border:0; border-radius:10px;
+    cursor:pointer;
+    padding:14px 16px;
+    color:#fff !important;
+    background:var(--demoDistribution-orange) !important;
+    box-shadow:var(--shadow);
+    transition:background .2s ease, transform .06s ease;
+  }
+  .product-detail-container .cat-inline .acc-pill:hover{
+    background:var(--demoDistribution-orange-dark) !important;
+    transform:translateY(-1px);
+  }
+  .product-detail-container .cat-inline .acc-title{
+    font-weight:700; letter-spacing:.2px; font-size:.95rem;
+  }
+  /* burbuja del ícono (como .cat-acc__icon) */
+  .product-detail-container .cat-inline .acc-arrow{
+    width:34px; height:34px; display:grid; place-items:center;
+    border-radius:50%;
+    box-shadow:none !important; border:0 !important; padding:0 !important;
+  }
+  .product-detail-container .cat-inline .acc-arrow svg{
+    width:16px; height:16px; color:#fff !important;
+  }
+
+  /* ===== Subcategorías ===== */
+  .product-detail-container .cat-inline .acc-subwrap{
+    margin-top:10px !important; padding:6px !important;
+  }
+  .product-detail-container .cat-inline .sub-pill{
+    width:100%;
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--pill-bg) !important; color:var(--text-dark) !important;
+    border:1px solid #eee !important; border-radius:10px !important;
+    cursor:pointer; padding:12px 14px !important;
+    box-shadow:var(--shadow);
+    transition:background .15s, border-color .15s;
+  }
+  .product-detail-container .cat-inline .sub-pill:hover{
+    background:#fff !important; border-color:#e6e6e6 !important;
+  }
+  .product-detail-container .cat-inline .sub-pill[aria-expanded="true"],
+  .product-detail-container .cat-inline .sub-pill.is-open{
+    border-color:#e1e1dd !important;
+  }
+  /* mini burbuja gris a la derecha (como .cat-acc__sub-icon) */
+  .product-detail-container .cat-inline .sub-arrow{
+    width:30px; height:30px; display:grid; place-items:center;
+    border:0 !important; box-shadow:none !important; padding:0 !important;
+  }
+  .product-detail-container .cat-inline .sub-arrow svg{
+    width:14px; height:14px; color:#333 !important;
+  }
+
+  /* ===== Panel gris de lista ===== */
+  .product-detail-container .cat-inline .acc-panel{
+    background:var(--panel-bg) !important;
+    border-radius:10px !important;
+    margin-top:10px !important;
+    padding:12px 14px !important;
+    box-shadow:var(--shadow) !important;
+    border:0 !important;
+  }
+  .product-detail-container .cat-inline .acc-list{
+    list-style:none; padding:0; margin:0;
+  }
+  .product-detail-container .cat-inline .acc-list li + li{
+    border-top:1px solid #ddd;
+  }
+  .product-detail-container .cat-inline .acc-item,
+  .product-detail-container .cat-inline .acc-link-simple{
+    width:100%; text-align:left; background:transparent; border:0;
+    cursor:pointer; padding:10px 2px; color:#444; font-size:.92rem;
+  }
+  .product-detail-container .cat-inline .acc-item:hover,
+  .product-detail-container .cat-inline .acc-link-simple:hover{
+    text-decoration:underline;
+  }
+  .product-detail-container .cat-inline .acc-empty{
+    padding:8px 2px; color:var(--muted); font-size:.9rem;
+  }
+
+  /* ===== Botón "Ver todo" (opcional) ===== */
+  .product-detail-container .cat-inline .acc-seeall,
+  .product-detail-container .cat-inline .cat-acc__seeall{
+    margin-top:10px; display:flex; justify-content:flex-end;
+  }
+  .product-detail-container .cat-inline .seeall-btn{
+    border:0; background:#fff; padding:8px 12px; border-radius:8px;
+    box-shadow:var(--shadow); font-weight:600; cursor:pointer;
+  }
+  .product-detail-container .cat-inline .seeall-btn:hover{ filter:brightness(.98); }
+}
+
+/* Ajustes XS como en tu ejemplo */
+@media (max-width:420px){
+  .product-detail-container .cat-inline{ max-width:100%; padding-inline:8px; }
+  .product-detail-container .cat-inline .acc-title{ font-size:.9rem; }
+}
+
+/* Margen superior del bloque (si lo usas) */
+.mobile-cat-block{ margin-top:12px; }
+
+
+
+/* =========================================================
+   iOS hardening patch — pégalo al FINAL del CSS
+   ========================================================= */
+
+/* 0) Evitar desbordes de Grid en iOS (grid items necesitan min-width:0) */
+.product-detail-content,
+.product-images,
+.product-info { min-width: 0 !important; }
+
+/* 1) Modal: viewport units correctas + safe areas */
+@supports (height: 100svh) {
+  .modal-image-container { height: min(78svh, 720px) !important; }
+}
+@supports not (height: 100svh) {
+  .modal-image-container { height: min(78vh, 720px) !important; }
+}
+.modal-content { padding-bottom: calc(14px + env(safe-area-inset-bottom)) !important; }
+
+/* 2) Fallback si el navegador no soporta aspect-ratio (iOS viejos) */
+@supports not (aspect-ratio: 4 / 3) {
+  .main-image { height: 360px !important; }         /* contenedor principal */
+  .thumbnail { width: 70px !important; height: 70px !important; }
+}
+
+/* 3) Scroll suave en carruseles */
+.related-track,
+.image-thumbnails { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+
+/* 4) Unificar WhatsApp (había 3 bloques móviles contradictorios) */
+.product-detail-container .info-card .btn-whatsapp{
+  width:auto; align-self:flex-start;
+}
+@media (max-width: 768px){
+  .product-detail-container .info-card{
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .product-detail-container .info-card .btn-whatsapp{
+    width:100%;                 /* acción principal en móvil: ancho card */
+    align-self:stretch;
+    justify-content:center;
+    padding:12px 16px;
+    border-radius:12px;
+    margin-top:10px;
+    box-shadow:0 6px 16px rgba(37,211,102,.18);
+  }
+}
+
+/* 5) Botones sobre imagen siempre clicables (z-index + tap highlight) */
+.main-image,
+.modal-image-container { position: relative; }
+.image-nav-btn,
+.modal-nav-btn { z-index: 2; -webkit-tap-highlight-color: transparent; }
+
+/* 6) Indicadores con tap fiable */
+.image-indicators .indicator,
+.modal-image-indicators .modal-indicator{
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* 7) Evitar que overflow-x hidden corte cosas en iOS (clip es más seguro) */
+@supports (-webkit-touch-callout: none) {
+  .product-detail-container { overflow-x: clip !important; }
+}
+
+/* 8) Fix de imagen con object-fit en iOS (cuando width/height 100% se pelean) */
+.main-image img{
+  width: auto !important;      /* que no fuerce estiramiento horizontal */
+  max-width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+/* 9) Fallback cuando :has() no existe: da aire seguro en el 1er card */
+@supports not (selector(:has(*))) {
+  .product-info > .info-card:first-child { padding-top:56px !important; }
+}
+
+/* 10) Asegurar que la tira de miniaturas nunca desborde en iOS */
+.product-images .image-thumbnails{
+  max-width: 100% !important;
+  width: 100% !important;
+}
+@media (min-width: 641px){
+  .product-images .image-thumbnails{
+    inline-size: max-content !important; /* shrink-to-fit si hay pocas thumbs */
+    width: auto !important;
+  }
+}
+
+
+/* ==== MODAL: que se ajuste a la imagen y sin scroll del fondo ==== */
+
+/* Overlay fijo y sin scroll por gestos */
+.image-modal{
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.65);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  overscroll-behavior: contain;      /* evita “scroll chaining” */
+  touch-action: none;                 /* iOS */
+}
+
+/* Caja del modal: alta máxima = viewport */
+.modal-content{
+  background: #fff; border-radius: 14px;
+  padding: 12px;
+  width: min(980px, 92vw);
+  max-height: calc(100dvh - 32px);    /* usa dvh/svh; cae a vh si no existe */
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+/* 🔑 Contenedor de la imagen: ALTO AUTOMÁTICO (ya no fijo) */
+.modal-image-container{
+  position: relative;
+  background: #fff; border-radius: 10px;
+  overflow: hidden;
+  height: auto !important;                      /* <— quita el alto fijo */
+  max-height: calc(100dvh - 140px) !important;  /* margen para paddings/dots */
+  display: grid; place-items: center;
+}
+
+/* La imagen manda el alto; limitada por el viewport */
+.modal-image-container img{
+  display: block;
+  width: 100%;
+  height: auto;                 /* <— clave para eliminar el “aire” */
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Flechas por encima de la imagen y con buen tap en iOS */
+.modal-nav-btn{
+  position: absolute; top: 50%; transform: translateY(-50%);
+  z-index: 2; -webkit-tap-highlight-color: transparent;
+}
+
+/* Dots compactos y clicables */
+.modal-image-indicators{
+  display: flex; justify-content: center; align-items: center; gap: 6px;
+  line-height: 0;
+}
+.modal-image-indicators .modal-indicator{
+  position: relative; width: 20px; height: 20px; flex: 0 0 20px;
+  background: transparent; border: 0; padding: 0;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.modal-image-indicators .modal-indicator::before{
+  content: ""; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,.55);
+}
+.modal-image-indicators .modal-indicator.active::before{ background:#fff; }
+
+/* Fallback cuando no hay dvh/svh (iOS viejos) */
+@supports not (height: 100dvh) {
+  .modal-content{ max-height: calc(100vh - 32px); }
+  .modal-image-container{ max-height: calc(100vh - 140px) !important; }
+}
+
+
+
+/* ===== Modal SIEMPRE centrado (independiente de bugs de flex/Safari) ===== */
+.image-modal{
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.65);
+  z-index: 1000;
+  /* no dependemos de flex para centrar */
+}
+
+.modal-content{
+  position: fixed !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+
+  width: min(980px, 92vw) !important;
+  max-height: calc(100svh - 32px) !important;   /* usa svh/dvh en iOS modernos */
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 14px;
+  background: #fff;
+  padding: 12px;
+  overflow: hidden !important;
+  -webkit-overflow-scrolling: auto;
+}
+
+/* fallback si no hay svh/dvh */
+@supports not (height: 100svh) {
+  .modal-content{ max-height: calc(100vh - 32px) !important; }
+}
+
+/* El contenedor de la imagen ya NO define una altura fija */
+.modal-image-container{
+  position: relative;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  height: auto !important;
+  /* ocupa el espacio disponible dentro del cuadro, sin empujar hacia abajo */
+  max-height: calc(100% - 56px) !important; /* deja sitio a dots/contador */
+  display: grid; place-items: center;
+}
+
+/* La imagen manda el alto y se contiene sin “aire” extra */
+.modal-image-container img{
+  width: 100% !important;
+  height: auto !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  display: block;
+}
+
+/* Dots posicionados ABSOLUTOS para que no empujen el layout */
+.modal-image-indicators{
+  position: absolute !important;
+  left: 0; right: 0; bottom: 10px !important;
+  display: flex; justify-content: center; gap: 6px;
+  pointer-events: auto;
+}
+
+/* Botones navegación por encima de la imagen */
+.modal-nav-btn{ z-index: 2; -webkit-tap-highlight-color: transparent; }
+
+
+
+/* ====== MODAL: centrado real y la imagen anclada ARRIBA ====== */
+
+/* Overlay */
+.image-modal{
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.65);
+  z-index: 1000;
+}
+
+/* El cuadro se centra por sí mismo (no depende de flex del overlay) */
+.modal-content{
+  position: fixed !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(980px, 92vw) !important;
+  max-height: calc(100svh - 32px) !important;   /* fallback abajo */
+  display: flex !important;
+  flex-direction: column !important;
+  background: #fff; border-radius: 14px;
+  padding: 12px;
+  overflow: hidden !important;
+}
+@supports not (height: 100svh){
+  .modal-content{ max-height: calc(100vh - 32px) !important; }
+}
+
+/* 🔑 Contenedor de la imagen: sin alto fijo + alineado arriba */
+.modal-image-container{
+  position: relative;
+  background:#fff; border-radius:10px;
+  /* anula cualquier grid/centrado/alturas anteriores */
+  display: flex !important;
+  align-items: flex-start !important;   /* ← ARRIBA */
+  justify-content: center !important;
+  height: auto !important;
+  max-height: calc(100% - 48px) !important; /* deja espacio para dots/contador */
+  overflow: hidden !important;
+}
+
+/* La imagen manda el alto sin dejar “aire” arriba */
+.modal-image-container img{
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+}
+
+/* Flechas por encima y clicables */
+.modal-nav-btn{
+  position: absolute; top: 50%; transform: translateY(-50%);
+  z-index: 2; -webkit-tap-highlight-color: transparent;
+}
+
+/* Dots ABSOLUTOS para no empujar el layout */
+.modal-image-indicators{
+  position: absolute !important;
+  left: 0; right: 0; bottom: 10px !important;
+  display: flex; justify-content: center; gap: 6px;
+  line-height: 0;
+}
+.modal-image-indicators .modal-indicator{
+  width: 20px; height: 20px; padding: 0; border: 0; background: transparent;
+}
+.modal-image-indicators .modal-indicator::before{
+  content:""; position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.55);
+}
+.modal-image-indicators .modal-indicator.active::before{ background:#fff; }
+
+/* Contador debajo sin afectar el alto útil de la imagen */
+.image-counter{ margin-top: 8px; text-align: center; color: #6b6b6f; }
+
+/* Fallback iOS viejos sin svh */
+@supports not (height: 100dvh){
+  .modal-content{ max-height: calc(100vh - 32px) !important; }
+  .modal-image-container{ max-height: calc(100vh - 80px) !important; }
+}
+
+/* ====== GALERÍA (tarjeta grande) — anclar imagen ARRIBA ====== */
+.main-image{
+  /* si antes era grid/flex centrado, lo neutralizamos */
+  display: flex !important;
+  align-items: flex-start !important;   /* ← arriba */
+  justify-content: center !important;   /* centrada solo horizontal */
+}
+.main-image img{
+  width: 100% !important;
+  height: 100% !important;              /* respeta el alto del contenedor */
+  object-fit: contain !important;
+  object-position: top center !important;  /* ← clave: arriba */
+  display: block !important;
+  margin: 0 !important;
+}
+
+/* Si ves demasiado “alto” el contenedor 4:3, baja un poco la altura máxima: */
+@media (min-width: 1200px){
+  .main-image{ max-height: 380px !important; } /* antes tenías 420px/360px */
+}
+@media (max-width: 640px){
+  .main-image{ max-height: 260px !important; } /* ya lo usabas en móvil */
+}
+
+/* ====== MODAL — caja centrada y foto pegada ARRIBA ====== */
+.image-modal{ position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 1000; }
+
+.modal-content{
+  position: fixed !important;
+  left: 50% !important; top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(980px, 92vw) !important;
+  max-height: calc(100svh - 32px) !important;
+  background: #fff; border-radius: 14px; padding: 12px;
+  display: flex !important; flex-direction: column !important;
+  overflow: hidden !important;
+}
+@supports not (height: 100svh){ .modal-content{ max-height: calc(100vh - 32px) !important; } }
+
+.modal-image-container{
+  position: relative;
+  display: flex !important;
+  align-items: flex-start !important;   /* ← arriba */
+  justify-content: center !important;
+  height: auto !important;
+  max-height: calc(100% - 48px) !important; /* deja espacio para dots/contador */
+  background: #fff; border-radius: 10px; overflow: hidden !important;
+}
+
+.modal-image-container img{
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: top center !important;  /* ← clave */
+  display: block !important;
+}
+
+/* Dots y flechas no empujan el layout */
+.modal-image-indicators{
+  position: absolute !important; left: 0; right: 0; bottom: 10px !important;
+  display: flex; justify-content: center; gap: 6px; line-height: 0;
+}
+.modal-nav-btn{ position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; }
+
+
+/* Úsalo si tus fotos son más panorámicas (16:9) */
+.main-image{ aspect-ratio: 16 / 9 !important; }
+
+
+/* === CATEGORÍAS — skin tipo “card” blanco con sombra suave === */
+:where(.product-detail-container) .cat-trigger-btn{
+  /* colores como la referencia */
+  --cat-surface:#ffffff;
+  --cat-border:#E9EEF5;             /* borde muy clarito */
+  --cat-text:  #1F2741;             /* navy Distribución comercial */
+  --cat-shadow:0 10px 24px rgba(31,39,65,.08);
+
+  background: var(--cat-surface) !important;
+  color: var(--cat-text) !important;
+  border: 1px solid var(--cat-border) !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+
+  display:flex; align-items:center; justify-content:space-between;
+  text-transform: uppercase; letter-spacing:.25px;
+  font-weight: 800;                 /* como en la captura */
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.7) inset,  /* leve brillo superior */
+    var(--cat-shadow) !important;        /* sombra suave */
+}
+
+/* Ícono a la derecha (el “+”) en azul marino, sin burbuja */
+:where(.product-detail-container) .cat-trigger-btn :is(svg, i, .ico, .icon){
+  width: 16px; height: 16px;
+  color: var(--cat-text) !important;
+  fill: currentColor; stroke: currentColor;
+}
+:where(.product-detail-container) .cat-trigger__chev,
+:where(.product-detail-container) .acc-arrow{
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Hover/active sutiles (opcional) */
+:where(.product-detail-container) .cat-trigger-btn:hover{
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.7) inset,
+    0 12px 28px rgba(31,39,65,.10) !important;
+}
+:where(.product-detail-container) .cat-trigger-btn:active{
+  transform: translateY(1px);
+}
+
+
+
+
+
+/* === MÓVIL: chevron sin cuadro y pills más delgadas === */
+@media (max-width:1024px){
+
+  /* 1) Chevron SIN fondo/burbuja/cuadrito */
+  :where(.products-page, .product-detail-container)
+  :is(.mobile-cat-panel, .cat-inline, .sidebar-accordion, .category-sidebar)
+  :is(.acc-arrow, .sub-arrow){
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    border-radius: 0 !important;
+  }
+  /* Asegura que el propio SVG no traiga fondo */
+  :where(.products-page, .product-detail-container)
+  :is(.mobile-cat-panel, .cat-inline, .sidebar-accordion, .category-sidebar)
+  :is(.acc-arrow, .sub-arrow) :is(svg, i){
+    background: transparent !important;
+    width: 16px !important;
+    height: 16px !important;
+    fill: none !important;          /* evita rellenos raros */
+    stroke: currentColor !important; /* mantiene el color del icono */
+  }
+
+  /* 2) Pills más delgadas (categoría y subcategoría) */
+  :where(.products-page, .product-detail-container)
+  :is(.mobile-cat-panel, .cat-inline, .sidebar-accordion, .category-sidebar) .acc-pill{
+    min-height: 46px !important;     /* antes ~56px */
+    padding: 10px 14px !important;   /* menos alto */
+    border-radius: 12px !important;
+  }
+  :where(.products-page, .product-detail-container)
+  :is(.mobile-cat-panel, .cat-inline, .sidebar-accordion, .category-sidebar) .sub-pill{
+    min-height: 42px !important;     /* antes ~50px */
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Texto alineado a la izquierda (como ya tenías) y sin empujar la flecha */
+  :where(.products-page, .product-detail-container)
+  :is(.mobile-cat-panel, .cat-inline, .sidebar-accordion, .category-sidebar) .acc-title,
+  :where(.products-page, .product-detail-container)
+  :is(.mobile-cat-panel, .cat-inline, .sidebar-accordion, .category-sidebar) .sub-title{
+    text-align: left !important;
+    margin-right: auto !important;
+    padding-right: 0 !important;
+    line-height: 1.15 !important;    /* compacto sin cortar */
+    white-space: normal !important;  /* permite 2 líneas */
+  }
+
+  /* Flecha fija a la derecha (sin caja) */
+  :where(.products-page, .product-detail-container)
+  :is(.mobile-cat-panel, .cat-inline, .sidebar-accordion, .category-sidebar)
+  :is(.acc-arrow, .sub-arrow){
+    position: absolute !important;
+    right: 10px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+}
+
+/* === CHEVRON SIN CUADRO (todas las variantes) ========================== */
+:where(.products-page, .product-detail-container)
+  :is(.category-sidebar, .cat-inline, .sidebar-accordion)
+  :is(.acc-arrow, .sub-arrow){
+  background: none !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: absolute !important;       /* fija a la derecha */
+  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+/* borra pseudo-elementos que dibujan la “burbuja” */
+:where(.products-page, .product-detail-container)
+  :is(.acc-arrow, .sub-arrow)::before,
+:where(.products-page, .product-detail-container)
+  :is(.acc-arrow, .sub-arrow)::after{
+  content: none !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* si el cuadro viene dentro del SVG */
+:where(.products-page, .product-detail-container)
+  :is(.acc-arrow, .sub-arrow) svg{
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor !important;
+  stroke: none !important;            /* evita que se vea “grueso” */
+}
+
+/* color del chevron según la píldora */
+:where(.products-page, .product-detail-container) .acc-pill .acc-arrow svg{ color:#fff !important; }
+:where(.products-page, .product-detail-container) .sub-pill .sub-arrow svg{ color:#8a8f98 !important; }
+
+/* evita que hover/abierto vuelvan a poner la burbuja */
+:where(.products-page, .product-detail-container)
+  :is(.acc-pill, .sub-pill):is(:hover, [aria-expanded="true"])
+  :is(.acc-arrow, .sub-arrow){
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+/* === PILLS MÁS DELGADAS (móvil) ======================================= */
+@media (max-width:1024px){
+  :where(.products-page, .product-detail-container)
+    :is(.category-sidebar, .cat-inline, .sidebar-accordion) .acc-pill{
+    min-height: 46px !important;
+    padding: 10px 16px !important;
+    border-radius: 12px !important;
+  }
+  :where(.products-page, .product-detail-container)
+    :is(.category-sidebar, .cat-inline, .sidebar-accordion) .sub-pill{
+    min-height: 40px !important;
+    padding: 8px 14px !important;
+    border-radius: 10px !important;
+  }
+
+  /* texto alineado a la izquierda, flecha fija a la derecha */
+  :where(.products-page, .product-detail-container)
+    :is(.category-sidebar, .cat-inline, .sidebar-accordion)
+    :is(.acc-title, .sub-title){
+    text-align:left !important;
+    margin-right:auto !important;
+    padding-right:0 !important;
+    line-height:1.15 !important;
+    white-space:normal !important;
+  }
+}
+
+:where(.product-detail-container) :is(.acc-arrow, .sub-arrow){
+  background:none; border:0; box-shadow:none;
+  width:auto; height:auto; padding:0; border-radius:0;
+}
+
+
+
+/* ========= PATCH – Productos relacionados ========= */
+
+/* 1) Ocultar el scroll “feo” y dejar solo el deslizamiento */
+.product-related .related-products{
+  overflow: hidden;                 /* nada de barras visibles */
+}
+
+.product-related .related-track{
+  /* mantenemos tu grid, solo ajustamos el scroll */
+  overflow-x: auto;
+  overflow-y: hidden;               /* por si acaso */
+  padding: 4px 12px 12px;           /* un poco más de aire abajo */
+
+  /* Ocultar la barra de scroll */
+  scrollbar-width: none;            /* Firefox */
+}
+.product-related .related-track::-webkit-scrollbar{
+  height: 0;                        /* Chrome, Edge, Safari */
+}
+
+/* 2) Flechas centradas y SIN cortar el botón de atrás */
+.product-related .rel-nav{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);      /* solo centrado vertical */
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: none;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,.15);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  line-height: 1;
+  z-index: 2;                       /* por encima de las cards */
+}
+
+/* Ahora las flechas siempre quedan completamente dentro del carrusel */
+.product-related .rel-prev{ left: 8px; }
+.product-related .rel-next{ right: 8px; }
+
+.product-related .rel-nav:hover{
+  box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+
+/* En móvil seguimos sin mostrar flechas, solo swipe */
+@media (max-width: 768px){
+  .product-related .rel-nav{
+    display: none;
+  }
+}

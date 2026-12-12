@@ -48,6 +48,17 @@ Archivos añadidos para esta adaptación:
 - reflex.lock/bun.lock
 
 Los archivos Python modificados incluyen también un aviso de adaptación.
+
+Ampliación de demostraciones de proyectos en 2026:
+- Fuentes independientes generalizadas en demos/ y manifiestos de sus fichas.
+- Demos estáticas compiladas en assets/demos/ y capturas en assets/images/demos/.
+- Datos sintéticos, almacenamiento local y controles para restablecer cada demo.
+- scripts/build_demos.py, sync_demo_catalog.py, check_demos.py,
+  prepare_publish.py y serve_demos.py para integración y verificación.
+- assets/_redirects para rutas de las demos en Netlify.
+- Enlaces visibles "Probar demo" y actualización de assets/data/data.json.
+- build.sh verifica demos y prepara la publicación mediante el script compartido.
+- Actualización de reflex.lock/ para los iconos utilizados por las nuevas fichas.
 Los cambios de JSON y de los demás archivos de configuración se identifican
 en este registro central, sin introducir comentarios en formatos que no
 los admiten.

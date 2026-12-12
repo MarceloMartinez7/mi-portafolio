@@ -6,7 +6,11 @@ assets/external/
 .venv
 .web
 __pycache__/
-public/
+/public/
 frontend.zip
 *.log
 .playwright-mcp/
+node_modules/
+demos/**/dist/
+.env
+.env.*

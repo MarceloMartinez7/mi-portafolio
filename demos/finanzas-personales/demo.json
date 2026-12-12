@@ -1,0 +1,22 @@
+{
+  "title": "Finanzas personales",
+  "description": "Control de ingresos, gastos, presupuestos y metas de ahorro con datos de demostración guardados en el navegador.",
+  "technologies": [
+    {
+      "name": "React",
+      "icon": "devicon-react-original"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "devicon-javascript-plain"
+    },
+    {
+      "name": "Bootstrap",
+      "icon": "devicon-bootstrap-plain"
+    }
+  ],
+  "source_kind": "frontend-adaptado",
+  "storage_prefixes": [
+    "portfolio-finance-demo-"
+  ]
+}

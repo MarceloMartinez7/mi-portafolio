@@ -1,0 +1,210 @@
+.home-brand-products {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+  border: 1px solid #dbe3ee;
+  border-radius: 22px;
+  padding: 20px;
+  margin: 16px 0 20px;
+  font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Arial, sans-serif;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+}
+
+.section-title {
+  margin: 0;
+  font-family: inherit !important;
+  font-size: clamp(1.5rem, 1.15rem + 0.8vw, 2rem);
+  font-weight: 800 !important;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #0b1f4d !important;
+}
+
+.section-hint {
+  margin: 0;
+  font-family: inherit !important;
+  font-size: 0.96rem;
+  font-weight: 500 !important;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #5f6f91 !important;
+}
+
+.section-message {
+  font-family: inherit !important;
+  font-size: 0.98rem !important;
+  font-weight: 500 !important;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: #233a66 !important;
+}
+
+.home-brand-products__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.home-brand-products__headText {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.home-brand-products__title {
+  margin: 0;
+}
+
+.home-brand-products__hint {
+  margin: 0;
+}
+
+.home-brand-products__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.home-brand-products__badge {
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  line-height: 1.1;
+  background: #edf2f9 !important;
+  color: #26406f !important;
+  border: 1px solid #d5dfec;
+}
+
+.home-brand-products__viewAll {
+  font-family: inherit !important;
+  font-weight: 700 !important;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border-color: #cbd7e7 !important;
+  color: #1f3f77 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+
+.home-brand-products__viewAll:hover {
+  background: #f5f8fc !important;
+  border-color: #b9c9df !important;
+  color: #163463 !important;
+}
+
+.home-brand-products__viewAll:focus,
+.home-brand-products__viewAll:focus-visible,
+.home-brand-products .btn:focus,
+.home-brand-products .btn:focus-visible,
+.home-brand-products a:focus,
+.home-brand-products a:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.home-brand-products__empty.alert {
+  background: #f1f4f8 !important;
+  border: 1px solid #d6dfeb !important;
+  color: #233a66 !important;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.home-brand-products__loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-brand-products__error.alert {
+  border-radius: 12px;
+}
+
+.home-brand-products__errorTitle {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #842029;
+}
+
+.home-brand-products__errorText {
+  margin-top: 8px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  color: #842029;
+}
+
+.home-brand-products .row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 260px));
+  gap: 1rem;
+  justify-content: start;
+}
+
+.home-brand-products .row > * {
+  width: auto;
+  max-width: none;
+  padding: 0;
+}
+
+.home-brand-products__item {
+  min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+  .home-brand-products {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .home-brand-products__head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-brand-products__actions {
+    justify-content: flex-start;
+  }
+
+  .home-brand-products__hint {
+    white-space: normal;
+  }
+
+  .home-brand-products .row {
+    grid-template-columns: repeat(2, minmax(0, 240px));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .home-brand-products {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+  }
+
+  .section-hint {
+    font-size: 0.9rem;
+  }
+
+  .section-message {
+    font-size: 0.94rem !important;
+  }
+
+  .home-brand-products .row {
+    grid-template-columns: 1fr;
+  }
+
+  .home-brand-products .cod-product-card--compact {
+    max-width: none;
+  }
+}

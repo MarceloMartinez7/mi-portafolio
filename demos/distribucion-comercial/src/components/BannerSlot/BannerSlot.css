@@ -1,0 +1,255 @@
+/* =========================
+   BannerSlot (crossfade) - CORREGIDO
+   ========================= */
+
+.banner-slot {
+  position: relative;
+  width: 100%;
+  margin: 12px 0;
+}
+
+/* Caja con altura fija - ELIMINAMOS LA ALTURA RESPONSIVA CONFLICTIVA */
+.banner-slot-box {
+  width: 100%;
+  aspect-ratio: var(--ratio, 4.2); /* Mantenemos el aspect ratio original */
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f6fa;
+}
+
+/* ELIMINAR estas secciones conflictivas que anulan el aspect-ratio */
+/*
+.banner-slot-box{
+  aspect-ratio: auto !important;
+  height: clamp(180px, 26vw, 320px);
+}
+@media (max-width: 768px){
+  .banner-slot-box{
+    height: clamp(160px, 32vw, 220px);
+  }
+}
+*/
+
+/* Escenario para superponer imágenes */
+.banner-slot-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Cada slide - ASEGURAR que use cover para llenar el contenedor */
+.slot-img {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover; /* FORZAR cover por defecto */
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+/* Modo de ajuste - ELIMINAR contain si quieres ver imágenes completas */
+.slot-fit-cover   { background-size: cover; }
+.slot-fit-contain {
+  background-size: contain;
+  background-color: #f5f6fa;
+}
+
+/* Si quieres asegurar que NUNCA se use contain, elimina esta clase o fuerza cover */
+.slot-img {
+  background-size: cover !important; /* OPCIONAL: forzar siempre cover */
+}
+
+/* Estados de transición */
+.slot-img.is-active   { opacity: 1; z-index: 1; }
+.slot-img.is-incoming { opacity: 0; z-index: 2; animation: slotFadeIn .35s ease forwards; }
+
+@keyframes slotFadeIn {
+  to { opacity: 1; }
+}
+
+/* Dots / indicadores */
+.banner-slot-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 0, 0, .25);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.banner-slot-dots .dot {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: #ddd;
+  opacity: .85;
+  cursor: pointer;
+}
+
+.banner-slot-dots .dot.active {
+  background: #fff;
+  opacity: 1;
+}
+
+/* Radios un poco mayores en vistas "hero" */
+@media (min-width: 1024px){
+  .banner-slot-box {
+    border-radius: 16px;
+  }
+}
+
+/* ===== Flechas prev/next ===== */
+.banner-slot-arrow{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,.45);
+  color: #fff;
+  cursor: pointer;
+  transition: transform .15s ease, background-color .15s ease, opacity .2s ease;
+  opacity: .95;
+}
+.banner-slot-arrow.left{  left: 10px; }
+.banner-slot-arrow.right{ right: 10px; }
+
+.banner-slot-arrow:hover{
+  transform: translateY(-50%) scale(1.05);
+  background: rgba(0,0,0,.55);
+}
+.banner-slot-arrow:active{
+  transform: translateY(-50%) scale(0.98);
+}
+
+/* En móvil, flechas un poco más pequeñas */
+@media (max-width: 640px){
+  .banner-slot-arrow{
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Solo aparecer flechas al hacer hover en desktop */
+@media (hover: hover) and (pointer: fine){
+  .banner-slot .banner-slot-arrow{ opacity: 0; }
+  .banner-slot:hover .banner-slot-arrow{ opacity: 0.95; }
+}
+
+/* Ajuste específico para móvil/tablet */
+@media (max-width: 768px){
+  .banner-slot-box {
+    aspect-ratio: var(--ratio, 2.4);
+  }
+}
+
+/* =======================
+   MOBILE POLISH PACK (≤640)
+   ======================= */
+@media (max-width: 640px){
+
+  /* 1) Banner/hero más bajito - CORREGIDO */
+  .banner-slot{ margin: 8px 0 10px; }
+  .banner-slot-box{
+    /* ELIMINAR las reglas conflictivas de height */
+    aspect-ratio: var(--ratio, 2.4) !important; /* Usar el ratio definido */
+    border-radius: 10px !important;
+  }
+
+  /* sin flechas en XS; solo swipe */
+  .banner-slot-arrow{ display:none !important; }
+  .banner-slot-dots{ bottom: 6px; padding: 4px 6px; gap: 6px; }
+
+  /* 2) Marco/contenedor azul del hero más compacto */
+  .home-hero, .hero-frame, .banner-frame{
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+  }
+
+  /* 3) Tarjeta del título más compacta */
+  .home-welcome-card{
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+  }
+  .home-welcome-card h1{
+    font-size: clamp(1rem, 4.6vw, 1.25rem) !important;
+    margin: 0 0 4px !important;
+    line-height: 1.2 !important;
+  }
+  .home-welcome-card .eyebrow{ font-size:.82rem !important; }
+
+  /* 4) "Recuerda" (tip) menos dominante */
+  .note-card, .home-tip{
+    padding:10px 12px !important;
+    border-radius:10px !important;
+  }
+  .note-card p, .home-tip p{
+    font-size:.88rem !important; line-height:1.3 !important;
+  }
+  .note-card .icon-wrap, .home-tip .icon-wrap{
+    width:28px !important; height:28px !important;
+  }
+
+  /* 5) Títulos de sección y espaciados */
+  .home-section-title{
+    font-size:1.1rem !important;
+    margin:10px 0 8px !important;
+  }
+  .section, .home-section{
+    margin-block:12px !important;
+  }
+
+  /* 6) Burbuja de WhatsApp */
+  .btn-whatsapp-floating, .whatsapp-fab, .whatsapp-button{
+    width:44px !important; height:44px !important;
+    right:12px !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    box-shadow: 0 8px 18px rgba(0,0,0,.12) !important;
+  }
+}
+
+/* === MOBILE: tarjeta sobre el banner === */
+@media (max-width: 640px){
+  .home-hero{
+    position: relative;
+    padding-bottom: 96px;
+  }
+
+  /* Banner con ratio consistente */
+  .home-hero .banner-slot-box{
+    aspect-ratio: var(--ratio, 2.4) !important;
+    border-radius: 12px !important;
+  }
+
+  /* La tarjeta se posiciona ENCIMA */
+  .home-hero .home-welcome-card{
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    margin: 0;
+    z-index: 5;
+    max-width: min(92%, 360px);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.22);
+  }
+
+  .home-hero .home-welcome-card h1{
+    font-size: clamp(1rem, 4.8vw, 1.28rem);
+    line-height: 1.22;
+    margin: 0 0 6px;
+  }
+
+  .home-hero .banner-slot-arrow{ display:none !important; }
+  .home-hero .banner-slot-dots{ bottom: 6px; padding: 4px 6px; gap: 6px; }
+}

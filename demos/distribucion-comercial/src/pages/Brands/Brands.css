@@ -1,0 +1,183 @@
+:root{
+  --navy:#222a5c;
+  --panel:#f3f4f6;
+  --text:#1d1d1f;
+  --muted:#6b6b6f;
+}
+
+/* ===== Layout base ===== */
+.container{ max-width:1200px; margin:0 auto; padding:24px; }
+.brands-page{ display:flex; flex-direction:column; gap:20px; }
+
+/* ===== Hero por marca ===== */
+.brand-hero{
+  position:relative;
+  isolation:isolate;                 /* evita que el visual tape el panel */
+  display:flex;
+  flex-direction:row;
+  align-items:stretch;
+  height: clamp(260px, 26vw, 360px); /* altura fija controlada en desktop */
+  border-radius:12px;
+  overflow:hidden;                   /* en móvil lo abrimos */
+  background:#eef3f9;
+}
+.brand-hero.is-reverse{ flex-direction:row-reverse; }
+
+/* Visual (ocupa el resto) */
+.brand-hero__visual{
+  flex:1 1 auto;
+  position:relative;
+  z-index:0;
+  background:#e1e8f2;
+  height:100%;
+}
+.brand-hero__visual img{
+  width:100%;
+  height:100%;
+  object-position:center;
+  display:block;
+}
+.brand-hero__visual--empty{
+  width:100%; height:100%;
+  background:linear-gradient(135deg,#eef3f9 0%,#e9eef6 100%);
+}
+
+/* Panel (ancho fijo compacto) */
+.brand-hero__panel{
+  flex:0 0 340px;                    /* ancho del panel */
+  align-self:center;
+  background:var(--panel);
+  padding:16px 18px;
+  margin:12px;
+  border-radius:10px;
+  box-shadow:0 10px 24px rgba(0,0,0,.08);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  position:relative;
+  z-index:2;                          /* panel por encima del visual */
+}
+
+/* Contenido */
+.brand-hero__logo{ max-height:46px; object-fit:contain; display:block; }
+.brand-hero__title{ margin:0; font-size:1.2rem; color:var(--navy); }
+.brand-hero__desc{
+  margin:4px 0 10px;
+  color:var(--text);
+  line-height:1.38;
+  font-size:.9rem;
+}
+
+/* CTA */
+.btn-cta{
+  align-self:flex-start;
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:7px;
+  background:var(--navy);
+  color:#fff;
+  font-weight: 500;
+  letter-spacing:.3px;
+  font-size:.9rem;
+  text-decoration:none;
+  transition:transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.btn-cta:hover{ transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,0,0,.15); }
+.btn-cta:active{ transform:none; opacity:.9; }
+
+/* ===== Breakpoints desktop/tablet ===== */
+@media (max-width:1100px){
+  .brand-hero__panel{ flex-basis:320px; }
+}
+
+/* ===== Móvil (FIX: sin recortes y apilado estable) ===== */
+@media (max-width:920px){
+  /* ⚠️ Forzar columna también cuando exista .is-reverse */
+  .brand-hero,
+  .brand-hero.is-reverse{
+    flex-direction:column !important;
+    height:auto;                      /* deja crecer */
+    overflow:visible;                 /* no recorta el panel */
+  }
+
+  .brand-hero__visual{
+    height:clamp(160px, 32vw, 220px); /* franja de imagen estable */
+    order:1;
+  }
+  .brand-hero__panel{
+    order:2;
+    margin:8px 12px 12px;             /* sin margen negativo */
+    flex-basis:auto;
+    align-self:stretch;               /* ocupa el ancho del contenedor */
+  }
+  .brand-hero__visual img{
+    width:100%;
+    height:100%;
+    object-position:center;           /* evitamos descuadres */
+  }
+}
+
+@media (max-width:480px){
+  .brand-hero__panel{ padding:12px; }
+  .brand-hero__logo{ max-height:40px; }
+  .brand-hero__title{ font-size:1.1rem; }
+  .brand-hero__desc{ font-size:.88rem; }
+  .btn-cta{ font-size:.88rem; padding:7px 12px; }
+}
+
+/* =======================================================
+   MODO COMPACTO (cuando el contenedor usa .brands--sm)
+   ======================================================= */
+.brands--sm{
+  padding-block: clamp(16px, 2.4vw, 32px);
+}
+
+/* héroes más bajos y con menos «peso» visual */
+.brands--sm .brand-hero{
+  height: clamp(200px, 22vw, 300px);
+  border-radius:10px;
+  margin-block: clamp(8px, 1.2vw, 14px);
+}
+.brands--sm .brand-hero__visual{ height:100%; }
+.brands--sm .brand-hero__visual img{
+  width:100%;
+  height:100%;
+  object-position:center;
+}
+
+/* panel más angosto y tipografía compacta */
+.brands--sm .brand-hero__panel{
+  flex:0 0 300px;
+  padding:12px 14px;
+  margin:10px;
+  border-radius:10px;
+  gap:8px;
+}
+.brands--sm .brand-hero__logo{ max-height:40px; }
+.brands--sm .brand-hero__title{ font-size:1.1rem; }
+.brands--sm .brand-hero__desc{ font-size:.88rem; line-height:1.38; }
+.brands--sm .btn-cta{ padding:8px 12px; border-radius:7px; font-size:.88rem; }
+
+/* Móvil en modo compacto (hereda el FIX) */
+@media (max-width:920px){
+  .brands--sm .brand-hero,
+  .brands--sm .brand-hero.is-reverse{
+    flex-direction:column !important;
+    height:auto;
+    overflow:visible;                 /* mantenemos el fix */
+  }
+  .brands--sm .brand-hero__visual{
+    height:clamp(150px, 30vw, 200px);
+  }
+  .brands--sm .brand-hero__panel{
+    margin:8px 12px 12px;
+    flex-basis:auto;
+    align-self:stretch;
+  }
+}
+@media (max-width:480px){
+  .brands--sm .brand-hero__panel{ padding:10px; }
+  .brands--sm .brand-hero__title{ font-size:1rem; }
+  .brands--sm .brand-hero__desc{ font-size:.86rem; }
+  .brands--sm .btn-cta{ font-size:.86rem; padding:7px 11px; }
+}

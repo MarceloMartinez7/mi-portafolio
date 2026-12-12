@@ -1,0 +1,245 @@
+:root {
+  --demoCatalog-navy: #1f2d5a;
+  --demoCatalog-orange: #f5a623;
+  --demoCatalog-border: #e6e8ef;
+  --demoCatalog-muted: #6b7280;
+  --demoCatalog-bg: #f7f8fb;
+}
+
+.promos-page {
+  padding-top: 1.25rem;
+  padding-bottom: 2rem;
+}
+
+.promos-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.promos-header h1 {
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111827;
+  margin: 0;
+}
+
+.promos-count {
+  background: #0d6efd !important;
+  border-radius: 999px !important;
+  padding: 0.45rem 0.75rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em;
+}
+
+.promo-section {
+  background: #fff;
+  border: 1px solid var(--demoCatalog-border);
+  border-radius: 16px;
+  padding: 1.1rem 1.1rem 1.25rem;
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.06);
+}
+
+.promo-section + .promo-section {
+  margin-top: 1.25rem;
+}
+
+.promo-title {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.promo-desc {
+  margin-top: 0.25rem;
+  color: var(--demoCatalog-muted);
+  font-size: 0.95rem;
+  line-height: 1.35rem;
+  max-width: 70ch;
+}
+
+.promo-divider {
+  margin-top: 0.8rem;
+  height: 3px;
+  width: 68px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    var(--demoCatalog-orange),
+    rgba(245, 166, 35, 0)
+  );
+}
+
+.promo-grid {
+  margin-top: 1rem;
+}
+
+.promo-empty {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--demoCatalog-bg);
+  border: 1px dashed #cbd5e1;
+  color: var(--demoCatalog-muted);
+  font-size: 0.95rem;
+}
+
+.promo-banner {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f8fafc;
+}
+
+.promo-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+/* Compacta el ProductCard SOLO dentro de promociones */
+.promo-product-compact {
+  height: 100%;
+}
+
+.promo-product-compact .cod-product-card {
+  position: relative;
+  width: 100%;
+  max-width: 190px !important;
+  min-height: auto !important;
+  margin: 0 !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07) !important;
+}
+
+.promo-product-compact .cod-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12) !important;
+}
+
+.promo-product-compact .cod-product-card__media {
+  aspect-ratio: 1 / 1 !important;
+  min-height: auto !important;
+  padding: 0.7rem !important;
+}
+
+.promo-product-compact .cod-product-card__media img,
+.promo-product-compact .cod-product-card__image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+.promo-product-compact .cod-product-card__body {
+  padding: 0.7rem 0.75rem 0.8rem !important;
+}
+
+.promo-product-compact .cod-product-card__title,
+.promo-product-compact .cod-product-card__name {
+  margin: 0 !important;
+  font-size: 0.86rem !important;
+  line-height: 1.12rem !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+/* Quitamos información pesada de catálogo */
+.promo-product-compact .cod-product-card__sku,
+.promo-product-compact .cod-product-card__meta,
+.promo-product-compact .cod-product-card__badges,
+.promo-product-compact .cod-product-card__brand,
+.promo-product-compact .cod-product-card__category,
+.promo-product-compact .cod-product-card__description,
+.promo-product-compact .cod-product-card__excerpt,
+.promo-product-compact .cod-product-card__price,
+.promo-product-compact .cod-product-card__promo,
+.promo-product-compact .cod-product-card__discount {
+  display: none !important;
+}
+
+/*
+  El botón desaparece visualmente,
+  pero sigue funcionando como enlace invisible sobre toda la tarjeta.
+*/
+.promo-product-compact .cod-product-card .btn {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 20 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  color: transparent !important;
+  opacity: 0 !important;
+  font-size: 0 !important;
+  box-shadow: none !important;
+}
+
+.promo-product-compact .cod-product-card .btn::before,
+.promo-product-compact .cod-product-card .btn::after {
+  display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .promo-product-compact .cod-product-card {
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .promos-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .promo-section {
+    padding: 1rem;
+  }
+
+  .promo-product-compact .cod-product-card__body {
+    padding: 0.65rem 0.7rem 0.75rem !important;
+  }
+
+  .promo-product-compact .cod-product-card__title,
+  .promo-product-compact .cod-product-card__name {
+    font-size: 0.8rem !important;
+    line-height: 1.05rem !important;
+  }
+}
+
+/* Ocultar descripción del ProductCard SOLO en promociones */
+.promo-product-compact .cod-product-card__description,
+.promo-product-compact .cod-product-card__excerpt,
+.promo-product-compact .cod-product-card__summary,
+.promo-product-compact .cod-product-card__text,
+.promo-product-compact .cod-product-card .card-text,
+.promo-product-compact .cod-product-card__body p {
+  display: none !important;
+}
+
+/* Ajuste para que la tarjeta quede más compacta al quitar la descripción */
+.promo-product-compact .cod-product-card__body {
+  padding: 0.75rem 0.8rem 0.95rem !important;
+}
+
+.promo-product-compact .cod-product-card__title,
+.promo-product-compact .cod-product-card__name {
+  margin-bottom: 0 !important;
+}

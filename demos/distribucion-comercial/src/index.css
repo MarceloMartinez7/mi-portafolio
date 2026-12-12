@@ -1,0 +1,463 @@
+/* Variables CSS para consistencia */
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #6c757d;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --light-color: #f8f9fa;
+  --dark-color: #343a40;
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  line-height: 1.6;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* Container responsivo */
+.container {
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (min-width: 576px) {
+  .container {
+    max-width: 540px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 992px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1140px;
+  }
+}
+
+/* Utilidades responsivas */
+@media (max-width: 767.98px) {
+  .hidden-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .hidden-desktop {
+    display: none !important;
+  }
+}
+
+/* Mejoras para móviles */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px; /* Tamaño mínimo para evitar zoom en iOS */
+  }
+
+  /* Mejorar accesibilidad táctil */
+  button,
+  input,
+  select,
+  textarea {
+    min-height: 44px; /* Tamaño mínimo recomendado para elementos táctiles */
+  }
+}
+
+/* Prevenir desbordamiento */
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ESTILOS ESPECÍFICOS PARA COMPONENTE CONTACT */
+.contact {
+  padding: 2rem 0;
+  background-color: #f8f9fa;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+}
+
+.contact-header h1 {
+  color: var(--dark-color);
+  margin-bottom: 0.5rem;
+  font-size: 2.2rem;
+}
+
+.contact-header p {
+  color: var(--secondary-color);
+  font-size: 1.1rem;
+}
+
+.contact-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.contact-form-container {
+  flex: 1;
+  min-width: 300px;
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.contact-info h2 {
+  color: var(--dark-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+}
+
+.branch-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.branch-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.branch-card h3 {
+  color: var(--dark-color);
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.branch-card p {
+  margin: 0.5rem 0;
+  color: var(--secondary-color);
+}
+
+.branch-card strong {
+  color: var(--dark-color);
+}
+
+.contact-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.contact-method {
+  flex: 1;
+  min-width: 200px;
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.method-icon {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+.method-content h4 {
+  color: var(--dark-color);
+  margin-bottom: 0.5rem;
+}
+
+.method-content p {
+  color: var(--secondary-color);
+  margin: 0.3rem 0;
+}
+
+.contact-form-container h2 {
+  color: var(--dark-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--dark-color);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: var(--font-family);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.submit-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 1rem 1.5rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+  background-color: #0069d9;
+}
+
+.map-section {
+  margin-top: 3rem;
+}
+
+.map-section h2 {
+  color: var(--dark-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.map-placeholder {
+  background: white;
+  border-radius: 8px;
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.map-icon {
+  font-size: 3rem;
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+}
+
+.map-placeholder p {
+  color: var(--secondary-color);
+  margin: 0.5rem 0;
+}
+
+/* Estilos responsivos para el componente Contact */
+@media (max-width: 768px) {
+  .contact-content {
+    flex-direction: column;
+  }
+
+  .contact-methods {
+    flex-direction: column;
+  }
+
+  .contact-method {
+    min-width: 100%;
+  }
+
+  .contact-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .contact-info h2,
+  .contact-form-container h2,
+  .map-section h2 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact {
+    padding: 1.5rem 0;
+  }
+
+  .contact-form-container {
+    padding: 1.5rem;
+  }
+
+  .branch-card,
+  .contact-method {
+    padding: 1.2rem;
+  }
+
+  .contact-header h1 {
+    font-size: 1.6rem;
+  }
+}
+
+/* ==== Anti-franja entre Header y el contenido ==== */
+
+/* 1) El header no deja espacio abajo */
+header, .header, .site-header {
+  margin-bottom: 0 !important;
+  border-bottom: 0 !important;       /* por si algún borde pintaba línea */
+  box-shadow: none !important;        /* por si tenía sombra inferior */
+}
+
+/* 2) El contenedor principal no suma espacio arriba */
+main, .main-content {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+
+  /* Evita colapso de margen del primer hijo (causa clásica de la franja) */
+  overflow: hidden;                   /* o 'auto' si prefieres */
+  border-top: 1px solid transparent;  /* hack anti-colapso sin mostrar línea */
+}
+
+/* 3) El primer bloque dentro del main no empuja hacia abajo */
+main > *:first-child,
+.main-content > *:first-child {
+  margin-top: 0 !important;
+}
+
+/* 4) Si la primera sección es .contact, asegúrate que no tenga margen arriba */
+.contact {
+  margin-top: 0 !important;
+}
+
+/* 5) Si usas doble barra en el header, evita “huecos” visuales */
+.top-bar { margin: 0 !important; }
+.bottom-bar { margin: 0 !important; border: 0 !important; box-shadow: none !important; }
+
+/* 6) Si el primer bloque tiene el mismo color que el header y aún ves un “antialias” de 1px,
+      pisa 1px hacia arriba: */
+.header + section,
+header + section {
+  margin-top: -1px; /* solo si hiciera falta */
+}
+
+/* Evita que el sistema cambie el tamaño del texto */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Respeta las “safe areas” (notch) en iOS */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+
+
+
+
+
+
+
+
+/* === Sidebar categorías: que los botones ocupen TODO el ancho === */
+:where(.products-page) .sidebar-accordion .cat-acc-block,
+:where(.products-page) .sidebar-accordion .acc-block{
+  /* fuera cualquier relleno o margen que deje aire a la derecha */
+  padding-right: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+}
+
+:where(.products-page) .sidebar-accordion .acc-pill,
+:where(.products-page) .sidebar-accordion .sub-pill{
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;          /* << clave */
+  box-sizing: border-box !important;
+  margin-right: 0 !important;       /* por si venía con margen */
+  /* si ves que aún queda un “pelito” de aire, aumenta el padding-right aquí */
+  padding-right: 18px !important;
+}
+
+:where(.products-page) .sidebar-accordion .acc-arrow,
+:where(.products-page) .sidebar-accordion .sub-arrow{
+  margin-left: auto !important;     /* pega la flecha al extremo derecho del botón */
+  flex: 0 0 auto !important;
+}
+
+/* Por si algún contenedor del acordeón mete relleno extra a la derecha */
+:where(.products-page) .sidebar-accordion,
+:where(.products-page) .sidebar-accordion .subcat-accordion,
+:where(.products-page) .sidebar-accordion .cat-accordion{
+  padding-right: 0 !important;
+}
+
+/* Quita espacio extra del contenido */
+.products-page{ padding-top:0 !important; }
+
+/* Barra azul: sin borde, y con una línea pintada SIEMPRE vía ::after */
+.bottom-bar{
+  position: relative;           /* necesario para posicionar ::after */
+  border-bottom: 0 !important;  /* evita cualquier borde blanco */
+}
+
+/* La línea de color siempre visible (arriba y al hacer scroll) */
+.bottom-bar::after{
+  content:"";
+  position:absolute;
+  left:0; right:0;
+  bottom:-1px;                  /* solapa 1px para tapar el seam */
+  height:2px;
+  background:#ff7a00;           /* tu naranja */
+  pointer-events:none;
+  z-index: 1;
+}
+
+/* Cuando está fijada, mantenemos todo igual (opcional puedes dejarlo igual) */
+.bottom-bar.stuck{
+  position: fixed;
+  top:0; left:0; right:0;
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.bottom-bar.stuck::after{
+  bottom:-2px;                  /* un poco más afuera por seguridad */
+}

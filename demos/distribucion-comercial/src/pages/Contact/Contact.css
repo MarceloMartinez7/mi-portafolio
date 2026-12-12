@@ -1,0 +1,164 @@
+:root{
+  --navy:#222a5c;
+  --orange:#ff8f2a;
+  --text:#1d1d1f;
+}
+
+/* ===== Página Contact ===== */
+.contact-page{ background:#fff; color:var(--text); margin-top:0 !important; }
+
+/* ===== HERO full-bleed (blanco) + tarjeta superpuesta ===== */
+:root{
+  --hero-card-left: clamp(16px, 4vw, 64px);
+  --hero-card-bottom: clamp(16px, 4vw, 56px);
+  --hero-card-maxw: 720px;
+}
+
+.contact-hero{
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: clamp(10px, 2vw, 16px) 0;
+  background: #fff;
+}
+
+.contact-hero__container{
+  position: relative;
+  width: 100%;
+  max-width: none;                 /* no limitar a 1100px */
+  padding-inline: clamp(18px, 3vw, 32px);
+  margin: 0 auto;
+}
+
+/* Banner dentro del hero */
+.contact-hero .banner-slot-box{
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0,0,0,.16);
+}
+.contact-hero .banner-slot-box img,
+.contact-hero .banner-slot-box video{
+  display: block;
+  width: 100%;
+  height: clamp(320px, 45vw, 560px);
+  object-fit: cover;               /* cambia a contain si quieres bordes */
+}
+
+/* Tarjeta superpuesta */
+.contact-hero .card--overlay{
+  position: absolute;
+  left: var(--hero-card-left);
+  bottom: var(--hero-card-bottom);
+  width: min(var(--hero-card-maxw), 88vw);
+  background: #fff;
+  color: #0f172a;
+  border-radius: 22px;
+  padding: 22px 28px;
+  box-shadow: 0 18px 36px rgba(0,0,0,.16);
+  z-index: 5;
+}
+.contact-hero .card--overlay h1{
+  margin:0; color:#0f1a3a; font-weight:800; font-size:clamp(28px, 4.2vw, 44px); line-height:1.15;
+}
+.contact-hero .card--overlay .hero-sub{
+  display:block; margin-top:4px; letter-spacing:.16em; font-weight:800; color:var(--orange);
+}
+
+/* Mobile: tarjeta debajo del banner */
+@media (max-width: 768px){
+  .contact-hero .card--overlay{
+    position: static;
+    margin: 10px auto 12px;
+    width: calc(100% - 24px);
+    border-radius: 16px;
+    padding: 16px 20px;
+  }
+}
+
+/* ===== Contenido ===== */
+.contact-page .contact-container{ padding-top: 20px; }
+
+.contact-page .eyebrow{ color:var(--orange); font-weight:800; margin:0 0 12px; }
+.contact-page .lead{ margin:0 0 16px; line-height:1.65; color:var(--text); }
+
+/* Lista contacto */
+.contact-page .contact-list{
+  list-style:none; padding:0; margin:0 0 16px;
+  display:grid; gap:14px; grid-template-columns:1fr 1fr;
+}
+.contact-page .item{
+  display:grid; grid-template-columns:44px 1fr; gap:12px; align-items:flex-start;
+}
+.contact-page .icon{
+  width:44px; height:44px; border-radius:999px; background:#eef1f7;
+  display:grid; place-items:center; font-size:20px; color:var(--navy);
+}
+.contact-page .label{ font-weight:800; color:var(--text); margin-bottom:2px; }
+.contact-page .value, .contact-page .value a{ color:var(--navy); text-decoration:none; font-weight:800; }
+.contact-page .value a:hover{ text-decoration:underline; }
+
+/* Ubicaciones */
+.contact-page .locations-text{ margin-top:28px; }
+.contact-page .locations-grid{
+  display:grid; grid-template-columns: 1fr 1fr; gap:48px;
+}
+.contact-page .country{
+  color:var(--navy);
+  font-weight:800;
+  font-size:clamp(22px, 3vw, 32px);
+  margin:2px 0 10px;
+}
+.contact-page .check-list{
+  list-style:none; padding:0; margin:0; display:grid; gap:10px;
+}
+.contact-page .check-list li{
+  position:relative; padding-left:26px; line-height:1.5; color:#3a3f57;
+}
+.contact-page .check-list li::before{
+  content:"✓";
+  position:absolute; left:0; top:0;
+  color:var(--orange);
+  font-weight:900;
+}
+
+/* Mapa */
+.contact-page .map-section{ margin-top:40px; }
+.contact-page .map-card{ background:#fff; border-radius:16px; box-shadow:0 6px 18px rgba(0,0,0,.08); padding:8px; margin-top:12px; }
+.contact-page .map-canvas{ width:100%; height:420px; border-radius:12px; }
+
+/* Responsive */
+@media (max-width: 992px){
+  .contact-page .contact-container{ padding-top:18px; }
+}
+@media (max-width: 768px){
+  .contact-page .contact-list{ grid-template-columns:1fr; }
+  .contact-page .locations-grid{ grid-template-columns:1fr; gap:24px; }
+  .contact-page .map-canvas{ height:320px; }
+}
+
+/* Animaciones (adaptadas al scope de contact-page) */
+.contact-page [data-reveal]{ opacity:0; transform: translateY(14px);
+  transition: transform var(--a-time, 420ms) var(--a-ease, cubic-bezier(.22,.61,.36,1)), opacity var(--a-time, 420ms) var(--a-ease, cubic-bezier(.22,.61,.36,1));
+}
+.contact-page .is-visible{ opacity:1 !important; transform:none !important; }
+
+
+
+/* Tarjeta del hero más corta (se ajusta al contenido) */
+.about-hero .card--overlay,
+.contact-hero .card--overlay{
+  display: inline-block;     /* deja de ocupar todo el ancho */
+  width: auto;               /* ancho según el contenido */
+  max-width: 560px;          /* tope (ajústalo: 520–600px) */
+  min-width: 320px;          /* opcional, para que no quede muy angosta */
+  padding: 16px 20px;        /* un poco más compacta */
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.12);
+}
+
+/* Título ligeramente más contenido (opcional) */
+.about-hero .hero-title,
+.contact-hero .card--overlay h1{
+  font-size: clamp(24px, 3.4vw, 36px);
+  line-height: 1.12;
+}

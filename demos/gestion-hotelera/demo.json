@@ -1,0 +1,22 @@
+{
+  "title": "Gestión hotelera",
+  "description": "Recepción, registro de huéspedes, disponibilidad de habitaciones, administración y reportes con datos ficticios locales.",
+  "technologies": [
+    {
+      "name": "React",
+      "icon": "devicon-react-original"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "devicon-javascript-plain"
+    },
+    {
+      "name": "Material UI",
+      "icon": "devicon-materialui-plain"
+    }
+  ],
+  "source_kind": "frontend-adaptado",
+  "storage_prefixes": [
+    "portfolio-hotel-demo-"
+  ]
+}

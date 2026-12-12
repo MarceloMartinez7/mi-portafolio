@@ -1,0 +1,217 @@
+.cod-footer {
+  width: 100%;
+}
+
+/* TOP */
+.cod-footer-top {
+  background: #1f2a59; /* azul marino */
+  color: #ffffff;
+  padding: 34px 0;
+}
+
+.cod-footer-logo {
+  height: 48px;
+  width: auto;
+  display: block;
+}
+
+.cod-footer-muted {
+  margin: 18px 0 0;
+  opacity: 0.85;
+  font-size: 14px;
+}
+
+.cod-footer-col {
+  position: relative;
+}
+
+.cod-footer-divider {
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  padding-left: 28px;
+}
+
+/* LIST */
+.cod-footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  opacity: 0.92;
+}
+
+.cod-footer-list li {
+  font-size: 15px;
+}
+
+/* CONTACT */
+.cod-footer-contact {
+  display: grid;
+  gap: 12px;
+}
+
+.cod-footer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  opacity: 0.92;
+}
+
+.cod-footer-ico {
+  font-size: 18px;
+  opacity: 0.95;
+}
+
+/* SOCIAL */
+.cod-footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.cod-footer-social a {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.cod-footer-social a:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+/* BOTTOM */
+.cod-footer-bottom {
+  background: #f5a623; /* naranja */
+  color: #ffffff;
+  padding: 14px 0;
+}
+
+.cod-footer-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cod-footer-copy {
+  font-weight: 700;
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+.cod-footer-links {
+  display: flex;
+  gap: 22px;
+  font-weight: 700;
+}
+
+.cod-footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  opacity: 0.95;
+}
+
+.cod-footer-links a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cod-footer-divider {
+    border-left: 0;
+    padding-left: 12px;
+  }
+}
+
+
+
+/* =========================
+   Footer móvil centrado
+   ========================= */
+@media (max-width: 768px) {
+  /* Centrar el contenido de cada columna */
+  .cod-footer-top .cod-footer-col {
+    text-align: center;
+  }
+
+  /* Quitar “divider” y centrar */
+  .cod-footer-divider {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+    margin-top: 18px;
+  }
+
+  /* Logo centrado */
+  .cod-footer-logo {
+    margin: 0 auto;
+  }
+
+  /* Lista centrada */
+  .cod-footer-list {
+    justify-items: center; /* centra cada li en el grid */
+  }
+
+  /* Contacto: icono + texto centrados */
+  .cod-footer-contact {
+    justify-items: center;
+  }
+
+  .cod-footer-item {
+    justify-content: center; /* centra la fila (icono + texto) */
+    text-align: center;
+  }
+
+  /* Social centrado */
+  .cod-footer-social {
+    justify-content: center;
+  }
+
+  /* Bottom: todo al centro y en columna */
+  .cod-footer-bottom-inner {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .cod-footer-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}
+
+
+
+
+.cod-footer-catalog-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cod-footer-catalog-btn:hover {
+  opacity: 0.85;
+}
+
+.cod-footer-catalog-btn:focus {
+  outline: none;
+  box-shadow: none;
+}

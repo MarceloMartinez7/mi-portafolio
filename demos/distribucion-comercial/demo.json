@@ -1,0 +1,20 @@
+{
+  "title": "Distribución comercial",
+  "description": "Catálogo con navegación por categorías y subcategorías, búsqueda por SKU, vista de lista o cuadrícula y fichas técnicas.",
+  "technologies": [
+    {
+      "name": "React",
+      "icon": "devicon-react-original"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "devicon-javascript-plain"
+    },
+    {
+      "name": "CSS",
+      "icon": "devicon-css3-plain"
+    }
+  ],
+  "source_kind": "frontend-adaptado",
+  "entrypoint": "/demos/distribucion-comercial/"
+}

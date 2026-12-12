@@ -1,0 +1,849 @@
+/* ===== Variables ===== */
+:root{
+  --navy:#222a5c; --orange:#ff8f2a; --text:#1d1d1f; --muted:#6b6b6f;
+  --grey-1:#f6f6f7; --grey-2:#e7e7ea; --white:#fff;
+}
+
+/* ===== Card base ===== */
+.product-card{
+  background:var(--white); border:1px solid var(--grey-2); border-radius:12px;
+  overflow:hidden; display:grid; grid-template-rows:auto 1fr;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.product-card:hover{ transform:translateY(-2px); border-color:#d7d7db; box-shadow:0 10px 24px rgba(0,0,0,.08); }
+
+.product-card.list{ grid-template-columns:140px 1fr; align-items:stretch; }
+@media (max-width:600px){ .product-card.list{ grid-template-columns:110px 1fr; }}
+
+/* ===== MEDIA (IMAGEN) — ratio inteligente ===== */
+.product-image-wrap{
+  position:relative; background:var(--grey-1); overflow:hidden;
+  display:grid; place-items:center; width:100%;
+  aspect-ratio:1/1; /* por defecto: cuadrado (ideal 600x600) */
+}
+.product-image-wrap.ratio-landscape{ aspect-ratio:4/3; }
+.product-image-wrap.ratio-portrait { aspect-ratio:3/4; }
+
+/* Móvil: si es apaisada, más panorámica */
+@media (max-width:520px){
+  .product-image-wrap.ratio-landscape{ aspect-ratio:16/10; }
+}
+
+.image-link{ display:block; width:100%; height:100%; }
+
+.product-image{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;      /* vence img{height:auto} */
+  max-width:none !important;
+  object-fit:cover !important;  /* llena el marco siempre */
+  object-position:center !important;
+  transition:transform .25s ease, opacity .2s ease;
+}
+.product-card:hover .product-image{ transform:scale(1.02); }
+
+/* LIST (base): miniatura compacta en pantallas pequeñas */
+.product-card.list .product-image-wrap{ aspect-ratio:auto; height:100%; min-height:140px; }
+.product-card.list .product-image{
+  width:auto !important; height:100% !important; max-width:100% !important;
+  object-fit:contain !important; margin:0 auto;
+}
+
+/* ===== Badges ===== */
+.image-counter{
+  position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1.4;
+  background:rgba(0,0,0,.6); color:#fff; border-radius:999px;
+}
+.out-of-stock-badge{
+  position:absolute; left:8px; top:8px; background:#d82727; color:#fff; font-weight:600;
+  font-size:12px; padding:4px 8px; border-radius:999px;
+}
+.product-image.is-loading{ opacity:0; }
+
+/* ===== Info ===== */
+.product-info{ display:flex; flex-direction:column; gap:6px; padding:10px 12px 12px; min-width:0; }
+.product-card.list .product-info{ padding:12px 14px; }
+
+.product-name{
+  margin:2px 0; font-size:clamp(.95rem, .9rem + .2vw, 1rem);
+  line-height:1.3; font-weight:700; color:var(--text);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.product-name a{ color:inherit; text-decoration:none; }
+.product-name a:hover{ color:var(--navy); text-decoration:underline; text-underline-offset:3px; }
+
+.product-brand{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; color:var(--muted); font-size:.9rem; }
+.brand-chip,.sku-chip{ background:var(--grey-1); border:1px solid var(--grey-2); color:var(--text); padding:2px 6px; border-radius:999px; font-size:11px; }
+
+.stock-status{ font-size:.85rem; font-weight:600; padding:3px 8px; border-radius:999px; border:1px solid transparent; }
+.product-brand .stock-status{ padding:2px 8px; border-radius:999px; border:1px solid transparent; font-size:11px; font-weight:600; line-height:1.6; }
+.stock-status.in-stock{ color:#157f2e; background:#eaf7ec; border-color:#d5f0d9; }
+.stock-status.out-of-stock{ color:#9b1c1c; background:#fde8e8; border-color:#fbd5d5; }
+
+.product-meta{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.rating{ display:flex; align-items:center; gap:6px; }
+.stars{ letter-spacing:1px; color:#f5b300; font-size:.9rem; }
+.rating-count{ color:var(--muted); font-size:.8rem; }
+
+.product-description{
+  color:var(--muted); font-size:.9rem; line-height:1.4;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+
+/* ===== Grid contenedor ===== */
+.products-grid{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+  gap:14px; align-items:start; grid-auto-rows:auto;
+}
+.products-list{ display:grid; gap:12px; }
+
+/* Desktop: columnas acotadas (no cards gigantes) */
+@media (min-width:1024px){
+  .products-grid{
+    grid-template-columns:repeat(auto-fit, minmax(280px, 340px));
+    justify-content:start; gap:16px;
+  }
+  .products-grid > .product-card{
+    max-width:360px; width:100%; justify-self:start;
+  }
+}
+
+/* Variante compacta opcional */
+.products-page.dense-cards .products-grid{ grid-template-columns:repeat(auto-fill, minmax(190px,1fr)); gap:8px; }
+.products-page.dense-cards .product-card.grid .product-image-wrap{ aspect-ratio:16/10; }
+.products-page.dense-cards .product-info{ padding:7px 9px 9px; gap:5px; }
+.products-page.dense-cards .product-name{ font-size:.92rem; }
+
+/* ===== Desktop: VISTA LISTA grande y cuadrada ===== */
+@media (min-width:1024px){
+  .product-card.list{
+    grid-template-columns:260px 1fr !important;
+    align-items:stretch;
+  }
+  .product-card.list .product-image-wrap{
+    aspect-ratio:1/1 !important;
+    min-height:260px !important;
+    height:auto !important;
+    display:grid !important;
+    place-items:center !important;
+    overflow:hidden !important;
+  }
+  .product-card.list .product-image{
+    width:100% !important;
+    height:100% !important;
+    max-width:none !important;
+    object-fit:cover !important;
+    object-position:center !important;
+    margin:0 !important;
+  }
+  /* Ignora ratio-* en LISTA desktop */
+  .product-card.list .product-image-wrap.ratio-landscape,
+  .product-card.list .product-image-wrap.ratio-portrait,
+  .product-card.list .product-image-wrap.ratio-square{
+    aspect-ratio:1/1 !important;
+  }
+}
+
+
+
+/* ===== HOTFIX DESKTOP (GRID) — fuerza miniatura grande y cuadrada ===== */
+@media (min-width: 1024px){
+  /* 1) Cards de la vista GRID: ancho controlado */
+  .products-grid{
+    grid-template-columns: repeat(auto-fit, minmax(320px, 360px)) !important;
+    justify-content: start !important;
+    gap: 20px !important;
+  }
+  .products-grid > .product-card.grid{
+    max-width: 380px !important;
+    width: 100% !important;
+    justify-self: start !important;
+  }
+
+  /* 2) Media en GRID: cuadrado grande y sin aire gris */
+  .products-grid .product-card.grid .product-image-wrap{
+    aspect-ratio: 1 / 1 !important;
+    min-height: 280px !important;   /* súbelo a 300/320 si la quieres más grande */
+    display: grid !important;
+    place-items: center !important;
+    overflow: hidden !important;
+    background: var(--grey-1) !important;
+  }
+  .products-grid .product-card.grid .product-image{
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;   /* llena sin bandas */
+    object-position: center !important;
+    margin: 0 !important;
+  }
+
+  /* 3) Si hay clases ratio-*, ignóralas en GRID desktop */
+  .products-grid .product-card.grid .product-image-wrap.ratio-landscape,
+  .products-grid .product-card.grid .product-image-wrap.ratio-portrait,
+  .products-grid .product-card.grid .product-image-wrap.ratio-square{
+    aspect-ratio: 1 / 1 !important;
+  }
+}
+
+
+
+
+
+
+/* ProductList.css — AISLADO PARA ADMIN */
+
+/* ===== Contenedor raíz de la página admin ===== */
+.product-list-admin {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-list-admin .product-list-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.product-list-admin .product-list-header h2 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.product-list-admin .product-list-header p {
+  color: #7f8c8d;
+  font-size: 16px;
+}
+
+/* ===== Filtros ===== */
+.product-list-admin .filters-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 1px solid #e9ecef;
+}
+
+.product-list-admin .filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-list-admin .filter-group label {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 14px;
+}
+
+.product-list-admin .filter-group input,
+.product-list-admin .filter-group select {
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+.product-list-admin .filter-group input:focus,
+.product-list-admin .filter-group select:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+/* ===== Grid de productos (AISLADO) ===== */
+/* Usa este contenedor en tu JSX/HTML del admin: <div class="admin-products-grid"> */
+.product-list-admin .admin-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* ===== Tarjeta de producto (admin) ===== */
+.product-list-admin .product-card-admin {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  border: 1px solid #e0e0e0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-list-admin .product-card-admin:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+/* ⚠️ ANTES: .product-image { ... } (genérico)
+   AHORA: scoped dentro de la card de admin */
+.product-list-admin .product-card-admin .product-image {
+  width: 100%;
+  height: 200px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.product-list-admin .product-card-admin .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+/* Efecto hover solo en admin */
+.product-list-admin .product-card-admin .product-image:hover img {
+  transform: scale(1.05);
+}
+
+.product-list-admin .product-card-admin .no-image {
+  color: #7f8c8d;
+  font-size: 14px;
+  text-align: center;
+}
+
+.product-list-admin .product-card-admin .product-info h3 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+/* ⚠️ ANTES: .product-description (genérico)
+   AHORA: scoped al admin card */
+.product-list-admin .product-card-admin .product-description {
+  color: #5d6d7e;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-list-admin .product-card-admin .product-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.product-list-admin .product-card-admin .detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid #f1f2f6;
+}
+.product-list-admin .product-card-admin .detail-item:last-child { border-bottom: none; }
+
+.product-list-admin .product-card-admin .label {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 13px;
+}
+.product-list-admin .product-card-admin .value {
+  color: #5d6d7e;
+  font-size: 13px;
+}
+
+.product-list-admin .product-card-admin .category-badge {
+  background: #e8f4fd;
+  color: #3498db;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Acciones (scoped) */
+.product-list-admin .product-card-admin .product-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #f1f2f6;
+}
+.product-list-admin .product-card-admin .btn-edit {
+  background: #f39c12; color: #fff; padding: 10px 15px; border: none; border-radius: 6px;
+  cursor: pointer; font-size: 13px; font-weight: 600; flex: 1; transition: background .3s;
+}
+.product-list-admin .product-card-admin .btn-edit:hover { background: #e67e22; }
+
+.product-list-admin .product-card-admin .btn-delete {
+  background: #e74c3c; color: #fff; padding: 10px 15px; border: none; border-radius: 6px;
+  cursor: pointer; font-size: 13px; font-weight: 600; flex: 1; transition: background .3s;
+}
+.product-list-admin .product-card-admin .btn-delete:hover { background: #c0392b; }
+
+/* Estados vacíos */
+.product-list-admin .no-products {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: #7f8c8d;
+}
+
+.product-list-admin .btn-clear-filters {
+  background: #3498db;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 14px;
+}
+.product-list-admin .btn-clear-filters:hover { background: #2980b9; }
+
+/* Loading */
+.product-list-admin .loading-container { text-align: center; padding: 60px 20px; }
+.product-list-admin .loading-spinner {
+  display: inline-block; width: 40px; height: 40px;
+  border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%;
+  animation: spin 1s linear infinite; margin-bottom: 15px;
+}
+@keyframes spin { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .product-list-admin .admin-products-grid { grid-template-columns: 1fr; }
+  .product-list-admin .filters-container { grid-template-columns: 1fr; }
+  .product-list-admin .product-card-admin .product-actions { flex-direction: column; }
+  .product-list-admin .product-card-admin { padding: 15px; }
+  .product-list-admin .product-card-admin .product-image { height: 150px; }
+}
+
+@media (max-width: 480px) {
+  .product-list-admin { padding: 10px; }
+  .product-list-admin .filters-container { padding: 15px; }
+  .product-list-admin .product-card-admin .detail-item {
+    flex-direction: column; align-items: flex-start; gap: 2px;
+  }
+}
+
+/* ===== Modal edición (si tu modal vive dentro de la página admin) ===== */
+.product-list-admin .modal-overlay {
+  position: fixed; inset: 0; background-color: rgba(0,0,0,.5);
+  display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+.product-list-admin .modal-content {
+  background: #fff; padding: 20px; border-radius: 8px; width: 90%; max-width: 600px;
+  max-height: 90vh; overflow-y: auto; box-shadow: 0 4px 20px rgba(0,0,0,.15);
+}
+.product-list-admin .modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee;
+}
+.product-list-admin .modal-header h2 { margin: 0; color: #333; }
+.product-list-admin .close-btn {
+  background: none; border: none; font-size: 24px; cursor: pointer; color: #999;
+}
+.product-list-admin .close-btn:hover { color: #333; }
+
+.product-list-admin .form-group { margin-bottom: 15px; }
+.product-list-admin .form-group label { display: block; margin-bottom: 5px; font-weight: 500; color: #555; }
+.product-list-admin .form-group input,
+.product-list-admin .form-group textarea,
+.product-list-admin .form-group select {
+  width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; box-sizing: border-box;
+}
+.product-list-admin .form-group textarea { min-height: 80px; resize: vertical; }
+.product-list-admin .form-group input[type="checkbox"] { width: auto; margin-left: 10px; }
+
+.product-list-admin .modal-actions {
+  display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;
+}
+.product-list-admin .btn-cancel {
+  padding: 10px 20px; background-color: #f1f1f1; color: #333; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;
+}
+.product-list-admin .btn-cancel:hover { background-color: #e2e2e2; }
+.product-list-admin .btn-save {
+  padding: 10px 20px; background-color: #4CAF50; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;
+}
+.product-list-admin .btn-save:hover { background-color: #45a049; }
+.product-list-admin .btn-save:disabled { background-color: #a5d6a7; cursor: not-allowed; }
+
+/* Vista previa imágenes nuevas */
+.product-list-admin .image-preview-container,
+.product-list-admin .new-images-preview {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;
+}
+.product-list-admin .image-preview {
+  position: relative; width: 80px; height: 80px; border: 1px solid #ddd; border-radius: 4px; overflow: hidden;
+}
+.product-list-admin .image-preview img { width: 100%; height: 100%; object-fit: cover; }
+.product-list-admin .btn-remove-image {
+  position: absolute; top: 5px; right: 5px; background: rgba(255,0,0,.7); color:#fff; border: none;
+  border-radius: 50%; width: 20px; height: 20px; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; line-height: 1;
+}
+.product-list-admin .image-count { font-size: 12px; color: #666; margin-top: 5px; }
+
+/* Grid alternativo (si prefieres usar esta clase en el admin) */
+.product-list-admin .admin-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 16px 0 48px;
+}
+
+/* ===== HOTFIX: asegurar layout 1 columna en modo GRID ===== */
+.product-card.grid {
+  /* una sola columna, info debajo de la imagen */
+  grid-template-columns: 1fr !important;
+  grid-template-rows: auto 1fr !important;
+  grid-auto-flow: row !important;
+}
+
+/* la imagen siempre ocupa todo el ancho arriba */
+.product-card.grid .product-image-wrap {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+
+/* por si algún estilo la hace “contain” o la comprime */
+.product-card.grid .product-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+
+
+
+
+
+
+/* =========================================================
+   ADMIN ISOLATION PATCH v2 — pega al final del CSS
+   ========================================================= */
+
+/* 0) El HOTFIX global de la vista pública NO debe tocar el admin.
+      Si lo tienes como .product-card.grid..., restríngelo a .products-page */
+.products-page .product-card.grid { grid-template-columns: 1fr !important; grid-template-rows: auto 1fr !important; grid-auto-flow: row !important; }
+.products-page .product-card.grid .product-image-wrap { grid-column: 1 / -1 !important; width: 100% !important; }
+.products-page .product-card.grid .product-image { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
+
+/* 1) ADMIN: anula cualquier pseudo-overlay o mezcla heredada */
+.product-list-admin .product-card-admin::before,
+.product-list-admin .product-card-admin::after,
+.product-list-admin .product-card-admin .product-image::before,
+.product-list-admin .product-card-admin .product-image::after {
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+
+/* 2) ADMIN: contenedor de imagen consistente, sin padding oculto */
+.product-list-admin .product-card-admin .product-image {
+  padding: 0 !important;
+  background: #f8f9fa;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;      /* miniatura uniforme en admin */
+  height: auto;             /* usa aspect-ratio */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fallback si el navegador no soporta aspect-ratio */
+@supports not (aspect-ratio: 4 / 3) {
+  .product-list-admin .product-card-admin .product-image { height: 200px; }
+}
+
+/* 3) ADMIN: imagen limpia (sin filtros ni tintes) y sin “zoom” heredado */
+.product-list-admin .product-card-admin .product-image img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  transform: none !important;
+}
+.product-list-admin .product-card-admin:hover .product-image img {
+  transform: none !important; /* desactiva zoom global en admin */
+}
+
+/* 4) ADMIN: por si tuvieras tarjetas de admin que, por error, usan .product-card */
+.product-list-admin .product-card:hover .product-image,
+.product-list-admin .product-card.grid .product-image,
+.product-list-admin .product-card.list .product-image {
+  transform: none !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+.product-list-admin .product-card.grid,
+.product-list-admin .product-card.list {
+  grid-template-columns: 1fr !important;
+  grid-template-rows: auto 1fr !important;
+  grid-auto-flow: row !important;
+}
+
+/* 5) ADMIN: garantiza clics en Editar/Borrar si algún overlay tapaba */
+.product-list-admin .product-card-admin .product-info,
+.product-list-admin .product-card-admin .product-actions {
+  position: relative;
+  z-index: 1;
+}
+
+/* 6) ADMIN: usa la grilla de admin (no .products-grid) */
+.product-list-admin .admin-products-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+  gap: 20px !important;
+  margin-top: 20px !important;
+}
+
+
+
+
+
+
+/* =========================================================
+   ADMIN — fuerzo layout y visibilidad de acciones
+   ========================================================= */
+
+/* La card del admin SIEMPRE tiene 3 filas: imagen / info / acciones */
+.product-list-admin .product-card-admin{
+  display: grid !important;
+  grid-template-rows: auto 1fr auto !important;
+  gap: 12px !important;
+  position: relative !important;
+  overflow: hidden; /* OK, pero no recorta acciones porque son la 3ra fila */
+}
+
+/* Neutraliza overlays/filtros de la vista pública que puedan tapar todo */
+.product-list-admin .product-card-admin::before,
+.product-list-admin .product-card-admin::after,
+.product-list-admin .product-card-admin .product-image::before,
+.product-list-admin .product-card-admin .product-image::after{
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+
+/* Imagen consistente en admin (sin tintes ni zoom heredado) */
+.product-list-admin .product-card-admin .product-image{
+  padding: 0 !important;
+  background: #f8f9fa !important;
+  border-radius: 8px !important;
+  aspect-ratio: 4/3 !important;
+  height: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+@supports not (aspect-ratio: 4/3){
+  .product-list-admin .product-card-admin .product-image{ height: 200px !important; }
+}
+.product-list-admin .product-card-admin .product-image img{
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  transform: none !important;
+}
+
+/* === AQUÍ LO CRÍTICO ===
+   Aseguro que el contenedor de acciones se muestre sí o sí */
+.product-list-admin .product-card-admin .product-actions{
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 0 !important;
+  padding-top: 12px !important;
+  border-top: 1px solid #f1f2f6 !important;
+  position: relative !important;
+  z-index: 2 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+}
+
+/* Botones visibles y clicables aunque haya reglas globales conflictivas */
+.product-list-admin .product-card-admin .btn-edit,
+.product-list-admin .product-card-admin .btn-delete{
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Si por error alguna card del admin usara clases públicas, neutraliza igual */
+.product-list-admin .product-card.grid,
+.product-list-admin .product-card.list{
+  grid-template-columns: 1fr !important;
+  grid-template-rows: auto 1fr auto !important;
+  grid-auto-flow: row !important;
+}
+.product-list-admin .product-card .product-actions{
+  display: flex !important;
+}
+
+/* Limita el HOTFIX público SOLO a la página pública */
+.products-page .product-card.grid{
+  grid-template-columns: 1fr !important;
+  grid-template-rows: auto 1fr !important;
+  grid-auto-flow: row !important;
+}
+.products-page .product-card.grid .product-image-wrap{
+  grid-column: 1 / -1 !important; width: 100% !important;
+}
+.products-page .product-card.grid .product-image{
+  width: 100% !important; height: 100% !important; object-fit: cover !important;
+}
+
+
+.product-list-admin .product-card-admin .admin-actions{
+  display:flex !important; align-items:center; gap:10px;
+  margin-top:0; padding-top:12px; border-top:1px solid #f1f2f6;
+  position:relative; z-index:2;
+}
+
+
+/* DEBUG: pinta el área de acciones para confirmar que está */
+.product-list-admin .product-card-admin .product-actions{ background: rgba(255,200,0,.08) !important; }
+
+/* =========================================================
+   PUBLIC CATALOG - true list/grid split
+   These rules live last because older public/admin hotfixes above are broad.
+   ========================================================= */
+
+.products-page .products-grid > .product-card {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  grid-template-rows: auto 1fr !important;
+  width: 100% !important;
+}
+
+.products-page .products-grid > .product-card .product-image-wrap {
+  grid-column: 1 / -1 !important;
+}
+
+.products-page .products-list {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 14px !important;
+  width: 100% !important;
+}
+
+.products-page .products-list > .product-card {
+  display: grid !important;
+  grid-template-columns: 220px minmax(0, 1fr) !important;
+  grid-template-rows: 1fr !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 190px !important;
+  border-radius: 12px !important;
+}
+
+.products-page .products-list > .product-card .product-image-wrap {
+  grid-column: auto !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 190px !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+}
+
+.products-page .products-list > .product-card .product-image {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  padding: 14px !important;
+  margin: 0 !important;
+}
+
+.products-page .products-list > .product-card .product-info {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 22px 24px !important;
+}
+
+.products-page .products-list > .product-card .product-name {
+  font-size: clamp(1.05rem, 1rem + .35vw, 1.35rem) !important;
+  -webkit-line-clamp: 2 !important;
+}
+
+.products-page .products-list > .product-card .product-description {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+}
+
+@media (max-width: 768px) {
+  .products-page .products-list {
+    gap: 10px !important;
+  }
+
+  .products-page .products-list > .product-card {
+    grid-template-columns: 104px minmax(0, 1fr) !important;
+    min-height: 112px !important;
+    border-radius: 10px !important;
+  }
+
+  .products-page .products-list > .product-card .product-image-wrap {
+    min-height: 112px !important;
+  }
+
+  .products-page .products-list > .product-card .product-image {
+    padding: 8px !important;
+  }
+
+  .products-page .products-list > .product-card .product-info {
+    padding: 10px 12px !important;
+    gap: 6px !important;
+  }
+
+  .products-page .products-list > .product-card .product-name {
+    font-size: .92rem !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+  }
+
+  .products-page .products-list > .product-card .product-description {
+    display: none !important;
+  }
+
+  .products-page .products-list > .product-card .product-brand {
+    gap: 4px !important;
+  }
+
+  .products-page .products-list > .product-card .brand-chip,
+  .products-page .products-list > .product-card .sku-chip,
+  .products-page .products-list > .product-card .stock-status {
+    font-size: .68rem !important;
+    line-height: 1.2 !important;
+    padding: 2px 6px !important;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Catálogo industrial",
+  "description": "Equipos, insumos y soluciones para el sector productivo. Búsqueda, filtros, detalles y ofertas con datos locales.",
+  "technologies": [
+    {
+      "name": "React",
+      "icon": "devicon-react-original"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "devicon-javascript-plain"
+    },
+    {
+      "name": "CSS",
+      "icon": "devicon-css3-plain"
+    }
+  ],
+  "source_kind": "frontend-adaptado",
+  "entrypoint": "/demos/catalogo-industrial/"
+}

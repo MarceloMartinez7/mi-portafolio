@@ -1,0 +1,46 @@
+:root {
+  --finance-primary: #dd7900;
+  --finance-primary-dark: #b96200;
+  --finance-bg: #f5f6f8;
+  --finance-text: #17202c;
+  --finance-muted: #6b7280;
+  --finance-border: #e5e7eb;
+  --finance-card: #ffffff;
+  --finance-income: #198754;
+  --finance-expense: #dc3545;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--finance-bg);
+  color: var(--finance-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(221, 121, 0, 0.28);
+  outline-offset: 3px;
+}
+ .portfolio-demo-bar { position: relative; z-index: 2000; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 22px; background:#15233b; color:#fff; font-size:13px; }
+ .portfolio-demo-bar a {color:#fff;text-decoration:none;font-weight:700;}
+ .portfolio-demo-bar button { border:1px solid #65748a;background:transparent;color:#fff;padding:7px 12px;border-radius:8px;font:inherit;cursor:pointer; }

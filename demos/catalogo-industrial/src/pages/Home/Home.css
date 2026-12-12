@@ -1,0 +1,258 @@
+:root {
+  --demoCatalog-navy: #1f2d5a;
+  --demoCatalog-navy-dark: #111a3b;
+  --demoCatalog-navy-soft: #eef2ff;
+
+  --demoCatalog-orange: #f7941d;
+  --demoCatalog-orange-dark: #d87d08;
+  --demoCatalog-orange-soft: rgba(247, 148, 29, 0.14);
+
+  --demoCatalog-bg: #f6f8fc;
+  --demoCatalog-surface: #ffffff;
+  --demoCatalog-border: #dce3f0;
+  --demoCatalog-muted: #68748a;
+  --demoCatalog-text: #101827;
+
+  --demoCatalog-radius-lg: 28px;
+  --demoCatalog-radius-md: 20px;
+  --demoCatalog-shadow-sm: 0 12px 30px rgba(17, 24, 39, 0.07);
+  --demoCatalog-shadow-md: 0 24px 70px rgba(31, 45, 90, 0.14);
+}
+
+.cod-home {
+  position: relative;
+  overflow: hidden;
+  color: var(--demoCatalog-text);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(247, 148, 29, 0.12), transparent 24rem),
+    radial-gradient(circle at 88% 4%, rgba(31, 45, 90, 0.08), transparent 26rem),
+    linear-gradient(180deg, #ffffff 0%, var(--demoCatalog-bg) 58%, #ffffff 100%);
+}
+
+.cod-home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(31, 45, 90, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 45, 90, 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 44%);
+}
+
+.cod-home > section {
+  position: relative;
+  z-index: 1;
+}
+
+/* BANNERS */
+
+.cod-home__banner-section {
+  padding: 0;
+}
+
+.cod-home__banner-section--top {
+  padding-top: clamp(1rem, 3vw, 2rem);
+}
+
+.cod-home__banner-section--bottom {
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.cod-home__banner-section .container {
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.cod-home__banner-section:not(:has(.banner-slot, img, picture, video, iframe, a)) {
+  display: none;
+}
+
+.cod-home__banner-section:has(.banner-slot, img, picture, video, iframe, a) {
+  padding-block: clamp(0.85rem, 2vw, 1.35rem);
+}
+
+/* CATEGORÍAS */
+
+.cod-home__categories-section {
+  padding: clamp(1.2rem, 3vw, 2.3rem) 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.68));
+}
+
+.cod-home__categories-section [class*="categor"] {
+  color: var(--demoCatalog-navy);
+}
+
+.cod-home__categories-section a,
+.cod-home__categories-section button {
+  text-decoration: none;
+}
+
+.cod-home__categories-section img {
+  filter: saturate(1.05) contrast(1.04);
+}
+
+/* PRODUCTOS DESTACADOS */
+
+.cod-home__featured-section {
+  padding: clamp(1.8rem, 4vw, 3.2rem) 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(246, 248, 252, 0.9)),
+    radial-gradient(circle at 82% 10%, rgba(247, 148, 29, 0.1), transparent 22rem);
+}
+
+.cod-home__featured-section:has(.home-featured-products__grid) {
+  border-top: 1px solid rgba(31, 45, 90, 0.08);
+  border-bottom: 1px solid rgba(31, 45, 90, 0.08);
+}
+
+.cod-home__featured-section:not(:has(.home-featured-products__grid, .home-featured-products__loading, .home-featured-products__alert)) {
+  display: none;
+}
+
+/* MARCAS */
+
+.cod-home__brands-section {
+  padding: clamp(1.2rem, 3vw, 2.2rem) 0;
+}
+
+.cod-home__brands-section [class*="brand"] {
+  scrollbar-color: rgba(31, 45, 90, 0.22) transparent;
+}
+
+/* PRODUCTOS POR MARCA */
+
+.cod-home__products-section {
+  padding: clamp(1.8rem, 4vw, 3.2rem) 0;
+  background:
+    linear-gradient(180deg, rgba(247, 248, 251, 0.2), rgba(255, 255, 255, 0.9)),
+    radial-gradient(circle at 20% 0%, rgba(247, 148, 29, 0.1), transparent 24rem);
+}
+
+.cod-home__products-section > .container {
+  position: relative;
+}
+
+.cod-home__products-section > .container::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 1rem;
+  background: linear-gradient(
+    90deg,
+    rgba(247, 148, 29, 0.55),
+    rgba(31, 45, 90, 0.16),
+    transparent
+  );
+}
+
+/* ENCABEZADOS */
+
+.cod-home__section-head {
+  margin-bottom: 1.1rem;
+}
+
+.cod-home__kicker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-bottom: 0.7rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  color: var(--demoCatalog-orange-dark);
+  background: var(--demoCatalog-orange-soft);
+  border: 1px solid rgba(247, 148, 29, 0.2);
+  font-size: 0.76rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cod-home__section-head h2 {
+  margin: 0;
+  color: var(--demoCatalog-navy);
+  font-size: clamp(1.45rem, 2.4vw, 2.15rem);
+  font-weight: 1000;
+  letter-spacing: -0.045em;
+}
+
+/* PROMOCIONES */
+
+.cod-home__promotions-section {
+  padding: clamp(1.4rem, 3vw, 2.5rem) 0 clamp(2rem, 4vw, 3.5rem);
+}
+
+/* LIMPIEZA VISUAL DE COMPONENTES INTERNOS */
+
+.cod-home__categories-section > section,
+.cod-home__brands-section > section,
+.cod-home__products-section > section,
+.cod-home__promotions-section > section {
+  margin-top: 0;
+}
+
+/* BOTONES */
+
+.cod-home__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.72rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.cod-home__btn:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.cod-home__btn--outline {
+  color: var(--demoCatalog-navy);
+  background: #ffffff;
+  border: 1px solid rgba(31, 45, 90, 0.2);
+  box-shadow: 0 10px 24px rgba(31, 45, 90, 0.08);
+}
+
+.cod-home__btn--outline:hover {
+  color: var(--demoCatalog-navy-dark);
+  border-color: rgba(247, 148, 29, 0.65);
+  background: #fff8ec;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+  .cod-home__banner-section .container {
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cod-home__banner-section--top {
+    padding-top: 0.8rem;
+  }
+
+  .cod-home__categories-section,
+  .cod-home__featured-section,
+  .cod-home__brands-section,
+  .cod-home__products-section {
+    padding-block: 1.25rem;
+  }
+
+  .cod-home__section-head h2 {
+    font-size: 1.35rem;
+  }
+}
