@@ -57,7 +57,8 @@ def index() -> rx.Component:
             width="100%"
         ),
         min_height="100vh",
-        align_items="start"
+        align_items="start",
+        justify="center"
     )
 
 
