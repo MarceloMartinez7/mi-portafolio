@@ -1,0 +1,8 @@
+# Configuración de despliegue en Netlify para el portafolio (Reflex).
+# Ejecuta build.sh, que exporta el frontend estático de Reflex a "public/".
+[build]
+  command = "bash build.sh"
+  publish = "public"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
