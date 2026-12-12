@@ -1,0 +1,9 @@
+# Configuracion de despliegue del portafolio de Marcelo Enrique Martinez Rocha.
+[build]
+  base = "."
+  command = "bash build.sh"
+  publish = "public"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+  NODE_VERSION = "22"

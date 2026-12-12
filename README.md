@@ -91,7 +91,25 @@ Para crear un archivo estático del frontend:
 .\.venv\Scripts\reflex.exe export --frontend-only
 ```
 
-La exportación genera `frontend.zip`. Antes de compartirla, comprueba el sitio, los enlaces y los datos públicos. Exportar no publica el portafolio: todavía no se ha elegido ni configurado un alojamiento para esta versión.
+La exportación genera `frontend.zip`. Antes de compartirla, comprueba el sitio, los enlaces y los datos públicos. Exportar por sí solo no publica el portafolio.
+
+## Desplegar en Netlify
+
+Conecta el repositorio de GitHub desde **Import an existing project** y selecciona la rama `main`. [netlify.toml](netlify.toml) define la configuración de compilación y publicación:
+
+| Campo | Valor |
+| --- | --- |
+| Base directory | Raíz del repositorio (`.`) |
+| Build command | `bash build.sh` |
+| Publish directory | `public` |
+| Python | `3.12` |
+| Node.js | Última versión de la rama `22` |
+
+El proceso instala las dependencias, exporta el frontend y prepara `public/index.html`. Si falla alguna fase o falta esa página, la compilación se detiene. Netlify debe publicar la carpeta `public`, que contiene la web compilada.
+
+Si ya habías conectado el repositorio con otra configuración, inicia un nuevo despliegue desde **Deploys → Trigger deploy → Deploy project**. Comprueba en el registro que el comando sea `bash build.sh` y el directorio de publicación termine en `/public`.
+
+Para una carga manual, extrae `frontend.zip` y sube la carpeta que contiene `index.html`, los estilos y los archivos JavaScript. La carpeta fuente con los archivos Python requiere compilación antes de publicarse.
 
 ## Cambios de esta adaptación
 

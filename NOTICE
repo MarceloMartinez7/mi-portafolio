@@ -22,6 +22,7 @@ Archivos modificados respecto de la plantilla original:
 - README.md
 - assets/data/data.json
 - assets/data/data_template.json
+- build.sh
 - portafolio/components/card_detail.py
 - portafolio/components/heading.py
 - portafolio/components/icon_button.py
@@ -41,6 +42,7 @@ Archivos añadidos para esta adaptación:
 - assets/favicon.svg
 - docs/plantilla-original/README.md
 - iniciar.ps1
+- netlify.toml
 - requirements-lock.txt
 - reflex.lock/package.json
 - reflex.lock/bun.lock
