@@ -1,0 +1,7 @@
+# Construye el portafolio de Reflex como sitio estático y publica el resultado.
+[build]
+  command = "pip install -r requirements.txt -r requirements-lock.txt && reflex init --no-agents && reflex export --frontend-only --no-zip"
+  publish = ".web/build/client"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
