@@ -3,14 +3,15 @@
 import reflex as rx
 
 
-def icon_button(icon: str, url: str, text="", solid=False) -> rx.Component:
+def icon_button(icon: str, url: str, text="", solid=False, download="", language="") -> rx.Component:
     labels = {
         "mail": "Enviar correo",
-        "file-text": "Ver currículum",
+        "file-text": "Descargar CV",
         "github": "Ver GitHub",
         "linkedin": "Ver LinkedIn",
         "link": "Visitar proyecto",
         "shield-check": "Ver certificado",
+        "message-circle": "Contactar por WhatsApp",
     }
     brand_icons = {
         "github": "devicon-github-original",
@@ -25,12 +26,17 @@ def icon_button(icon: str, url: str, text="", solid=False) -> rx.Component:
         if icon in brand_icons
         else rx.icon(icon, size=18, aria_hidden=True)
     )
-    # Las demos son sitios estáticos independientes del router de Reflex.
+    # Las demos y las descargas deben evitar la navegación interna del router.
     is_demo = url.startswith("/demos/")
-    link = rx.el.a if is_demo else rx.link
-    options = {"reload_document": True, "discover": "none"} if is_demo else {
-        "is_external": url.startswith(("https://", "http://"))
-    }
+    link = rx.el.a if is_demo or download else rx.link
+    if download:
+        options = {"download": download, "reload_document": True, "discover": "none"}
+    elif is_demo:
+        options = {"reload_document": True, "discover": "none"}
+    else:
+        options = {"is_external": url.startswith(("https://", "http://"))}
+    if language:
+        options["lang"] = language
     return link(
         icon_component,
         *([rx.text(text, overflow_wrap="anywhere")] if text else []),

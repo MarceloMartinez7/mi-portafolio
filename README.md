@@ -39,20 +39,28 @@ Edita [assets/data/data.json](assets/data/data.json) y guárdalo con codificaci�
 | `name`, `skill`, `location` | Nombre público, especialidad y ubicación. |
 | `title`, `description`, `image` | Título y descripción de la página e imagen de vista previa. |
 | `avatar`, `about` | Foto de perfil y presentación. |
-| `media` | Correo público, CV, GitHub y LinkedIn. |
+| `media` | Correo público, CV en español (`cv_es`) e inglés (`cv_en`), GitHub, LinkedIn y WhatsApp. |
+| `work_mode`, `languages` | Modalidad de trabajo e idiomas con su nivel. Son opcionales. |
+| `services` | Servicios ofrecidos; cada entrada usa `icon`, `title` y `description`. |
+| `case_study` | Caso de proyecto: necesidad, solución, decisiones técnicas y resultado. Es opcional. |
+| `work_process` | Etapas de “Cómo trabajo”; cada entrada usa `title` y `description`. |
 | `technologies` | Tecnologías que quieres destacar. |
 | `experience`, `projects`, `training` | Experiencia, proyectos y formación. |
 | `extras` | Contenido adicional. |
 
 Deja un contacto sin completar con `""` y una sección sin elementos con `[]`; la interfaz oculta los contactos y las secciones vacías. Proyectos muestra un aviso de “Próximamente” hasta añadir la primera entrada. Así puedes incorporar los datos reales sin mostrar información de ejemplo.
 
+`media.whatsapp` utiliza un enlace `https://wa.me/` seguido del número con código de país, sin espacios ni signo `+`. El encabezado y el bloque final de contacto muestran los canales disponibles. La modalidad de trabajo permanece oculta hasta completar `work_mode`.
+
 ### Añadir experiencia y proyectos
 
 [assets/data/data_template.json](assets/data/data_template.json) contiene ejemplos de la estructura de cada sección. Copia únicamente el objeto que necesites a la lista correspondiente de `data.json` y sustituye sus datos por información real.
 
-En `experience`, `projects` y `training`, los campos `icon`, `title`, `subtitle` y `description` describen cada entrada. Los campos `date`, `certificate`, `technologies`, `image`, `url` y `github` son opcionales. Cada tecnología utiliza `icon` y `name`.
+En `experience`, `projects` y `training`, los campos `icon`, `title`, `subtitle` y `description` describen cada entrada. Los campos `date`, `certificate`, `technologies`, `image`, `url`, `github` y `client` son opcionales. Cada tecnología utiliza `icon` y `name`. `client` identifica a la empresa para la que se desarrolló un proyecto. Los trabajos del perfil actual se presentan sin fechas.
 
 Para los proyectos, `url` es el enlace a la demostración y `github` es el enlace al repositorio. Pueden dejarse vacíos hasta tener las demostraciones y los repositorios listos.
+
+La sincronización del catálogo conserva los clientes de las fichas y la presentación personalizada del perfil.
 
 ### Demostraciones incluidas
 
@@ -75,6 +83,21 @@ Los iconos generales usan nombres de [Lucide](https://lucide.dev/icons/) y las t
 Cuando tengas los archivos definitivos, colócalos en `assets/` y usa rutas desde la raíz del sitio. Por ejemplo, `assets/mi-foto.jpg` se referencia como `/mi-foto.jpg`, y `assets/data/mi-cv.pdf` como `/data/mi-cv.pdf`.
 
 Deja los campos correspondientes vacíos mientras no tengas tu foto, capturas o CV definitivos. Los archivos dentro de `assets/` se incluyen en el sitio exportado; incorpora solamente los que quieras hacer públicos. El CV y las imágenes de ejemplo originales se conservan en [docs/plantilla-original](docs/plantilla-original), fuera de los archivos que se exportan al sitio.
+
+### Incorporar o reemplazar tu CV en español e inglés
+
+Desde la carpeta del proyecto, selecciona el PDF del idioma que quieras incorporar o reemplazar:
+
+```powershell
+.\actualizar-cv.ps1
+.\actualizar-cv.ps1 -Idioma en
+```
+
+El primer comando prepara la versión en español y el segundo la versión en inglés. Cada selector copia el PDF original sin modificar su contenido a `assets/data/cv-marcelo-martinez-es.pdf` o `assets/data/cv-marcelo-martinez-en.pdf`, y configura `media.cv_es` o `media.cv_en` en `data.json`. Los botones **CV en español** y **CV in English** aparecen al compilar el portafolio. Para reemplazar una versión, repite su comando; la otra versión se conserva. También puedes adjuntar los PDF en el chat para incorporarlos al proyecto.
+
+Para que los CV estén disponibles en la web publicada, sube los PDF y `assets/data/data.json` al repositorio conectado y despliega los cambios en Netlify. Si publicas manualmente, vuelve a exportar y carga la nueva versión completa del sitio. El selector prepara el contenido local; la publicación se realiza mediante el mismo despliegue del portafolio.
+
+Puedes pasar una ruta directamente con `.\actualizar-cv.ps1 -Archivo "C:\ruta\mi-cv.pdf" -Idioma es`. Si incorporas los archivos desde GitHub, utiliza los mismos nombres anteriores y establece `media.cv_es` y `media.cv_en` como `/data/cv-marcelo-martinez-es.pdf` y `/data/cv-marcelo-martinez-en.pdf`. Para actualizarlos después, reemplaza el archivo del idioma correspondiente y vuelve a desplegar. El campo anterior `media.cv` se conserva como alternativa para perfiles con un solo documento.
 
 ## Personalizar la apariencia
 
@@ -142,6 +165,7 @@ Para una carga manual, extrae `frontend.zip` y sube la carpeta que contiene `ind
 - Actualización de Reflex a 0.11.0 y configuración del portafolio como sitio estático.
 - Preparación del entorno para Windows, iniciador en PowerShell y versiones de dependencias fijadas.
 - Incorporación del perfil y las tecnologías de Marcelo, con contactos y secciones pendientes ocultos.
+- Perfil full stack para empleo y clientes, servicios, formación, idiomas y contacto por WhatsApp.
 - Ajustes de presentación en pantallas pequeñas, enlaces, pie de página y carga de datos con UTF-8.
 
 Los archivos modificados y añadidos se documentan en [NOTICE](NOTICE).

@@ -33,6 +33,7 @@ Archivos modificados respecto de la plantilla original:
 - portafolio/styles/styles.py
 - portafolio/views/footer.py
 - portafolio/views/header.py
+- portafolio/views/info.py
 - portafolio/views/tech_stack.py
 - requirements.txt
 - rxconfig.py
@@ -46,6 +47,11 @@ Archivos añadidos para esta adaptación:
 - requirements-lock.txt
 - reflex.lock/package.json
 - reflex.lock/bun.lock
+- portafolio/views/services.py
+- portafolio/views/case_study.py
+- portafolio/views/work_process.py
+- actualizar-cv.ps1
+- scripts/update_cv.py
 
 Los archivos Python modificados incluyen también un aviso de adaptación.
 
@@ -62,6 +68,16 @@ Ampliación de demostraciones de proyectos en 2026:
 Los cambios de JSON y de los demás archivos de configuración se identifican
 en este registro central, sin introducir comentarios en formatos que no
 los admiten.
+
+Ampliación del perfil profesional en 2026:
+- Perfil full stack orientado a empleo y servicios para clientes.
+- Contactos públicos, WhatsApp, idiomas y formación universitaria.
+- Tarjetas de servicios y bloque final de contacto adaptable.
+- Campos opcionales para servicios, idiomas y modalidad de trabajo.
+- Clientes identificados en las fichas y conservados al sincronizar el catálogo.
+- Incorporación local de un CV en PDF mediante selector de archivo y enlace de descarga.
+- Versiones del CV en español e inglés, con descargas y reemplazo independientes por idioma.
+- Caso de registro emocional y descripción de las etapas de trabajo.
 
 Recursos originales trasladados sin modificar a docs/plantilla-original/:
 - assets/avatar.jpg

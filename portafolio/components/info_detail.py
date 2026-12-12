@@ -13,6 +13,9 @@ def info_detail(info: Info) -> rx.Component:
             icon_badge(info.icon),
             rx.vstack(
                 rx.text.strong(info.title),
+                *([
+                    rx.text(f"Cliente: {info.client}", size="2", weight="medium")
+                ] if info.client else []),
                 rx.text(info.subtitle),
                 rx.text(
                     info.description,

@@ -1,3 +1,5 @@
+# Modificado en 2026 para el portafolio de Marcelo Enrique Martinez Rocha.
+
 import reflex as rx
 
 from portafolio.components.heading import heading
@@ -6,9 +8,10 @@ from portafolio.data import Info
 from portafolio.styles.styles import Size
 
 
-def info(title: str, info: list[Info]) -> rx.Component:
+def info(title: str, info: list[Info], description: str = "") -> rx.Component:
     return rx.vstack(
         heading(title),
+        *([rx.text(description, color_scheme="gray")] if description else []),
         rx.vstack(
             *[
                 info_detail(item)

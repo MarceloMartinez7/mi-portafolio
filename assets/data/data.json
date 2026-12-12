@@ -1,18 +1,47 @@
 {
-    "title": "Marcelo Enrique Martinez Rocha | Portafolio",
-    "description": "Portafolio de Marcelo Enrique Martinez Rocha, ingeniero en Sistemas de Información.",
+    "title": "Marcelo Enrique Martinez Rocha | Desarrollador Full Stack",
+    "description": "Marcelo Enrique Martinez Rocha, desarrollador full stack e ingeniero en Sistemas de Información en Managua, Nicaragua. Páginas web, catálogos digitales, sistemas de gestión y mantenimiento web.",
     "image": "",
     "avatar": "",
     "name": "Marcelo Enrique Martinez Rocha",
-    "skill": "Ingeniero en Sistemas de Información",
-    "location": "",
+    "skill": "Desarrollador Full Stack · Ingeniero en Sistemas de Información",
+    "location": "Managua, Nicaragua",
     "media": {
-        "email": "",
+        "email": "mr5405750@gmail.com",
         "cv": "",
-        "github": "",
-        "linkedin": ""
+        "github": "https://github.com/MarceloMartinez7",
+        "linkedin": "https://www.linkedin.com/in/marcelo-martinez-03646b241/",
+        "whatsapp": "https://wa.me/50584297116",
+        "cv_es": "/data/cv-marcelo-martinez-es.pdf",
+        "cv_en": "/data/cv-marcelo-martinez-en.pdf"
     },
-    "about": "Soy Marcelo Enrique Martinez Rocha, ingeniero en Sistemas de Información. Aquí puedes explorar mis proyectos mediante demostraciones con datos de ejemplo.",
+    "about": "Soy ingeniero en Sistemas de Información y desarrollador full stack. Desarrollo páginas web, catálogos digitales y sistemas de gestión, y ofrezco mantenimiento de aplicaciones web. Busco oportunidades laborales como desarrollador full stack y colaboraciones con negocios que necesitan crear o mejorar sus soluciones digitales.",
+    "work_mode": "Remoto y presencial",
+    "languages": [
+        "Inglés intermedio"
+    ],
+    "services": [
+        {
+            "icon": "globe",
+            "title": "Páginas web",
+            "description": "Desarrollo de sitios web para presentar tu negocio, sus productos y servicios."
+        },
+        {
+            "icon": "layout-grid",
+            "title": "Catálogos digitales",
+            "description": "Catálogos web para organizar productos y facilitar su consulta."
+        },
+        {
+            "icon": "panels-top-left",
+            "title": "Sistemas de gestión",
+            "description": "Aplicaciones web adaptadas a los procesos y necesidades de tu negocio."
+        },
+        {
+            "icon": "wrench",
+            "title": "Mantenimiento web",
+            "description": "Actualización, corrección de errores y mejoras de sitios y aplicaciones web."
+        }
+    ],
     "technologies": [
         {
             "icon": "devicon-javascript-plain",
@@ -63,12 +92,20 @@
             "name": "GitHub"
         }
     ],
-    "experience": [],
+    "experience": [
+        {
+            "icon": "briefcase-business",
+            "title": "Desarrollo de catálogos web",
+            "subtitle": "Proyectos para clientes",
+            "description": "Desarrollo individual de catálogos web para negocios comerciales e industriales, con búsqueda, filtros y fichas de productos."
+        }
+    ],
     "projects": [
         {
             "icon": "layout-grid",
             "title": "Catálogo comercial",
             "subtitle": "Demo interactiva",
+            "client": "Almacén Torres",
             "description": "Ferretería, herramientas y suministros para proyectos cotidianos. Búsqueda, filtros, detalles y ofertas con datos locales.",
             "technologies": [
                 {
@@ -92,6 +129,7 @@
             "icon": "layout-grid",
             "title": "Catálogo industrial",
             "subtitle": "Demo interactiva",
+            "client": "CODINSA Nicaragua",
             "description": "Equipos, insumos y soluciones para el sector productivo. Búsqueda, filtros, detalles y ofertas con datos locales.",
             "technologies": [
                 {
@@ -115,6 +153,7 @@
             "icon": "layout-grid",
             "title": "Distribución comercial",
             "subtitle": "Demo interactiva",
+            "client": "CODINSA Costa Rica",
             "description": "Catálogo con navegación por categorías y subcategorías, búsqueda por SKU, vista de lista o cuadrícula y fichas técnicas.",
             "technologies": [
                 {
@@ -204,6 +243,77 @@
             "github": ""
         }
     ],
-    "training": [],
+    "training": [
+        {
+            "icon": "graduation-cap",
+            "title": "Ingeniería en Sistemas de Información",
+            "subtitle": "UNAN-Managua · CUR Chontales",
+            "description": "Graduado de la Universidad Nacional Autónoma de Nicaragua, Managua.",
+            "date": "2026"
+        }
+    ],
+    "case_study": {
+        "title": "Registro emocional de pacientes",
+        "summary": "Un espacio de consulta para reunir el seguimiento emocional de cada paciente y facilitar el acceso a su historial.",
+        "role": "Desarrollo individual del proyecto",
+        "problem": "El cliente necesitaba tener los registros emocionales de sus pacientes en un solo lugar y acceder a ellos con rapidez, sin buscar la información en las conversaciones de WhatsApp de cada paciente.",
+        "solution": "Desarrollé una aplicación con tres roles: paciente, paciente infantil y psicólogo. Cada uno tiene un espacio adaptado a su uso; el psicólogo puede consultar a sus pacientes y sus registros emocionales. Los formularios estructurados, los filtros y el calendario permiten organizar la información y revisar el seguimiento desde una misma interfaz.",
+        "outcome": "La solución permite consultar los registros por paciente y fecha, con el contexto de cada entrada disponible en el mismo espacio. Así, el profesional cuenta con una forma organizada de revisar el historial sin depender de búsquedas en conversaciones.",
+        "decisions": [
+            {
+                "title": "Espacios según el rol",
+                "description": "Diferenciar las experiencias de paciente, paciente infantil y psicólogo permite adaptar la navegación y las funciones a cada tipo de usuario."
+            },
+            {
+                "title": "Registros con una estructura común",
+                "description": "Organizar cada entrada con emociones, intensidad, contexto y reacción facilita revisar la información de forma consistente."
+            },
+            {
+                "title": "Consulta centrada en cada paciente",
+                "description": "El espacio profesional reúne la lista de pacientes y permite consultar los registros asociados a cada uno."
+            },
+            {
+                "title": "Navegación por fecha",
+                "description": "Los filtros y el calendario ayudan a localizar entradas y revisar el seguimiento a lo largo del tiempo."
+            }
+        ],
+        "technologies": [
+            {
+                "icon": "devicon-react-original",
+                "name": "React"
+            },
+            {
+                "icon": "devicon-javascript-plain",
+                "name": "JavaScript"
+            },
+            {
+                "icon": "devicon-bootstrap-plain",
+                "name": "Bootstrap"
+            }
+        ],
+        "demo_url": "/demos/bienestar/"
+    },
+    "work_process": [
+        {
+            "title": "Entender la necesidad",
+            "description": "Reviso contigo el problema, quién usará la solución y cómo se trabaja actualmente. Identificamos las prioridades y qué necesita resolver la primera versión."
+        },
+        {
+            "title": "Acordar el alcance y el plan",
+            "description": "Definimos funcionalidades, entregables, etapas y una estimación de trabajo. Dejamos claros los límites del proyecto y cómo se revisarán los cambios antes de comenzar."
+        },
+        {
+            "title": "Desarrollar y revisar avances",
+            "description": "Divido el desarrollo en partes funcionales y comparto avances para recibir comentarios. Los ajustes se revisan contigo y se incorporan según las prioridades y el alcance acordado."
+        },
+        {
+            "title": "Probar y ajustar",
+            "description": "Compruebo los recorridos principales, las validaciones y la presentación en distintos tamaños de pantalla. Revisamos la solución contra lo acordado y corrijo los problemas detectados antes de la entrega."
+        },
+        {
+            "title": "Entregar y dar continuidad",
+            "description": "Preparo la publicación y las indicaciones necesarias para usar y administrar la solución. Acordamos qué soporte o mantenimiento se necesita después de la entrega y sus condiciones."
+        }
+    ],
     "extras": []
 }

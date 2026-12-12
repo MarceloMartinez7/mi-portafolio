@@ -9,10 +9,22 @@
     "media": {
         "email": "email@email.com",
         "cv": "/data/cv.pdf",
+        "cv_es": "",
+        "cv_en": "",
         "github": "https://github.com",
-        "linkedin": "https://linkedin.com"
+        "linkedin": "https://linkedin.com",
+        "whatsapp": ""
     },
     "about": "Descripción",
+    "work_mode": "",
+    "languages": [],
+    "services": [
+        {
+            "icon": "globe",
+            "title": "Servicio",
+            "description": "Descripción del servicio que ofreces."
+        }
+    ],
     "technologies": [
         {
             "icon": "devicon-devicon-plain",
@@ -112,6 +124,8 @@
             "certificate": "https://google.com"
         }
     ],
+    "case_study": null,
+    "work_process": [],
     "extras": [
         {
             "image": "/favicon.ico",

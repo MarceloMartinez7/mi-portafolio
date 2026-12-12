@@ -9,6 +9,9 @@ from portafolio.views.footer import footer
 from portafolio.views.header import header
 from portafolio.views.info import info
 from portafolio.views.tech_stack import tech_stack
+from portafolio.views.services import services
+from portafolio.views.case_study import case_study
+from portafolio.views.work_process import work_process
 from portafolio.components.heading import heading
 
 DATA = data.data
@@ -18,10 +21,16 @@ def index() -> rx.Component:
     sections = [header(DATA), about(DATA.about), rx.divider()]
     if DATA.technologies:
         sections.append(tech_stack(DATA.technologies))
+    if DATA.services:
+        sections.append(services(DATA.services))
     if DATA.experience:
         sections.append(info("Experiencia", DATA.experience))
     if DATA.projects:
-        sections.append(info("Proyectos", DATA.projects))
+        sections.append(info(
+            "Proyectos",
+            DATA.projects,
+            description="Proyectos desarrollados de forma individual. Explora las demos con datos de ejemplo.",
+        ))
     else:
         sections.append(
             rx.vstack(
@@ -42,6 +51,10 @@ def index() -> rx.Component:
                 width="100%"
             )
         )
+    if DATA.case_study:
+        sections.append(case_study(DATA.case_study))
+    if DATA.work_process:
+        sections.append(work_process(DATA.work_process))
     if DATA.training:
         sections.append(info("Formación", DATA.training))
     if DATA.extras:

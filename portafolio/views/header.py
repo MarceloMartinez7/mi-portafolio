@@ -20,7 +20,7 @@ def header(data: Data) -> rx.Component:
         ),
         rx.vstack(
             heading(data.name, True),
-            heading(data.skill),
+            rx.text(data.skill, size="4", font_weight="500", color_scheme="gray"),
             *([
                 rx.flex(
                     rx.icon("map-pin", size=16),
@@ -29,6 +29,14 @@ def header(data: Data) -> rx.Component:
                     spacing="1"
                 )
             ] if data.location else []),
+            *([
+                rx.flex(
+                    *([rx.badge(data.work_mode, color_scheme="gray")] if data.work_mode else []),
+                    *[rx.badge(language, color_scheme="gray") for language in data.languages],
+                    wrap="wrap",
+                    spacing=Size.SMALL.value,
+                )
+            ] if data.work_mode or data.languages else []),
             media(data.media),
             spacing=Size.SMALL.value,
             min_width="0",

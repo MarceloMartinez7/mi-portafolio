@@ -10,8 +10,31 @@ def media(data: Media) -> rx.Component:
     contacts = []
     if data.email:
         contacts.append(icon_button("mail", f"mailto:{data.email}", data.email, True))
+    if data.whatsapp:
+        contacts.append(icon_button("message-circle", data.whatsapp, "WhatsApp"))
+    if data.cv_es:
+        contacts.append(icon_button(
+            "file-text",
+            data.cv_es,
+            "CV en español",
+            download="CV-Marcelo-Martinez-ES.pdf",
+        ))
+    elif data.cv:
+        contacts.append(icon_button(
+            "file-text",
+            data.cv,
+            "Descargar CV",
+            download="CV-Marcelo-Martinez.pdf",
+        ))
+    if data.cv_en:
+        contacts.append(icon_button(
+            "file-text",
+            data.cv_en,
+            "CV in English",
+            download="CV-Marcelo-Martinez-EN.pdf",
+            language="en",
+        ))
     for icon, url in (
-        ("file-text", data.cv),
         ("github", data.github),
         ("linkedin", data.linkedin),
     ):
