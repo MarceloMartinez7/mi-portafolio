@@ -5,13 +5,13 @@ from portafolio.data import Extra
 from portafolio.styles.styles import Size
 
 
-def extra(extras: list[Extra]) -> rx.Component:
+def extra(extras: list[Extra], locale="es") -> rx.Component:
     return rx.vstack(
-        heading("Extra"),
+        heading("More" if locale == "en" else "Extra"),
         rx.mobile_only(
             rx.vstack(
                 *[
-                    card_detail(extra)
+                    card_detail(extra, locale)
                     for extra in extras
                 ],
                 spacing=Size.DEFAULT.value
@@ -21,7 +21,7 @@ def extra(extras: list[Extra]) -> rx.Component:
         rx.tablet_and_desktop(
             rx.grid(
                 *[
-                    card_detail(extra)
+                    card_detail(extra, locale)
                     for extra in extras
                 ],
                 spacing=Size.DEFAULT.value,

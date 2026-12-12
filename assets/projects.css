@@ -15,6 +15,15 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+.project-card--featured {
+  border-color: var(--accent-6);
+  background: linear-gradient(135deg, var(--accent-2), var(--gray-2) 65%);
+}
+
+.project-card__featured {
+  align-self: flex-start;
+}
+
 .project-card__preview {
   display: block;
   grid-column: 2;
@@ -75,6 +84,43 @@
   line-height: 1;
 }
 
+.project-card__implementation {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding: 10px 12px;
+  border-left: 2px solid var(--accent-7);
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-2);
+}
+
+.project-card__implementation-label,
+.project-card__technology-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.project-card__implementation-label {
+  color: var(--accent-11);
+}
+
+.project-card__technology-label {
+  color: var(--gray-11);
+}
+
+.project-card__technology-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.project-card__delivery-note {
+  line-height: 1.6;
+}
+
 .project-card__actions {
   display: flex;
   flex-wrap: wrap;
@@ -92,6 +138,38 @@
 .project-card__preview:focus-visible {
   outline: 3px solid var(--accent-9);
   outline-offset: -4px;
+}
+
+.case-study__figure {
+  width: 100%;
+  min-width: 0;
+  margin: 8px 0;
+  overflow: hidden;
+  border: 1px solid var(--gray-6);
+  border-radius: 14px;
+  background: var(--gray-2);
+}
+
+.case-study__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-study__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--gray-6);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--gray-11);
+}
+
+.case-study__image-label {
+  font-weight: 600;
+  color: var(--gray-12);
 }
 
 @media (hover: hover) and (pointer: fine) {

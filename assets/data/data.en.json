@@ -1,0 +1,394 @@
+{
+    "title": "Marcelo Enrique Martinez Rocha | Full Stack Developer",
+    "description": "Marcelo Enrique Martinez Rocha, full stack developer and Information Systems Engineer in Managua, Nicaragua. Websites, digital catalogs, management applications and web maintenance.",
+    "image": "/images/og/portfolio-en.png",
+    "avatar": "",
+    "name": "Marcelo Enrique Martinez Rocha",
+    "skill": "Full Stack Developer · Information Systems Engineer",
+    "location": "Managua, Nicaragua",
+    "media": {
+        "email": "mr5405750@gmail.com",
+        "cv": "",
+        "github": "https://github.com/MarceloMartinez7",
+        "linkedin": "https://www.linkedin.com/in/marcelo-martinez-03646b241/",
+        "whatsapp": "https://wa.me/50584297116",
+        "cv_es": "/data/cv-marcelo-martinez-es.pdf",
+        "cv_en": "/data/cv-marcelo-martinez-en.pdf"
+    },
+    "about": "I build web solutions to organize products, processes and information. I have delivered commercial catalogs and an emotional tracking application, with React interfaces and authentication and data integrations using Supabase or Firebase. I am looking to join a development team and work with businesses that need a web solution.",
+    "work_mode": "Remote and on-site",
+    "languages": [
+        "Intermediate English"
+    ],
+    "services": [
+        {
+            "icon": "globe",
+            "title": "Websites",
+            "description": "Websites that present your business, products and services."
+        },
+        {
+            "icon": "layout-grid",
+            "title": "Digital catalogs",
+            "description": "Web catalogs to organize products and make them easy to browse."
+        },
+        {
+            "icon": "panels-top-left",
+            "title": "Management applications",
+            "description": "Web applications tailored to your business processes and needs."
+        },
+        {
+            "icon": "wrench",
+            "title": "Web maintenance",
+            "description": "Updates, bug fixes and improvements for websites and web applications."
+        }
+    ],
+    "technologies": [
+        {
+            "icon": "devicon-react-original",
+            "name": "React"
+        },
+        {
+            "icon": "devicon-javascript-plain",
+            "name": "JavaScript"
+        },
+        {
+            "icon": "devicon-html5-plain",
+            "name": "HTML"
+        },
+        {
+            "icon": "devicon-css3-plain",
+            "name": "CSS"
+        },
+        {
+            "icon": "devicon-nodejs-plain",
+            "name": "Node.js"
+        },
+        {
+            "icon": "devicon-java-plain",
+            "name": "Java"
+        },
+        {
+            "icon": "devicon-react-original",
+            "name": "React Native"
+        },
+        {
+            "icon": "devicon-supabase-plain",
+            "name": "Supabase"
+        },
+        {
+            "icon": "devicon-postgresql-plain",
+            "name": "PostgreSQL"
+        },
+        {
+            "icon": "devicon-firebase-plain",
+            "name": "Firebase"
+        },
+        {
+            "icon": "devicon-mysql-original",
+            "name": "MySQL"
+        },
+        {
+            "icon": "devicon-microsoftsqlserver-plain",
+            "name": "SQL Server"
+        },
+        {
+            "icon": "devicon-git-plain",
+            "name": "Git"
+        },
+        {
+            "icon": "devicon-github-original",
+            "name": "GitHub"
+        }
+    ],
+    "experience": [
+        {
+            "icon": "briefcase-business",
+            "title": "Web catalogs for clients",
+            "subtitle": "Delivered projects · Individual development",
+            "description": "Development of catalogs for Almacén Torres, CODINSA Nicaragua and CODINSA Costa Rica, including search, filters and product pages. Integration of React interfaces with authentication and data using Supabase or Firebase, depending on the project."
+        },
+        {
+            "icon": "heart",
+            "title": "Patient emotional tracking",
+            "subtitle": "Delivered application · Individual development",
+            "description": "Development of patient and psychologist workspaces, structured records and queries by person and date. Integration with Supabase Auth, PostgreSQL and row-level security (RLS) policies."
+        }
+    ],
+    "projects": [
+        {
+            "icon": "heart",
+            "title": "Patient emotional tracking",
+            "subtitle": "Delivered project · Interactive demo",
+            "description": "Emotional tracking with personal, child and professional workspaces, including records, a diary, a calendar, appointments and assignments.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "Bootstrap",
+                    "icon": "devicon-bootstrap-plain"
+                },
+                {
+                    "icon": "devicon-supabase-plain",
+                    "name": "Supabase"
+                },
+                {
+                    "icon": "devicon-postgresql-plain",
+                    "name": "PostgreSQL"
+                }
+            ],
+            "image": "/images/demos/bienestar.webp",
+            "url": "/demos/bienestar/",
+            "github": "",
+            "featured": true,
+            "implementation": "React interface integrated with Supabase Auth, PostgreSQL and row-level security (RLS) policies.",
+            "delivery_note": "The demo uses fictional data and runs locally, without connecting to the delivered application."
+        },
+        {
+            "icon": "layout-grid",
+            "title": "Industrial catalog",
+            "subtitle": "Delivered project · Interactive demo",
+            "client": "CODINSA Nicaragua",
+            "description": "An industrial equipment and supplies catalog with search, filters, product pages and promotions.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "CSS",
+                    "icon": "devicon-css3-plain"
+                },
+                {
+                    "icon": "devicon-supabase-plain",
+                    "name": "Supabase"
+                },
+                {
+                    "icon": "devicon-postgresql-plain",
+                    "name": "PostgreSQL"
+                }
+            ],
+            "image": "/images/demos/catalogo-industrial.webp",
+            "url": "/demos/catalogo-industrial/",
+            "github": "",
+            "featured": true,
+            "implementation": "React interface integrated with Supabase Auth, PostgreSQL and row-level security (RLS) policies.",
+            "delivery_note": "The demo uses fictional data and runs locally, without connecting to the delivered application."
+        },
+        {
+            "icon": "bed-double",
+            "title": "Hotel management",
+            "subtitle": "Portfolio demo",
+            "description": "Reception, guest registration, room availability, administration and reports with local sample data.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "Material UI",
+                    "icon": "devicon-materialui-plain"
+                }
+            ],
+            "image": "/images/demos/gestion-hotelera.webp",
+            "url": "/demos/gestion-hotelera/",
+            "github": "",
+            "featured": true,
+            "implementation": "React and Material UI for reception, administration and reporting interfaces.",
+            "delivery_note": "A functional demo with fictional data stored in this browser."
+        },
+        {
+            "icon": "layout-grid",
+            "title": "Commercial catalog",
+            "subtitle": "Delivered project · Interactive demo",
+            "client": "Almacén Torres",
+            "description": "A hardware, tools and supplies catalog with search, filters, product details and promotions.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "CSS",
+                    "icon": "devicon-css3-plain"
+                },
+                {
+                    "icon": "devicon-supabase-plain",
+                    "name": "Supabase"
+                },
+                {
+                    "icon": "devicon-postgresql-plain",
+                    "name": "PostgreSQL"
+                }
+            ],
+            "image": "/images/demos/catalogo-comercial.webp",
+            "url": "/demos/catalogo-comercial/",
+            "github": "",
+            "featured": false,
+            "implementation": "React interface integrated with Supabase Auth, PostgreSQL and row-level security (RLS) policies.",
+            "delivery_note": "The demo uses fictional data and runs locally, without connecting to the delivered application."
+        },
+        {
+            "icon": "layout-grid",
+            "title": "Commercial distribution",
+            "subtitle": "Delivered project · Interactive demo",
+            "client": "CODINSA Costa Rica",
+            "description": "A catalog with category and subcategory navigation, SKU search, list and grid views, and technical product details.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "CSS",
+                    "icon": "devicon-css3-plain"
+                },
+                {
+                    "icon": "devicon-firebase-plain",
+                    "name": "Firebase"
+                }
+            ],
+            "image": "/images/demos/distribucion-comercial.webp",
+            "url": "/demos/distribucion-comercial/",
+            "github": "",
+            "featured": false,
+            "implementation": "React interface integrated with Firebase Authentication, data persistence and Firebase security rules.",
+            "delivery_note": "The demo uses fictional data and runs locally, without connecting to the delivered application."
+        },
+        {
+            "icon": "wallet",
+            "title": "Personal finance",
+            "subtitle": "Portfolio demo",
+            "description": "Income, expenses, budgets and savings goals with sample data stored in the browser.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "Bootstrap",
+                    "icon": "devicon-bootstrap-plain"
+                }
+            ],
+            "image": "/images/demos/finanzas-personales.webp",
+            "url": "/demos/finanzas-personales/",
+            "github": "",
+            "featured": false,
+            "implementation": "React and Bootstrap to organize income, expenses, budgets and savings goals.",
+            "delivery_note": "A functional demo with fictional data stored in this browser."
+        }
+    ],
+    "training": [
+        {
+            "icon": "graduation-cap",
+            "title": "Degree in Information Systems Engineering",
+            "subtitle": "UNAN-Managua · CUR Chontales",
+            "description": "Graduate of the National Autonomous University of Nicaragua, Managua.",
+            "date": "2026"
+        }
+    ],
+    "case_study": {
+        "title": "Patient emotional tracking",
+        "summary": "A delivered application that brings together each patient's emotional tracking records and makes their history easier to review.",
+        "role": "Individual development of the project",
+        "problem": "The client needed to keep patients' emotional records in one place and access them quickly, without searching through each patient's WhatsApp conversations.",
+        "solution": "I developed an application with patient, child patient and psychologist workspaces. I integrated the React interface with Supabase Auth and a PostgreSQL database. Row-level security (RLS) policies form part of the data access controls. Structured forms, filters and a calendar bring tracking information into a single interface.",
+        "outcome": "The application makes it possible to review records by patient and date, with the context of each entry available in the same place. This gives the professional an organized way to review a patient's history without searching through conversations.",
+        "decisions": [
+            {
+                "title": "Technical challenge: identity and data access",
+                "description": "Integrating Supabase authentication with role-specific workspaces and database RLS policies, so access controls are part of the data layer as well as the navigation."
+            },
+            {
+                "title": "Related data in PostgreSQL",
+                "description": "Organizing patients and records in a relational database to query each person's history by date."
+            },
+            {
+                "title": "Structured, validated forms",
+                "description": "Collecting emotions, intensity, date, context and reaction in a consistent format. Field and date validation helps keep records consistent."
+            },
+            {
+                "title": "Workspaces adapted to each role",
+                "description": "Separate personal, child and professional interfaces make it possible to adapt forms and navigation to each type of user."
+            },
+            {
+                "title": "Patient-centered review",
+                "description": "Bringing each person's records together and providing filters and a calendar makes follow-up easier without searching through conversations."
+            }
+        ],
+        "technologies": [
+            {
+                "icon": "devicon-react-original",
+                "name": "React"
+            },
+            {
+                "icon": "devicon-javascript-plain",
+                "name": "JavaScript"
+            },
+            {
+                "icon": "devicon-bootstrap-plain",
+                "name": "Bootstrap"
+            },
+            {
+                "icon": "devicon-supabase-plain",
+                "name": "Supabase"
+            },
+            {
+                "icon": "devicon-postgresql-plain",
+                "name": "PostgreSQL"
+            }
+        ],
+        "demo_url": "/demos/bienestar/",
+        "image": "/images/demos/bienestar-detalle.webp",
+        "image_alt": "The professional workspace in the emotional tracking demo, with sample patients and records.",
+        "demo_note": "The screenshot and demo use fictional data and local storage. The authentication, PostgreSQL database and RLS policies described belong to the delivered application; this demo does not connect to its services."
+    },
+    "work_process": [
+        {
+            "title": "Understand the need",
+            "description": "I review the problem with you, who will use the solution and how the work is currently done. We identify priorities and what the first version needs to solve."
+        },
+        {
+            "title": "Agree on the scope and plan",
+            "description": "We define features, deliverables, stages and a work estimate. We clarify the project boundaries and how changes will be reviewed before development begins."
+        },
+        {
+            "title": "Build and review progress",
+            "description": "I divide development into working parts and share progress to gather feedback. We review adjustments together and incorporate them according to the agreed priorities and scope."
+        },
+        {
+            "title": "Test and refine",
+            "description": "I check the main user flows, validation and layout at different screen sizes. We review the solution against the agreed scope and fix any issues found before delivery."
+        },
+        {
+            "title": "Deliver and plan ongoing support",
+            "description": "I prepare the deployment and the instructions needed to use and manage the solution. We agree on any support or maintenance needed after delivery and its terms."
+        }
+    ],
+    "extras": []
+}

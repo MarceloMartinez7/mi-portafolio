@@ -34,6 +34,8 @@ El portafolio actual presenta contenido estático (`enable_state=False`) y se ej
 
 Edita [assets/data/data.json](assets/data/data.json) y guárdalo con codificación UTF-8. Conserva las claves y sus tipos: texto entre comillas y listas entre corchetes.
 
+El sitio tiene dos versiones: español en `/` e inglés en `/en/`. La traducción está en `assets/data/data.en.json`; mantén sus proyectos y enlaces sincronizados al editar el contenido. El selector ES/EN cambia de página con enlaces accesibles. Los CV conservan su idioma y las demos mantienen sus interfaces en español.
+
 | Campo | Contenido |
 | --- | --- |
 | `name`, `skill`, `location` | Nombre público, especialidad y ubicación. |
@@ -62,6 +64,8 @@ Para los proyectos, `url` es el enlace a la demostración y `github` es el enlac
 
 La sincronización del catálogo conserva los clientes de las fichas y la presentación personalizada del perfil.
 
+`featured` marca los proyectos destacados. `implementation` explica el desarrollo original y `delivery_note` aclara el alcance de la demo. Las tecnologías de las fichas describen los proyectos; la autenticación, los datos y las políticas de Supabase/Firebase de los trabajos entregados no se ejecutan en las demos locales. El sincronizador conserva estos campos, las descripciones, los repositorios y las imágenes personalizadas en español; las traducciones se editan en `data.en.json`.
+
 ### Demostraciones incluidas
 
 El portafolio incluye seis demos con nombres genéricos, capturas y datos ficticios. Sus enlaces usan `/demos/.../` y se publican junto con el portafolio. Las aplicaciones de catálogo, bienestar, hotel y finanzas conservan sus interfaces adaptadas.
@@ -77,6 +81,8 @@ Para revisar únicamente las demos:
 Abre [la galería local](http://127.0.0.1:4173/demos/). No necesitas acceso a servicios de los proyectos entregados.
 
 Los iconos generales usan nombres de [Lucide](https://lucide.dev/icons/) y las tecnologías usan clases de [Devicon](https://devicon.dev/).
+
+Los 16 iconos de tecnología y redes se sirven como SVG locales mediante `assets/devicons.css`, sin cargar fuentes ni hojas externas. Su procedencia y licencia MIT se conservan en `docs/vendor/devicon/` y `assets/icons/devicon/LICENSE`.
 
 ### Foto, imágenes y CV
 
@@ -106,6 +112,12 @@ El tema oscuro y el color de acento se configuran en [rxconfig.py](rxconfig.py),
 Las vistas se organizan en `portafolio/views/` y los componentes reutilizables en `portafolio/components/`. La carpeta `.web/` es generada por Reflex: los cambios se hacen en el código Python y en los datos, no en esa carpeta.
 
 Los detalles visuales están en `assets/portfolio.css` (encabezado, navegación y entradas suaves), `assets/components.css` (botones de contacto y línea de pasos) y `assets/projects.css` (tarjetas y capturas de proyectos). `assets/portfolio.js` resalta la sección actual y revela cada bloque una sola vez al desplazarse. El contenido sigue disponible sin JavaScript y las animaciones respetan la preferencia del sistema de reducir movimiento.
+
+Las tarjetas para compartir el enlace están en `assets/images/og/portfolio-es.png` y `portfolio-en.png` (1200 × 630). Su diseño editable se conserva en `docs/social-preview.html`: abre el archivo con `?lang=es` o `?lang=en` y captura un área de 1200 × 630 sin márgenes del navegador. Los metadatos usan la imagen del idioma correspondiente.
+
+La dirección pública se configura en `portafolio/settings.py`. `PORTFOLIO_SITE_URL` permite reemplazarla al compilar si cambias de dominio. No incluyas fragmentos como `#proyectos`. Se usa para canonical, alternativas de idioma, Open Graph, sitemap y robots.txt.
+
+Las fichas usan WebP con variantes de 768 y 1280 px; los PNG originales se conservan como fuentes. `scripts/optimize_images.py` permite regenerarlas con Pillow como herramienta opcional de edición, sin añadir dependencias al sitio ni al despliegue. La captura interna del caso de estudio también tiene una variante para móvil.
 
 ## Comprobar y exportar
 
@@ -137,10 +149,13 @@ Para comprobar las seis demos y preparar el sitio exportado:
 ```powershell
 .\.venv\Scripts\python.exe scripts/check_demos.py
 .\.venv\Scripts\python.exe scripts/prepare_publish.py
+.\.venv\Scripts\python.exe scripts/check_site.py
 .\.venv\Scripts\python.exe scripts/serve_demos.py --site --port 4180
 ```
 
 Abre [el portafolio exportado](http://127.0.0.1:4180/). `prepare_publish.py` requiere una exportación completa, comprueba que incluya todas las demos y capturas y reemplaza la carpeta generada `public/`.
+
+`check_site.py` verifica las dos páginas, sus idiomas, vistas previas, metadatos, enlaces internos, recursos y sitemap. La preparación define el idioma en el HTML exportado y genera `robots.txt`. Para medir rendimiento local con compresión de texto, añade `--compress` al servidor; las mediciones sin compresión no representan el transporte de Netlify.
 
 ## Desplegar en Netlify
 

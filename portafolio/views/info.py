@@ -8,13 +8,14 @@ from portafolio.data import Info
 from portafolio.styles.styles import Size
 
 
-def info(title: str, info: list[Info], description: str = "", projects: bool = False) -> rx.Component:
+def info(title: str, info: list[Info], description: str = "", projects: bool = False,
+         locale: str = "es") -> rx.Component:
     return rx.vstack(
         heading(title),
         *([rx.text(description, color_scheme="gray")] if description else []),
         rx.vstack(
             *[
-                info_detail(item, project=projects)
+                info_detail(item, project=projects, locale=locale)
                 for item in info
             ],
             spacing=Size.MEDIUM.value if projects else Size.DEFAULT.value,

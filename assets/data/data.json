@@ -1,7 +1,7 @@
 {
     "title": "Marcelo Enrique Martinez Rocha | Desarrollador Full Stack",
     "description": "Marcelo Enrique Martinez Rocha, desarrollador full stack e ingeniero en Sistemas de Información en Managua, Nicaragua. Páginas web, catálogos digitales, sistemas de gestión y mantenimiento web.",
-    "image": "",
+    "image": "/images/og/portfolio-es.png",
     "avatar": "",
     "name": "Marcelo Enrique Martinez Rocha",
     "skill": "Desarrollador Full Stack · Ingeniero en Sistemas de Información",
@@ -15,7 +15,7 @@
         "cv_es": "/data/cv-marcelo-martinez-es.pdf",
         "cv_en": "/data/cv-marcelo-martinez-en.pdf"
     },
-    "about": "Soy ingeniero en Sistemas de Información y desarrollador full stack. Desarrollo páginas web, catálogos digitales y sistemas de gestión, y ofrezco mantenimiento de aplicaciones web. Busco oportunidades laborales como desarrollador full stack y colaboraciones con negocios que necesitan crear o mejorar sus soluciones digitales.",
+    "about": "Desarrollo soluciones web para organizar productos, procesos e información. He entregado catálogos comerciales y una aplicación de registro emocional, con interfaces en React e integración de autenticación y datos mediante Supabase o Firebase. Busco incorporarme a un equipo de desarrollo y colaborar con negocios que necesitan una solución web.",
     "work_mode": "Remoto y presencial",
     "languages": [
         "Inglés intermedio"
@@ -44,12 +44,44 @@
     ],
     "technologies": [
         {
+            "icon": "devicon-react-original",
+            "name": "React"
+        },
+        {
             "icon": "devicon-javascript-plain",
             "name": "JavaScript"
         },
         {
+            "icon": "devicon-html5-plain",
+            "name": "HTML"
+        },
+        {
+            "icon": "devicon-css3-plain",
+            "name": "CSS"
+        },
+        {
+            "icon": "devicon-nodejs-plain",
+            "name": "Node.js"
+        },
+        {
             "icon": "devicon-java-plain",
             "name": "Java"
+        },
+        {
+            "icon": "devicon-react-original",
+            "name": "React Native"
+        },
+        {
+            "icon": "devicon-supabase-plain",
+            "name": "Supabase"
+        },
+        {
+            "icon": "devicon-postgresql-plain",
+            "name": "PostgreSQL"
+        },
+        {
+            "icon": "devicon-firebase-plain",
+            "name": "Firebase"
         },
         {
             "icon": "devicon-mysql-original",
@@ -58,30 +90,6 @@
         {
             "icon": "devicon-microsoftsqlserver-plain",
             "name": "SQL Server"
-        },
-        {
-            "icon": "devicon-postgresql-plain",
-            "name": "PostgreSQL"
-        },
-        {
-            "icon": "devicon-css3-plain",
-            "name": "CSS"
-        },
-        {
-            "icon": "devicon-html5-plain",
-            "name": "HTML"
-        },
-        {
-            "icon": "devicon-react-original",
-            "name": "React"
-        },
-        {
-            "icon": "devicon-react-original",
-            "name": "React Native"
-        },
-        {
-            "icon": "devicon-nodejs-plain",
-            "name": "Node.js"
         },
         {
             "icon": "devicon-git-plain",
@@ -95,89 +103,23 @@
     "experience": [
         {
             "icon": "briefcase-business",
-            "title": "Desarrollo de catálogos web",
-            "subtitle": "Proyectos para clientes",
-            "description": "Desarrollo individual de catálogos web para negocios comerciales e industriales, con búsqueda, filtros y fichas de productos."
+            "title": "Catálogos web para clientes",
+            "subtitle": "Proyectos entregados · Desarrollo individual",
+            "description": "Desarrollo de catálogos para Almacén Torres, CODINSA Nicaragua y CODINSA Costa Rica: búsqueda, filtros y fichas de productos. Integración de interfaces React con autenticación y datos mediante Supabase o Firebase, según el proyecto."
+        },
+        {
+            "icon": "heart",
+            "title": "Registro emocional de pacientes",
+            "subtitle": "Aplicación entregada · Desarrollo individual",
+            "description": "Desarrollo de espacios para pacientes y psicólogos, registros estructurados y consulta por persona y fecha. Integración con Supabase Auth, PostgreSQL y políticas de seguridad por fila (RLS)."
         }
     ],
     "projects": [
         {
-            "icon": "layout-grid",
-            "title": "Catálogo comercial",
-            "subtitle": "Demo interactiva",
-            "client": "Almacén Torres",
-            "description": "Ferretería, herramientas y suministros para proyectos cotidianos. Búsqueda, filtros, detalles y ofertas con datos locales.",
-            "technologies": [
-                {
-                    "name": "React",
-                    "icon": "devicon-react-original"
-                },
-                {
-                    "name": "JavaScript",
-                    "icon": "devicon-javascript-plain"
-                },
-                {
-                    "name": "CSS",
-                    "icon": "devicon-css3-plain"
-                }
-            ],
-            "image": "/images/demos/catalogo-comercial.png",
-            "url": "/demos/catalogo-comercial/",
-            "github": ""
-        },
-        {
-            "icon": "layout-grid",
-            "title": "Catálogo industrial",
-            "subtitle": "Demo interactiva",
-            "client": "CODINSA Nicaragua",
-            "description": "Equipos, insumos y soluciones para el sector productivo. Búsqueda, filtros, detalles y ofertas con datos locales.",
-            "technologies": [
-                {
-                    "name": "React",
-                    "icon": "devicon-react-original"
-                },
-                {
-                    "name": "JavaScript",
-                    "icon": "devicon-javascript-plain"
-                },
-                {
-                    "name": "CSS",
-                    "icon": "devicon-css3-plain"
-                }
-            ],
-            "image": "/images/demos/catalogo-industrial.png",
-            "url": "/demos/catalogo-industrial/",
-            "github": ""
-        },
-        {
-            "icon": "layout-grid",
-            "title": "Distribución comercial",
-            "subtitle": "Demo interactiva",
-            "client": "CODINSA Costa Rica",
-            "description": "Catálogo con navegación por categorías y subcategorías, búsqueda por SKU, vista de lista o cuadrícula y fichas técnicas.",
-            "technologies": [
-                {
-                    "name": "React",
-                    "icon": "devicon-react-original"
-                },
-                {
-                    "name": "JavaScript",
-                    "icon": "devicon-javascript-plain"
-                },
-                {
-                    "name": "CSS",
-                    "icon": "devicon-css3-plain"
-                }
-            ],
-            "image": "/images/demos/distribucion-comercial.png",
-            "url": "/demos/distribucion-comercial/",
-            "github": ""
-        },
-        {
             "icon": "heart",
-            "title": "Gestión de bienestar",
-            "subtitle": "Demo interactiva",
-            "description": "Seguimiento emocional con espacios personal, infantil y profesional: registros, diario, calendario, agenda y asignaciones con datos ficticios.",
+            "title": "Registro emocional de pacientes",
+            "subtitle": "Proyecto entregado · Demo interactiva",
+            "description": "Seguimiento emocional con espacios personal, infantil y profesional: registros, diario, calendario, agenda y asignaciones.",
             "technologies": [
                 {
                     "name": "React",
@@ -190,16 +132,62 @@
                 {
                     "name": "Bootstrap",
                     "icon": "devicon-bootstrap-plain"
+                },
+                {
+                    "icon": "devicon-supabase-plain",
+                    "name": "Supabase"
+                },
+                {
+                    "icon": "devicon-postgresql-plain",
+                    "name": "PostgreSQL"
                 }
             ],
-            "image": "/images/demos/bienestar.png",
+            "image": "/images/demos/bienestar.webp",
             "url": "/demos/bienestar/",
-            "github": ""
+            "github": "",
+            "featured": true,
+            "implementation": "Interfaz en React e integración con Supabase Auth, PostgreSQL y políticas de seguridad por fila (RLS).",
+            "delivery_note": "La demo presenta datos ficticios y funciona de forma local, sin conectarse al sistema entregado."
+        },
+        {
+            "icon": "layout-grid",
+            "title": "Catálogo industrial",
+            "subtitle": "Proyecto entregado · Demo interactiva",
+            "client": "CODINSA Nicaragua",
+            "description": "Catálogo de equipos e insumos industriales con búsqueda, filtros, fichas de productos y ofertas.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "CSS",
+                    "icon": "devicon-css3-plain"
+                },
+                {
+                    "icon": "devicon-supabase-plain",
+                    "name": "Supabase"
+                },
+                {
+                    "icon": "devicon-postgresql-plain",
+                    "name": "PostgreSQL"
+                }
+            ],
+            "image": "/images/demos/catalogo-industrial.webp",
+            "url": "/demos/catalogo-industrial/",
+            "github": "",
+            "featured": true,
+            "implementation": "Interfaz en React e integración con Supabase Auth, PostgreSQL y políticas de seguridad por fila (RLS).",
+            "delivery_note": "La demo presenta datos ficticios y funciona de forma local, sin conectarse al sistema entregado."
         },
         {
             "icon": "bed-double",
             "title": "Gestión hotelera",
-            "subtitle": "Demo interactiva",
+            "subtitle": "Demo de portafolio",
             "description": "Recepción, registro de huéspedes, disponibilidad de habitaciones, administración y reportes con datos ficticios locales.",
             "technologies": [
                 {
@@ -215,14 +203,83 @@
                     "icon": "devicon-materialui-plain"
                 }
             ],
-            "image": "/images/demos/gestion-hotelera.png",
+            "image": "/images/demos/gestion-hotelera.webp",
             "url": "/demos/gestion-hotelera/",
-            "github": ""
+            "github": "",
+            "featured": true,
+            "implementation": "React y Material UI para la interfaz de recepción, administración y reportes.",
+            "delivery_note": "Demo funcional con datos ficticios guardados en este navegador."
+        },
+        {
+            "icon": "layout-grid",
+            "title": "Catálogo comercial",
+            "subtitle": "Proyecto entregado · Demo interactiva",
+            "client": "Almacén Torres",
+            "description": "Catálogo de ferretería, herramientas y suministros con búsqueda, filtros, detalle de productos y ofertas.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "CSS",
+                    "icon": "devicon-css3-plain"
+                },
+                {
+                    "icon": "devicon-supabase-plain",
+                    "name": "Supabase"
+                },
+                {
+                    "icon": "devicon-postgresql-plain",
+                    "name": "PostgreSQL"
+                }
+            ],
+            "image": "/images/demos/catalogo-comercial.webp",
+            "url": "/demos/catalogo-comercial/",
+            "github": "",
+            "featured": false,
+            "implementation": "Interfaz en React e integración con Supabase Auth, PostgreSQL y políticas de seguridad por fila (RLS).",
+            "delivery_note": "La demo presenta datos ficticios y funciona de forma local, sin conectarse al sistema entregado."
+        },
+        {
+            "icon": "layout-grid",
+            "title": "Distribución comercial",
+            "subtitle": "Proyecto entregado · Demo interactiva",
+            "client": "CODINSA Costa Rica",
+            "description": "Catálogo con navegación por categorías y subcategorías, búsqueda por SKU, vista de lista o cuadrícula y fichas técnicas.",
+            "technologies": [
+                {
+                    "name": "React",
+                    "icon": "devicon-react-original"
+                },
+                {
+                    "name": "JavaScript",
+                    "icon": "devicon-javascript-plain"
+                },
+                {
+                    "name": "CSS",
+                    "icon": "devicon-css3-plain"
+                },
+                {
+                    "icon": "devicon-firebase-plain",
+                    "name": "Firebase"
+                }
+            ],
+            "image": "/images/demos/distribucion-comercial.webp",
+            "url": "/demos/distribucion-comercial/",
+            "github": "",
+            "featured": false,
+            "implementation": "Interfaz en React e integración con Firebase Authentication, persistencia de datos y reglas de seguridad de Firebase.",
+            "delivery_note": "La demo presenta datos ficticios y funciona de forma local, sin conectarse al sistema entregado."
         },
         {
             "icon": "wallet",
             "title": "Finanzas personales",
-            "subtitle": "Demo interactiva",
+            "subtitle": "Demo de portafolio",
             "description": "Control de ingresos, gastos, presupuestos y metas de ahorro con datos de demostración guardados en el navegador.",
             "technologies": [
                 {
@@ -238,9 +295,12 @@
                     "icon": "devicon-bootstrap-plain"
                 }
             ],
-            "image": "/images/demos/finanzas-personales.png",
+            "image": "/images/demos/finanzas-personales.webp",
             "url": "/demos/finanzas-personales/",
-            "github": ""
+            "github": "",
+            "featured": false,
+            "implementation": "React y Bootstrap para organizar ingresos, gastos, presupuestos y metas de ahorro.",
+            "delivery_note": "Demo funcional con datos ficticios guardados en este navegador."
         }
     ],
     "training": [
@@ -254,27 +314,31 @@
     ],
     "case_study": {
         "title": "Registro emocional de pacientes",
-        "summary": "Un espacio de consulta para reunir el seguimiento emocional de cada paciente y facilitar el acceso a su historial.",
+        "summary": "Aplicación entregada para reunir el seguimiento emocional de cada paciente y facilitar la consulta de su historial.",
         "role": "Desarrollo individual del proyecto",
         "problem": "El cliente necesitaba tener los registros emocionales de sus pacientes en un solo lugar y acceder a ellos con rapidez, sin buscar la información en las conversaciones de WhatsApp de cada paciente.",
-        "solution": "Desarrollé una aplicación con tres roles: paciente, paciente infantil y psicólogo. Cada uno tiene un espacio adaptado a su uso; el psicólogo puede consultar a sus pacientes y sus registros emocionales. Los formularios estructurados, los filtros y el calendario permiten organizar la información y revisar el seguimiento desde una misma interfaz.",
+        "solution": "Desarrollé una aplicación con espacios para paciente, paciente infantil y psicólogo. Integré la interfaz en React con Supabase Auth y una base de datos PostgreSQL. Las políticas de seguridad por fila (RLS) forman parte del control de acceso a los datos. Los formularios estructurados, los filtros y el calendario permiten consultar el seguimiento desde una misma interfaz.",
         "outcome": "La solución permite consultar los registros por paciente y fecha, con el contexto de cada entrada disponible en el mismo espacio. Así, el profesional cuenta con una forma organizada de revisar el historial sin depender de búsquedas en conversaciones.",
         "decisions": [
             {
-                "title": "Espacios según el rol",
-                "description": "Diferenciar las experiencias de paciente, paciente infantil y psicólogo permite adaptar la navegación y las funciones a cada tipo de usuario."
+                "title": "Reto técnico: identidad y acceso a los datos",
+                "description": "Integrar la autenticación de Supabase con los espacios de cada rol y las políticas RLS de la base de datos, de forma que el control de acceso forme parte de la capa de datos además de la navegación."
             },
             {
-                "title": "Registros con una estructura común",
-                "description": "Organizar cada entrada con emociones, intensidad, contexto y reacción facilita revisar la información de forma consistente."
+                "title": "Datos relacionados en PostgreSQL",
+                "description": "Organizar pacientes y registros en una base de datos relacional para consultar el historial por persona y fecha."
+            },
+            {
+                "title": "Formularios estructurados y validados",
+                "description": "Recoger emociones, intensidad, fecha, contexto y reacción con una estructura común. La validación de campos y fechas ayuda a mantener registros consistentes."
+            },
+            {
+                "title": "Espacios adaptados a cada rol",
+                "description": "Diferenciar las interfaces personal, infantil y profesional permite adaptar los formularios y la navegación a cada tipo de usuario."
             },
             {
                 "title": "Consulta centrada en cada paciente",
-                "description": "El espacio profesional reúne la lista de pacientes y permite consultar los registros asociados a cada uno."
-            },
-            {
-                "title": "Navegación por fecha",
-                "description": "Los filtros y el calendario ayudan a localizar entradas y revisar el seguimiento a lo largo del tiempo."
+                "description": "Reunir los registros de cada persona y ofrecer filtros y calendario facilita revisar el seguimiento sin buscar entre conversaciones."
             }
         ],
         "technologies": [
@@ -289,9 +353,20 @@
             {
                 "icon": "devicon-bootstrap-plain",
                 "name": "Bootstrap"
+            },
+            {
+                "icon": "devicon-supabase-plain",
+                "name": "Supabase"
+            },
+            {
+                "icon": "devicon-postgresql-plain",
+                "name": "PostgreSQL"
             }
         ],
-        "demo_url": "/demos/bienestar/"
+        "demo_url": "/demos/bienestar/",
+        "image": "/images/demos/bienestar-detalle.webp",
+        "image_alt": "Vista del espacio profesional de la demo de registro emocional, con pacientes y registros de ejemplo.",
+        "demo_note": "La captura y la demo usan datos ficticios y almacenamiento local. La autenticación, PostgreSQL y las políticas RLS descritas corresponden a la aplicación entregada; esta demo no se conecta a sus servicios."
     },
     "work_process": [
         {

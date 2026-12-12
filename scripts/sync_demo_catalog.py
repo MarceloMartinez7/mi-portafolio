@@ -24,13 +24,20 @@ for slug in slugs:
     subtitle = "Muestra web del proyecto" if is_adaptation else "Demo interactiva"
     image = f"/images/demos/{slug}.png"
     projects.append({"icon": icons.get(slug, "layout-grid"), "title": data["title"], "subtitle": subtitle, "description": data["description"], "technologies": data["technologies"], "image": image, "url": f"/demos/{slug}/", "github": ""})
-    client = existing_projects.get(f"/demos/{slug}/", {}).get("client", "")
-    if client:
-        projects[-1]["client"] = client
+    # Los manifiestos describen las demos. Conservamos la información editorial
+    # del trabajo entregado, los destacados y las capturas optimizadas del perfil.
+    existing = existing_projects.get(f"/demos/{slug}/", {})
+    for field in ("client", "featured", "implementation", "delivery_note", "github",
+                  "title", "subtitle", "description", "technologies", "image"):
+        if field in existing:
+            projects[-1][field] = existing[field]
+    image = projects[-1]["image"]
     title = html.escape(data["title"])
     description = html.escape(data["description"])
     cards.append(f'<article class="panel"><a href="/demos/{slug}/"><img src="{image}" alt="Vista de {title}" loading="lazy"><h2>{title}</h2></a><p class="muted">{description}</p><a class="button primary" href="/demos/{slug}/">Probar demo →</a></article>')
     redirects.append(f"/demos/{slug}/* /demos/{slug}/index.html 200")
+project_order = {url: index for index, url in enumerate(existing_projects)}
+projects.sort(key=lambda project: project_order.get(project["url"], len(project_order)))
 portfolio["projects"] = projects
 data_path.write_text(json.dumps(portfolio, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
 gallery = '<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Demostraciones de proyectos</title><link rel="stylesheet" href="/demos/_shared/demo.css"><style>.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.gallery .panel{margin:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}.gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}.gallery a{text-decoration:none}.gallery p{flex:1}@media(max-width:700px){.gallery{grid-template-columns:1fr}}</style></head><body><main class="wrap"><a href="/">← Volver al portafolio</a><header class="head"><div><span class="eyebrow">Selección de proyectos</span><h1>Explora las demos.</h1><p class="muted">Aplicaciones y muestras web con datos ficticios. Puedes navegar, probar sus funciones y restablecer los cambios.</p></div></header><section class="gallery">' + "".join(cards) + '</section></main></body></html>'

@@ -3,7 +3,7 @@
 import reflex as rx
 
 
-def icon_button(icon: str, url: str, text="", solid=False, download="", language="") -> rx.Component:
+def icon_button(icon: str, url: str, text="", solid=False, download="", language="", locale="es") -> rx.Component:
     labels = {
         "mail": "Enviar correo",
         "file-text": "Descargar CV",
@@ -13,6 +13,17 @@ def icon_button(icon: str, url: str, text="", solid=False, download="", language
         "shield-check": "Ver certificado",
         "message-circle": "Contactar por WhatsApp",
     }
+    if locale == "en":
+        labels = {
+            "mail": "Send email",
+            "file-text": "Download CV",
+            "github": "View GitHub",
+            "linkedin": "View LinkedIn",
+            "link": "Visit project",
+            "shield-check": "View certificate",
+            "message-circle": "Contact on WhatsApp",
+        }
+    fallback_label = "Open link" if locale == "en" else "Abrir enlace"
     brand_icons = {
         "github": "devicon-github-original",
         "linkedin": "devicon-linkedin-plain",
@@ -49,7 +60,7 @@ def icon_button(icon: str, url: str, text="", solid=False, download="", language
           if icon == "link" and text else []),
         href=url,
         class_name=" ".join(classes),
-        aria_label=text or labels.get(icon, "Abrir enlace"),
-        title=text or labels.get(icon, "Abrir enlace"),
+        aria_label=text or labels.get(icon, fallback_label),
+        title=text or labels.get(icon, fallback_label),
         **options,
     )

@@ -8,7 +8,7 @@ from portafolio.data import Data
 from portafolio.styles.styles import Size
 
 
-def header(data: Data) -> rx.Component:
+def header(data: Data, locale="es") -> rx.Component:
     names = data.name.split()
     initials = (names[0][0] + names[-1][0]).upper() if names else ""
     return rx.el.header(
@@ -46,8 +46,8 @@ def header(data: Data) -> rx.Component:
                 class_name="hero-meta hero-enter",
             ),
             rx.flex(
-                icon_button("arrow-down", "#proyectos", "Ver proyectos", solid=True),
-                media(data.media),
+                icon_button("arrow-down", "#proyectos", "View projects" if locale == "en" else "Ver proyectos", solid=True, locale=locale),
+                media(data.media, locale),
                 wrap="wrap",
                 gap="0.75rem",
                 align="center",

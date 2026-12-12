@@ -6,9 +6,9 @@ from portafolio.data import Technology
 from portafolio.styles.styles import Size
 
 
-def tech_stack(technologies: list[Technology]) -> rx.Component:
+def tech_stack(technologies: list[Technology], locale="es") -> rx.Component:
     return rx.vstack(
-        heading("Tecnologías"),
+        heading("Technologies" if locale == "en" else "Tecnologías"),
         rx.flex(
             *[
                 rx.badge(

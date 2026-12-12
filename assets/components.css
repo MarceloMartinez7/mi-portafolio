@@ -54,7 +54,7 @@ a.portfolio-button {
 a.portfolio-button--solid {
   background: var(--accent-9);
   border-color: var(--accent-9);
-  color: var(--accent-contrast);
+  color: #0b1b10;
 }
 
 a.portfolio-button--icon {

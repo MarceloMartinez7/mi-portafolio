@@ -10,3 +10,4 @@ python scripts/check_demos.py
 reflex init --no-agents
 reflex export --frontend-only
 python scripts/prepare_publish.py
+python scripts/check_site.py

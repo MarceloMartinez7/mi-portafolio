@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vista previa del portafolio · Marcelo Martinez</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+    body { font-family: "Segoe UI", Arial, sans-serif; color: #f0f5f0; background: #101511; }
+    .card { position: relative; isolation: isolate; width: 1200px; height: 630px; padding: 57px 66px; }
+    .card::before { content: ""; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(ellipse at 85% 40%, #2a593337, transparent 55%),
+        radial-gradient(ellipse at 5% 95%, #20432a30, transparent 50%); }
+    .frame { position: absolute; inset: 23px; border: 1px solid #334b38; border-radius: 25px; pointer-events: none; }
+    .topline { display: flex; align-items: center; gap: 15px; font-size: 15px; letter-spacing: .16em; font-weight: 600; color: #b0c2b4; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #6ce08a; box-shadow: 0 0 18px #6ce08a4a; }
+    h1 { margin: 35px 0 22px; font-size: 64px; line-height: 1.04; letter-spacing: -.045em; font-weight: 650; }
+    h1 span { display: block; }
+    .role { margin: 0; color: #79de90; font-size: 29px; font-weight: 500; letter-spacing: -.02em; }
+    .summary { margin: 15px 0 0; max-width: 690px; font-size: 21px; color: #b7c3b9; line-height: 1.5; }
+    .technologies { display: flex; gap: 10px; margin-top: 28px; }
+    .technologies span { display: inline-flex; padding: 9px 15px; border: 1px solid #344b39; border-radius: 999px;
+      color: #d4e6d8; background: #19271e; font-size: 16px; font-weight: 500; }
+    .mark { position: absolute; right: 85px; top: 156px; display: grid; place-items: center;
+      width: 247px; height: 247px; border: 1px solid #446c4c; border-radius: 50%;
+      color: #7cdf91; font-size: 90px; font-weight: 500; letter-spacing: -.06em;
+      background: linear-gradient(145deg, #243d2a, #17251b); box-shadow: 0 0 90px #49a75b14; }
+    .mark::before { content: ""; position: absolute; inset: -15px; border: 1px solid #2e4634; border-radius: 50%; }
+    .code { position: absolute; right: 60px; bottom: 190px; display: grid; place-items: center;
+      width: 75px; height: 58px; background: #1a2c20; border: 1px solid #42634a; border-radius: 16px;
+      font: 24px Consolas, monospace; color: #8de39f; box-shadow: 0 8px 30px #0004; }
+    footer { position: absolute; left: 66px; right: 66px; bottom: 56px; padding-top: 21px; border-top: 1px solid #2d4031;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 15px; color: #a8b8ad; }
+    footer strong { color: #d3e0d6; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="frame"></div>
+    <div class="topline"><span class="dot"></span><span id="eyebrow">PORTAFOLIO · DESARROLLO WEB</span></div>
+    <h1><span>Marcelo Enrique</span><span>Martinez Rocha</span></h1>
+    <p class="role" id="role">Desarrollador Full Stack</p>
+    <p class="summary" id="summary">Aplicaciones web, catálogos digitales<br>y sistemas de gestión.</p>
+    <div class="technologies"><span>React · JavaScript</span><span>Supabase · Firebase</span></div>
+    <div class="mark" aria-hidden="true">MR</div><div class="code" aria-hidden="true">&lt;/&gt;</div>
+    <footer><strong>Managua, Nicaragua</strong><span>amazing-peony-6ab030.netlify.app</span></footer>
+  </main>
+  <script>
+    window.setPreviewLanguage = language => {
+      document.documentElement.lang = language;
+      document.querySelector('#eyebrow').textContent = language === 'en' ? 'PORTFOLIO · WEB DEVELOPMENT' : 'PORTAFOLIO · DESARROLLO WEB';
+      document.querySelector('#role').textContent = language === 'en' ? 'Full Stack Developer' : 'Desarrollador Full Stack';
+      document.querySelector('#summary').innerHTML = language === 'en' ? 'Web applications, digital catalogs<br>and management systems.' : 'Aplicaciones web, catálogos digitales<br>y sistemas de gestión.';
+    };
+    window.setPreviewLanguage(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es');
+  </script>
+</body>
+</html>

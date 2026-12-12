@@ -2,8 +2,8 @@ import reflex as rx
 from portafolio.components.heading import heading
 
 
-def about(description: str) -> rx.Component:
+def about(description: str, locale="es") -> rx.Component:
     return rx.vstack(
-        heading("Sobre mí"),
+        heading("About me" if locale == "en" else "Sobre mí"),
         rx.text(description)
     )

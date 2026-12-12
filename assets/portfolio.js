@@ -4,6 +4,7 @@
     const main = document.querySelector('.portfolio-main');
     const nav = document.querySelector('.portfolio-nav');
     if (!main || !nav) return false;
+    document.documentElement.lang = main.dataset.locale || 'es';
     if (main.dataset.enhanced) return true;
     main.dataset.enhanced = 'true';
 
@@ -13,9 +14,14 @@
       // El router normaliza los href de fragmentos después de montar la página.
       const currentNav = document.querySelector('.portfolio-nav');
       if (!currentNav) return;
-      const sections = [...currentNav.querySelectorAll('.nav-link')].map(link => ({
+      const links = [...currentNav.querySelectorAll('.nav-link')].filter(link => link.hash);
+      const sections = links.map(link => ({
         link, section: document.getElementById(link.hash.slice(1)),
       })).filter(item => item.section);
+      for (const section of main.querySelectorAll('[data-nav-section]')) {
+        const link = links.find(link => link.hash === `#${section.dataset.navSection}`);
+        if (link) sections.push({ link, section });
+      }
       const marker = currentNav.getBoundingClientRect().bottom + 64;
       const ordered = [...sections].sort((a, b) =>
         a.section.getBoundingClientRect().top - b.section.getBoundingClientRect().top);
@@ -26,11 +32,11 @@
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
         current = ordered[ordered.length - 1];
       }
-      for (const item of sections) {
-        if (item === current && item.link.getAttribute('aria-current') !== 'location') {
-          item.link.setAttribute('aria-current', 'location');
-        } else if (item !== current && item.link.hasAttribute('aria-current')) {
-          item.link.removeAttribute('aria-current');
+      for (const link of links) {
+        if (link === current?.link && link.getAttribute('aria-current') !== 'location') {
+          link.setAttribute('aria-current', 'location');
+        } else if (link !== current?.link && link.hasAttribute('aria-current')) {
+          link.removeAttribute('aria-current');
         }
       }
     };

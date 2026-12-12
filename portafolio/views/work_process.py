@@ -5,10 +5,12 @@ from portafolio.data import TextItem
 from portafolio.styles.styles import Size
 
 
-def work_process(steps: list[TextItem]) -> rx.Component:
+def work_process(steps: list[TextItem], locale="es") -> rx.Component:
     return rx.vstack(
-        heading("Cómo trabajo"),
+        heading("How I work" if locale == "en" else "Cómo trabajo"),
         rx.text(
+            "A clear process, with an agreed scope and reviews throughout development."
+            if locale == "en" else
             "Un proceso claro, con alcance acordado y revisiones durante el desarrollo.",
             color_scheme="gray",
         ),

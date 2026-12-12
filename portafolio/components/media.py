@@ -5,25 +5,28 @@ from portafolio.components.icon_button import icon_button
 from portafolio.data import Media
 
 
-def media(data: Media) -> rx.Component:
+def media(data: Media, locale="es") -> rx.Component:
     contacts = []
     if data.email:
-        contacts.append(icon_button("mail", f"mailto:{data.email}", data.email, True))
+        contacts.append(icon_button("mail", f"mailto:{data.email}", data.email, True, locale=locale))
     if data.whatsapp:
-        contacts.append(icon_button("message-circle", data.whatsapp, "WhatsApp"))
+        contacts.append(icon_button("message-circle", data.whatsapp, "WhatsApp", locale=locale))
     if data.cv_es:
         contacts.append(icon_button(
             "file-text",
             data.cv_es,
-            "CV en español",
+            "CV in Spanish" if locale == "en" else "CV en español",
             download="CV-Marcelo-Martinez-ES.pdf",
+            language="es",
+            locale=locale,
         ))
     elif data.cv:
         contacts.append(icon_button(
             "file-text",
             data.cv,
-            "Descargar CV",
+            "Download CV" if locale == "en" else "Descargar CV",
             download="CV-Marcelo-Martinez.pdf",
+            locale=locale,
         ))
     if data.cv_en:
         contacts.append(icon_button(
@@ -32,13 +35,14 @@ def media(data: Media) -> rx.Component:
             "CV in English",
             download="CV-Marcelo-Martinez-EN.pdf",
             language="en",
+            locale=locale,
         ))
     for icon, url in (
         ("github", data.github),
         ("linkedin", data.linkedin),
     ):
         if url:
-            contacts.append(icon_button(icon, url))
+            contacts.append(icon_button(icon, url, locale=locale))
     if not contacts:
         return rx.fragment()
     return rx.el.div(

@@ -5,11 +5,12 @@ from portafolio.data import Service
 from portafolio.styles.styles import Size
 
 
-def services(items: list[Service]) -> rx.Component:
+def services(items: list[Service], locale="es") -> rx.Component:
     return rx.vstack(
-        heading("Servicios"),
+        heading("Services" if locale == "en" else "Servicios"),
         rx.text(
-            "Desarrollo y mantenimiento de soluciones web para tu negocio.",
+            "Web development and maintenance for your business." if locale == "en"
+            else "Desarrollo y mantenimiento de soluciones web para tu negocio.",
             color_scheme="gray",
         ),
         rx.grid(

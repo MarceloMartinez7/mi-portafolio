@@ -22,7 +22,7 @@ class Size(Enum):
 
 
 STYLESHEETS = [
-    "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css",
+    "/devicons.css",
     "/portfolio.css",
     "/components.css",
     "/projects.css",

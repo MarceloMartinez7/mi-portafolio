@@ -1,0 +1,32 @@
+/* Devicon v2.18.0 (MIT, Copyright (c) 2015 konpa).
+   SVG originales locales; licencia en /icons/devicon/LICENSE.
+   Procedencia: docs/vendor/devicon/README.md. No requiere fuentes. */
+:is([class^="devicon-"], [class*=" devicon-"]) {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+  font-style: normal;
+  background-color: currentColor;
+  -webkit-mask: var(--devicon-image) center / contain no-repeat;
+  mask: var(--devicon-image) center / contain no-repeat;
+  mask-mode: alpha;
+}
+
+.devicon-bootstrap-plain { --devicon-image: url("/icons/devicon/bootstrap-plain.svg"); }
+.devicon-css3-plain { --devicon-image: url("/icons/devicon/css3-plain.svg"); }
+.devicon-firebase-plain { --devicon-image: url("/icons/devicon/firebase-plain.svg"); }
+.devicon-git-plain { --devicon-image: url("/icons/devicon/git-plain.svg"); }
+.devicon-github-original { --devicon-image: url("/icons/devicon/github-original.svg"); }
+.devicon-html5-plain { --devicon-image: url("/icons/devicon/html5-plain.svg"); }
+.devicon-java-plain { --devicon-image: url("/icons/devicon/java-plain.svg"); }
+.devicon-javascript-plain { --devicon-image: url("/icons/devicon/javascript-plain.svg"); }
+.devicon-linkedin-plain { --devicon-image: url("/icons/devicon/linkedin-plain.svg"); }
+.devicon-materialui-plain { --devicon-image: url("/icons/devicon/materialui-plain.svg"); }
+.devicon-microsoftsqlserver-plain { --devicon-image: url("/icons/devicon/microsoftsqlserver-plain.svg"); }
+.devicon-mysql-original { --devicon-image: url("/icons/devicon/mysql-original.svg"); }
+.devicon-nodejs-plain { --devicon-image: url("/icons/devicon/nodejs-plain.svg"); }
+.devicon-postgresql-plain { --devicon-image: url("/icons/devicon/postgresql-plain.svg"); }
+.devicon-react-original { --devicon-image: url("/icons/devicon/react-original.svg"); }
+.devicon-supabase-plain { --devicon-image: url("/icons/devicon/supabase-plain.svg"); }

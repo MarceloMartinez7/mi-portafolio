@@ -7,17 +7,20 @@ from portafolio.data import Media
 from portafolio.styles.styles import Size
 
 
-def footer(data: Media, name: str) -> rx.Component:
+def footer(data: Media, name: str, locale="es") -> rx.Component:
     return rx.vstack(
         *([
             rx.vstack(
-                heading("Hablemos"),
+                heading("Let's talk" if locale == "en" else "Hablemos"),
                 rx.text(
+                    "Looking for a full stack developer for your team or a web solution "
+                    "for your business? Get in touch and let's talk."
+                    if locale == "en" else
                     "¿Buscas un desarrollador full stack para tu equipo o necesitas "
                     "una solución web para tu negocio? Escríbeme y conversemos.",
                     color_scheme="gray",
                 ),
-                media(data),
+                media(data, locale),
                 spacing=Size.DEFAULT.value,
                 padding=["1.25em", "1.5em"],
                 border="1px solid var(--accent-7)",

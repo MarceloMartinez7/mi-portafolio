@@ -35,7 +35,7 @@ class TextItem:
 
 
 class CaseStudy:
-    def __init__(self, title, summary, role, problem, solution, outcome, decisions=None, technologies=None, demo_url=""):
+    def __init__(self, title, summary, role, problem, solution, outcome, decisions=None, technologies=None, demo_url="", image="", image_alt="", demo_note=""):
         self.title = title
         self.summary = summary
         self.role = role
@@ -45,10 +45,13 @@ class CaseStudy:
         self.decisions = [TextItem(**item) for item in decisions or []]
         self.technologies = [Technology(**tech) for tech in technologies or []]
         self.demo_url = demo_url
+        self.image = image
+        self.image_alt = image_alt
+        self.demo_note = demo_note
 
 
 class Info:
-    def __init__(self, icon, title, subtitle, description, date="", certificate="", technologies=None, image="", url="", github="", client=""):
+    def __init__(self, icon, title, subtitle, description, date="", certificate="", technologies=None, image="", url="", github="", client="", featured=False, implementation="", delivery_note=""):
         self.icon = icon
         self.title = title
         self.subtitle = subtitle
@@ -60,6 +63,9 @@ class Info:
         self.image = image
         self.url = url
         self.github = github
+        self.featured = featured
+        self.implementation = implementation
+        self.delivery_note = delivery_note
 
 
 class Extra:
@@ -91,7 +97,8 @@ class Data:
             languages=None,
             work_mode="",
             case_study=None,
-            work_process=None
+            work_process=None,
+            locale="es"
     ):
         self.title = title
         self.description = description
@@ -112,11 +119,19 @@ class Data:
         self.work_mode = work_mode
         self.case_study = CaseStudy(**case_study) if case_study else None
         self.work_process = [TextItem(**item) for item in work_process or []]
+        self.locale = locale
 
 
-DATA_PATH = Path(__file__).resolve().parent.parent / "assets" / "data" / "data.json"
+DATA_DIRECTORY = Path(__file__).resolve().parent.parent / "assets" / "data"
+DATA_PATH = DATA_DIRECTORY / "data.json"
 
-with DATA_PATH.open(encoding="utf-8") as file:
-    json_data = json.load(file)
+def load_data(locale: str = "es") -> Data:
+    """Carga el contenido público del idioma solicitado sin depender del directorio actual."""
+    if locale not in ("es", "en"):
+        raise ValueError(f"Idioma no disponible: {locale}")
+    path = DATA_DIRECTORY / ("data.json" if locale == "es" else "data.en.json")
+    with path.open(encoding="utf-8") as file:
+        values = json.load(file)
+    return Data(**values, locale=locale)
 
-data = Data(**json_data)
+data = load_data()

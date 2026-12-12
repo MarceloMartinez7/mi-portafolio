@@ -6,7 +6,7 @@ from portafolio.data import Extra
 from portafolio.styles.styles import IMAGE_HEIGHT, Size
 
 
-def card_detail(extra: Extra) -> rx.Component:
+def card_detail(extra: Extra, locale="es") -> rx.Component:
     return rx.card(
         rx.link(
             rx.inset(
