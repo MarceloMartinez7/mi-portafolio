@@ -22,7 +22,8 @@
         const link = links.find(link => link.hash === `#${section.dataset.navSection}`);
         if (link) sections.push({ link, section });
       }
-      const marker = currentNav.getBoundingClientRect().bottom + 64;
+      // La referencia de lectura no depende de la barra, que se desplaza con la página.
+      const marker = 64;
       const ordered = [...sections].sort((a, b) =>
         a.section.getBoundingClientRect().top - b.section.getBoundingClientRect().top);
       let current = ordered[0];
