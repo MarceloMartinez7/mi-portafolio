@@ -3,7 +3,7 @@
 import reflex as rx
 
 
-def icon_button(icon: str, url: str, text="", solid=False, download="", language="", locale="es") -> rx.Component:
+def icon_button(icon: str, url: str, text="", solid=False, download="", language="", locale="es", accessible_label="") -> rx.Component:
     labels = {
         "mail": "Enviar correo",
         "file-text": "Descargar CV",
@@ -41,7 +41,7 @@ def icon_button(icon: str, url: str, text="", solid=False, download="", language
     elif url.startswith(("https://", "http://")):
         options.update(target="_blank", rel="noopener noreferrer")
     if language:
-        options.update(lang=language, href_lang=language)
+        options.update(lang=locale if accessible_label else language, href_lang=language)
     classes = ["portfolio-button"]
     if solid:
         classes.append("portfolio-button--solid")
@@ -60,7 +60,7 @@ def icon_button(icon: str, url: str, text="", solid=False, download="", language
           if icon == "link" and text else []),
         href=url,
         class_name=" ".join(classes),
-        aria_label=text or labels.get(icon, fallback_label),
-        title=text or labels.get(icon, fallback_label),
+        aria_label=accessible_label or text or labels.get(icon, fallback_label),
+        title=accessible_label or text or labels.get(icon, fallback_label),
         **options,
     )

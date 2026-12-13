@@ -115,6 +115,8 @@ Los detalles visuales están en `assets/portfolio.css` (encabezado, navegación 
 
 La navegación permanece al inicio y se desplaza con la página en teléfono y escritorio, dejando el contenido libre al bajar. Los enlaces a las secciones conservan un margen superior de lectura.
 
+El encabezado agrupa contacto, CV y redes; las abreviaturas `CV · ES` y `CV · EN` mantienen etiquetas accesibles completas. En móvil, el avatar y los espacios se reducen y las decisiones técnicas del caso de estudio comienzan plegadas; en escritorio comienzan abiertas. Se pueden abrir y cerrar con teclado o tacto, también sin JavaScript. Las capturas de proyectos conservan su proporción completa para evitar recortar los controles de las aplicaciones.
+
 Las tarjetas para compartir el enlace están en `assets/images/og/portfolio-es.png` y `portfolio-en.png` (1200 × 630). Su diseño editable se conserva en `docs/social-preview.html`: abre el archivo con `?lang=es` o `?lang=en` y captura un área de 1200 × 630 sin márgenes del navegador. Los metadatos usan la imagen del idioma correspondiente.
 
 La dirección pública se configura en `portafolio/settings.py`. `PORTFOLIO_SITE_URL` permite reemplazarla al compilar si cambias de dominio. No incluyas fragmentos como `#proyectos`. Se usa para canonical, alternativas de idioma, Open Graph, sitemap y robots.txt.

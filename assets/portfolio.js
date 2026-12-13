@@ -8,6 +8,15 @@
     if (main.dataset.enhanced) return true;
     main.dataset.enhanced = 'true';
 
+    // Las decisiones se pueden abrir con ratón, teclado o tacto, incluso sin JavaScript.
+    const compactLayout = window.matchMedia('(max-width: 700px)');
+    const decisions = [...main.querySelectorAll('.case-study__decisions')];
+    const adaptDecisions = () => {
+      decisions.forEach(details => { details.open = !compactLayout.matches; });
+    };
+    adaptDecisions();
+    compactLayout.addEventListener('change', adaptDecisions);
+
     let ticking = false;
     const updateNavigation = () => {
       ticking = false;

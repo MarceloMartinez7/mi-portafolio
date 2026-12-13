@@ -18,7 +18,7 @@ def _project_detail(info: Info, locale: str = "es") -> rx.Component:
             decoding="async",
             custom_attrs={"width": 1280, "height": 900},
             **({"src_set": f"{info.image[:-5]}-768.webp 768w, {info.image} 1280w",
-                "sizes": "(max-width: 700px) calc(100vw - 42px), (max-width: 1104px) calc((100vw - 64px) * 0.52), 539px"}
+                "sizes": "(max-width: 700px) calc(100vw - 66px), (max-width: 1104px) calc((100vw - 64px) * 0.52 - 34px), 507px"}
                if info.image.startswith("/images/demos/") and info.image.endswith(".webp") else {}),
             class_name="project-card__image",
         )

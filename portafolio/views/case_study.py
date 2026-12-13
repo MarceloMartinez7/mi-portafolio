@@ -57,28 +57,6 @@ def case_study(case: CaseStudy, locale: str = "es") -> rx.Component:
                 spacing=Size.DEFAULT.value,
                 width="100%",
             ),
-            *([
-                rx.vstack(
-                    rx.text(tr(locale, "Decisiones del proyecto", "Project decisions"), weight="medium"),
-                    *[
-                        rx.hstack(
-                            rx.icon("check", size=16, color=rx.color("accent", 11), flex_shrink="0", aria_hidden=True),
-                            rx.text(
-                                rx.text.strong(f"{item.title}. "),
-                                item.description,
-                                size="2",
-                                color_scheme="gray",
-                            ),
-                            align="start",
-                            spacing=Size.SMALL.value,
-                            width="100%",
-                        )
-                        for item in case.decisions
-                    ],
-                    spacing=Size.SMALL.value,
-                    width="100%",
-                )
-            ] if case.decisions else []),
             rx.box(
                 rx.text(tr(locale, "Resultado", "Outcome"), weight="medium", margin_bottom="0.5em"),
                 rx.text(case.outcome, size="2", color_scheme="gray"),
@@ -88,6 +66,39 @@ def case_study(case: CaseStudy, locale: str = "es") -> rx.Component:
                 border_radius="8px",
                 width="100%",
             ),
+            *([
+                rx.el.details(
+                    rx.el.summary(
+                        rx.el.span(tr(locale, "Decisiones técnicas", "Technical decisions")),
+                        rx.icon(
+                            "chevron-down", size=18, aria_hidden=True,
+                            class_name="case-study__decisions-icon",
+                        ),
+                        class_name="case-study__decisions-summary",
+                    ),
+                    rx.vstack(
+                        *[
+                            rx.hstack(
+                                rx.icon("check", size=16, color=rx.color("accent", 11), flex_shrink="0", aria_hidden=True),
+                                rx.text(
+                                    rx.text.strong(f"{item.title}. "),
+                                    item.description,
+                                    size="2",
+                                    color_scheme="gray",
+                                ),
+                                align="start",
+                                spacing=Size.SMALL.value,
+                                width="100%",
+                            )
+                            for item in case.decisions
+                        ],
+                        spacing=Size.DEFAULT.value,
+                        width="100%",
+                        class_name="case-study__decisions-body",
+                    ),
+                    class_name="case-study__decisions",
+                )
+            ] if case.decisions else []),
             *([
                 rx.flex(
                     rx.text(tr(locale, "Tecnologías del proyecto", "Project technologies"),

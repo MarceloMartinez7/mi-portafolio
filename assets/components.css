@@ -8,6 +8,24 @@
   min-width: 0;
 }
 
+.portfolio-contacts__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.portfolio-contacts__social,
+.portfolio-contacts--compact .portfolio-contacts__group {
+  flex-wrap: nowrap;
+}
+
+.hero-actions .portfolio-contacts--compact {
+  display: contents;
+}
+
 a.portfolio-button {
   box-sizing: border-box;
   display: inline-flex;
@@ -17,7 +35,7 @@ a.portfolio-button {
   gap: 0.5rem;
   position: relative;
   min-width: 0;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   max-width: 100%;
   padding: 0.625rem 0.875rem;
   border: 1px solid var(--accent-7);
@@ -58,8 +76,8 @@ a.portfolio-button--solid {
 }
 
 a.portfolio-button--icon {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   flex-shrink: 0;
 }

@@ -47,7 +47,7 @@ def header(data: Data, locale="es") -> rx.Component:
             ),
             rx.flex(
                 icon_button("arrow-down", "#proyectos", "View projects" if locale == "en" else "Ver proyectos", solid=True, locale=locale),
-                media(data.media, locale),
+                media(data.media, locale, compact=True),
                 wrap="wrap",
                 gap="0.75rem",
                 align="center",
